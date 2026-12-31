@@ -4,714 +4,492 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<title>Harmonic 3.2 — コード進行スタジオ</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='none' stroke='%232968d8' stroke-width='4' stroke-linecap='round' d='M4 13v6M10 6v20M16 11v10M22 4v24M28 13v6'/%3E%3C/svg%3E">
+<title>Harmonic 4.0 — コード進行スタジオ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20fill%3D%22%231463de%22%20stroke%3D%22none%22%20transform%3D%22skewX%28-10%29%20translate%283%200%29%22%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%225.5%22%20height%3D%2221%22%20rx%3D%222.75%22/%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%229.5%22%20y%3D%222%22%20width%3D%225.5%22%20height%3D%2227%22%20rx%3D%222.75%22/%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2217%22%20y%3D%2211%22%20width%3D%225.5%22%20height%3D%2210%22%20rx%3D%222.75%22/%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2224.5%22%20y%3D%224%22%20width%3D%225.5%22%20height%3D%2223%22%20rx%3D%222.75%22/%3E%0A%20%20%20%20%3C/g%3E%3C/svg%3E">
 <style>
 :root {
   color-scheme:light;
-  --paper:#fff; --red:#ef4b42;
-  --pad:clamp(16px,4.2vw,60px);
+  --ink:#14161c; --muted:#646d7a; --blue:#1463de; --pale:#e8f1ff; --line:#e0e4eb;
+  --paper:#fff; --wash:#f3f5f8; --red:#cd3937; --edge:clamp(16px,4.6vw,28px);
   --top:env(safe-area-inset-top,0px); --bottom:env(safe-area-inset-bottom,0px);
+  --panel:#181d26; --score:#11161e; --rule:#343c49; --note:#6fbaff; --mint:#60d8c4; --cursor:#ffab65;
   color:var(--ink); background:var(--paper);
-  -webkit-text-size-adjust:100%; -webkit-tap-highlight-color:transparent;
+  font-family:-apple-system,BlinkMacSystemFont,system-ui,"Helvetica Neue","Hiragino Sans","Noto Sans JP",sans-serif;
+  font-variant-numeric:tabular-nums; -webkit-text-size-adjust:100%; -webkit-tap-highlight-color:transparent;
 }
 * { box-sizing:border-box }
 html,body { margin:0; width:100%; height:100%; overflow:hidden; overscroll-behavior:none }
 [hidden] { display:none!important }
-h1,h2,p { margin:0 }
-button,input,select { font:inherit; color:inherit; margin:0; border:0; padding:0; background:none; outline-offset:2px; min-width:0 }
-button,select,input[type=range] { cursor:pointer; touch-action:manipulation }
-button,svg { flex-shrink:0 }
+h1,h2,h3,p { margin:0 }
+button,select,input { font:inherit; color:inherit; min-width:0; padding:0; border:0; background:none; margin:0 }
+button,select,input[type=range],summary { cursor:pointer; touch-action:manipulation }
 button {
-  display:inline-flex; align-items:center; justify-content:center; gap:6px; font-weight:600;
-  min-height:44px; font-size:14px; border-radius:9px; -webkit-user-select:none; user-select:none;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; flex:none;
+  font-size:14px; font-weight:550; line-height:1.27; border-radius:8px;
+  -webkit-user-select:none; user-select:none;
 }
-button:disabled { opacity:.36; cursor:default }
-button:not(:disabled):active { opacity:.66 }
-:focus-visible { outline:2px solid var(--blue) }
-svg { width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; pointer-events:none }
-.icon { width:44px; height:44px }
-.chevron { height:15px; width:15px }
+button:disabled,select:disabled { cursor:default; opacity:.36 }
+button:active:not(:disabled) { opacity:.58 }
+:focus-visible { outline:2px solid #5597f8; outline-offset:-2px }
+svg { pointer-events:none; flex:none; width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
+.chevron { width:13px; height:13px }
+.icon { height:44px; width:44px }
 #app {
-  --usable:calc(100dvh - var(--top) - var(--bottom));
+  --height:calc(100dvh - var(--top) - var(--bottom)); --head:clamp(46px,var(--height)*.077,70px);
+  --candidates:clamp(136px,var(--height)*.222,174px); --controls:clamp(58px,var(--height)*.11,98px);
+  --tools:clamp(48px,var(--height)*.084,76px);
   height:100vh; height:100dvh; padding:var(--top) env(safe-area-inset-right) var(--bottom) env(safe-area-inset-left);
-  display:grid; grid-template-rows:var(--head) var(--transport) minmax(0,1fr) var(--suggest) var(--tools);
-  grid-template-columns:minmax(0,1fr); user-select:none; -webkit-user-select:none; container-type:size;
+  display:grid; grid-template-columns:minmax(0,1fr);
+  grid-template-rows:var(--head) minmax(0,1fr) var(--candidates) var(--controls) var(--tools);
+  -webkit-user-select:none; user-select:none; container-type:size;
 }
-header,#transport,nav,.laneHead,.monitorHead,.nextHead,.sheetHead,.line,.slider,h1,h2,#edits,#toneSettings,.settings,.tempo { display:flex; align-items:center }
-header,#transport,#arrange,#suggestions { padding-inline:var(--pad) }
-h1 { margin-right:auto }
-#keyButton { white-space:nowrap }
-#keyButton svg { color:var(--secondary) }
-.tempo { height:44px; gap:3px; font-size:10px; color:var(--secondary); cursor:text }
-.tempo:before { content:""; width:1px }
-#tempo { appearance:textfield; color:var(--ink); text-align:right; height:44px; font-size:16px; border-radius:6px; font-variant-numeric:tabular-nums }
+header,h1,.settings,.tempo,.trackTools,.nextHead,nav,.line,.sheetHead,.slider { display:flex; align-items:center }
+header { padding-inline:var(--edge); gap:14px }
+h1 { margin-right:auto; gap:7px; font-size:clamp(19px,5.2vw,24px); letter-spacing:-.048em; font-weight:660 }
+h1 svg { width:27px; height:27px; color:var(--blue) }
+#keyButton { font-size:14px; font-weight:580; gap:4px; white-space:nowrap }
+#keyButton svg { color:var(--muted) }
+.tempo { height:44px; gap:4px; font-size:10px; font-weight:570; color:var(--muted) }
+.tempo:before { content:""; height:15px; width:1px; background:#cdd2da; margin:0 3px 0 11px }
+#tempo { font-size:16px; color:var(--ink); font-weight:590; width:3.2ch; appearance:textfield; height:100%; text-align:right; font-variant-numeric:tabular-nums }
 #tempo::-webkit-inner-spin-button,#tempo::-webkit-outer-spin-button { -webkit-appearance:none; margin:0 }
-#more,#refresh,#deselect { margin-right:-10px }
-#more svg { border-radius:50% }
-#playAll { border-radius:50%; background:var(--blue); color:white; aspect-ratio:1; min-height:0 }
-.toggle[aria-pressed=true],.segments button[aria-pressed=true],#pair[aria-pressed=true] { color:var(--blue) }
-#meter { font-variant-numeric:tabular-nums; text-align:center }
-#counter { line-height:1.1 }
-#beats { display:grid; grid-template-columns:repeat(4,1fr) }
-#beats i { border-radius:2px }
-#previewLabel { color:var(--blue); font-size:12px; line-height:23px; white-space:nowrap }
+#more { margin-right:-10px }
+#more svg { border-radius:50%; background:#eef0f4; width:30px; height:30px; padding:4px }
 
-/* The lane names stay pinned while both tracks share the same time ruler. */
-#arrange { display:grid; grid-template-columns:minmax(0,1fr) }
-.laneHead button { color:var(--ink) }
-#patternButton { font-size:13px }
-#patternButton svg:first-child { width:18px }
-#edits button { color:var(--blue); font-size:13px; gap:1px }
-#edits svg { width:18px; height:18px }
-#edits #deleteBar { color:var(--red) }
-#edits #deselect { color:var(--secondary) }
-#timeline { min-width:0; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scrollbar-width:none; touch-action:pan-x pinch-zoom }
+/* The ruler, score and drum lanes share one horizontal scroll and time scale. */
+#arrange {
+  --row:clamp(48px,var(--height)*.067,60px); --ruler:44px;
+  --titles:clamp(46px,var(--height)*.07,66px); --gutter:clamp(29px,8vw,42px);
+  --kit:clamp(56px,var(--height)*.102,96px);
+  display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:var(--row) minmax(0,1fr) var(--row);
+  min-height:0; overflow:hidden; background:var(--panel); color:white;
+}
+.trackTools { padding:0 var(--edge); justify-content:space-between; gap:6px }
+.trackTools button { font-size:14px; color:#f2f5fa; gap:7px; letter-spacing:-.01em; font-weight:540; white-space:nowrap }
+.trackTools svg:not(.chevron) { width:20px; height:20px }
+.trackTools .chevron { color:#a0aabc }
+#instrumentButton .instrumentIcon,#patternButton svg:first-child { color:var(--note) }
+#patternButton { font-size:13px; font-weight:490; color:#dce2ec }
+#patternButton svg:first-child { width:17px }
+#edits { justify-content:flex-start; gap:14px }
+#edits button { font-size:13px; font-weight:540 }
+#editTones svg,#insert svg { color:var(--note); width:18px }
+#deleteBar { margin-left:auto; color:#ff9189 }
+#deselect { margin-right:-10px }
+#deselect svg { color:#e0e4eb; width:26px; height:26px; background:#343d4b; border-radius:50%; padding:4px }
+#score {
+  display:grid; grid-template-columns:var(--gutter) minmax(0,1fr); background:var(--score);
+  min-height:0; overflow:hidden; margin:0; padding:0;
+}
+#axis,#tracks { display:grid; grid-template-rows:var(--ruler) minmax(0,1fr) var(--kit); min-height:0 }
+#axis { color:#96a3b4; background:#171d26; border-right:1px solid var(--rule); z-index:1 }
+#scale { grid-row:2; position:relative; margin-top:var(--titles) }
+#scale span { position:absolute; left:0; width:100%; transform:translateY(50%); font-size:10px; text-align:center; font-weight:500 }
+#kitLabels { grid-row:3; display:grid; justify-items:center; align-items:center; border-top:1px solid var(--rule); padding:5px 0; grid-template-rows:repeat(3,1fr) }
+#kitLabels svg { width:15px; height:15px; color:#96b6b9 }
+#timeline { min-width:0; overflow:auto hidden; overscroll-behavior-x:contain; scrollbar-width:none; touch-action:pan-x pinch-zoom }
 #timeline::-webkit-scrollbar { display:none }
-#tracks { position:relative; height:100%; display:grid; width:max-content; min-width:100% }
-#ruler,#slots,#drumTrack { display:flex; width:max-content; min-width:100% }
-#ruler { font-variant-numeric:tabular-nums }
-#ruler>span,.slot,.blank,.clip { width:var(--bar); flex:none; position:relative }
-#ruler>span { display:flex }
-#ruler b { position:absolute; font-weight:inherit }
-#ruler i { width:25%; border-right:1px solid #cdd4df }
-#ruler .now { font-weight:750 }
-.slot { min-height:0; flex-direction:column; justify-content:space-between; overflow:hidden; text-align:left; outline-offset:-3px }
-.slot .chord { white-space:nowrap }
-.slot .chord.long { font-size:clamp(14px,4.1vw,19px) }
-.slot .chord.extra { font-size:clamp(13px,3.7vw,18px) }
-.slot .chord.extended { font-size:13px; overflow-wrap:anywhere; white-space:normal; max-width:100%; line-height:1.08 }
-.voices { display:block; width:100%; position:relative; pointer-events:none }
-.voices i { display:block; position:absolute; background:currentColor }
-.slot.add { color:var(--blue); justify-content:center; padding:0; margin:0; width:var(--add); gap:8px }
-.slot.add:not(:last-child) { margin-right:4px }
-.slot.add svg { width:23px; height:23px }
-#drumTrack { min-height:0; justify-content:flex-start; gap:0; outline-offset:-3px }
-.clip { height:100%; display:grid; grid-template-columns:repeat(16,minmax(0,1fr)); align-items:center }
-.clip i { min-height:2px }
-#drumTrack.muted { opacity:.32 }
-#playhead { position:absolute; left:0; top:0; bottom:0; width:2px; pointer-events:none; will-change:transform }
-#playhead::before { content:""; position:absolute; top:0; left:-5px }
+#tracks { position:relative; height:100%; width:max-content; min-width:100%; grid-template-columns:minmax(0,1fr) }
+#ruler,#slots,#drumTrack { width:max-content; min-width:100%; display:flex; justify-content:start; gap:0; min-height:0 }
+#ruler { position:relative; background:#202734; color:#b8c3d3; font-size:11px; font-weight:550 }
+#ruler>*,.slot,.blank,.clip { position:relative; flex:none; width:var(--bar); border-right:1px solid var(--rule) }
+#ruler>* { display:flex; align-items:end; border-color:#465061 }
+#ruler button { padding:0; min-height:0; height:100%; border-radius:0; color:inherit; font:inherit; gap:0; justify-content:start }
+#ruler>span { color:#758193 }
+#ruler b { font-size:12px; position:absolute; top:50%; left:7px; transform:translateY(-54%); font-weight:inherit }
+#ruler i { width:25%; border-right:1px solid #505a6b; height:24% }
+#ruler i:nth-of-type(2) { height:40% }
+#ruler .now { color:var(--cursor); background:#303846 }
+@media(hover:hover){ #ruler button:hover { color:white; background:#354153 } }
+#slots { background:var(--score) }
+.slot,.blank { padding:0; min-height:0; border-radius:0; overflow:hidden; display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:var(--titles) minmax(0,1fr); gap:0; align-items:stretch; text-align:left }
+.slot .chord { display:block; padding-left:7px; align-self:center; font-size:clamp(24px,6.8vw,31px);
+  letter-spacing:-.034em; font-weight:570; line-height:1.06; color:#f2f6ff; white-space:nowrap }
+.quality { font-size:.68em; letter-spacing:-.022em; font-weight:480; margin-left:1px }
+.chord small { font-size:.57em; font-weight:480; letter-spacing:0; opacity:.86; display:inline-block }
+.slot .chord:has(small) { white-space:normal; font-size:21px }
+.slot .chord.long,.slot .chord.extra { font-size:clamp(17px,4.9vw,22px); padding-left:4px }
+.slot .chord.extended { font-size:13px; overflow-wrap:anywhere; white-space:normal; padding:0 3px }
+.slot.playing { background:#1e3147 }
+.slot.reference { background:#1b3d42 }
+.slot.reference .chord,.slot.reference .quality { color:#92f0df }
+.slot.reference .voices i { background:var(--mint) }
+.slot.playing .chord { color:#fff }
+.slot.selected { background:#203752 }
+.slot.selected::after,.slot.auditioning::after { content:""; position:absolute; inset:0; border:2px solid #7bbeff; pointer-events:none; z-index:1 }
+.slot.selected .chord,.slot.auditioning .chord { color:#88c6ff }
+.slot.add { color:var(--note); display:flex; align-items:center; justify-content:center; width:var(--add); background:#1a212c; border-right:0 }
+.slot.add svg { height:23px; width:23px }
+.voices { display:block; position:relative; width:100%; pointer-events:none; overflow:hidden }
+.voices .stripe,.voices .beat,.voices i { position:absolute; display:block }
+.voices .stripe { left:0; width:100%; background:#ffffff06; height:var(--stepHeight); transform:translateY(50%) }
+.voices .beat { top:0; bottom:0; border-left:1px solid #ffffff0a }
+.voices i { height:min(7px,max(2px,var(--stepHeight)*.74)); border-radius:1.5px; transform:translateY(50%); background:var(--note) }
+.slot .voices .lit { background:white; opacity:1!important }
+.blank { background:#151a23 }
+.blank .voices { grid-row:2 }
+#drumTrack { border-radius:0; align-items:stretch; border-top:1px solid #394151; background:#171e27 }
+.clip { display:grid; padding:5px 0; grid-template-columns:repeat(16,minmax(0,1fr)); grid-template-rows:repeat(3,1fr); align-items:center }
+.clip i { display:block; justify-self:center; width:62%; height:clamp(3px,22%,6px); background:#35424f; border-radius:1px }
+.clip i:nth-child(4n+1) { background:#55616e }
+.clip i.hit { height:52%; background:var(--mint); width:76% }
+.clip i.hit:nth-child(-n+16) { height:42%; background:#6eadae }
+#drumTrack:not(.muted) .clip i.hit.lit { background:#fff }
+.clip.rest i { opacity:.28 }
+#drumTrack.muted .hit,#kitLabels.muted svg { opacity:.28 }
+#playhead { width:1.5px; position:absolute; inset:0 auto 0 0; background:var(--cursor); will-change:transform; z-index:2; pointer-events:none }
+#playhead:before { content:""; position:absolute; width:11px; height:11px; left:-4.75px; background:inherit; clip-path:polygon(0 0,100% 0,100% 56%,50% 100%,0 56%) }
+#drumButton svg:first-child { color:var(--mint) }
+#rhythm { color:#b4bdca; gap:10px }
+#trialLabel { margin-left:auto; font-size:11px; color:#abb6c7 }
+#keepTrial { color:#92caff; font-size:13px; gap:3px }
+#keepTrial svg { width:16px }
+#drumLength { font-size:12px; margin-left:auto }
+#drumLength:empty { display:none }
 
-/* Voicing display and playable keyboard. */
-.monitorHead { gap:10px; height:clamp(44px,var(--usable) * .067,58px) }
-#hearBar,#draftPlay { font-size:19px; font-weight:670; letter-spacing:-.04em; gap:6px; margin-right:auto; flex-shrink:1; overflow-wrap:anywhere; text-align:left }
-#hearBar svg,#draftPlay svg { width:18px; color:var(--blue) }
-#currentName.extended { font-size:14px; line-height:1.12 }
-#editTones,#applyTones,#soundPreview,#compareTones,#resetTones { color:var(--blue); font-weight:580; font-size:14px }
-#editTones svg,#resetTones svg,#soundPreview svg { width:17px; height:17px }
-#monitor #quickInversion,#draftInversion {
-  font-size:13px; background-color:transparent; color:var(--secondary); font-weight:500;
-  padding:0 19px 0 4px; background-position:right center; max-width:39%; background-size:14px;
-}
-.keyboard { overflow:hidden; position:relative; border:1px solid #b9c1cd; isolation:isolate }
-.keyboard button {
-  position:absolute; top:0; min-height:0; font-size:10px; display:flex; align-items:flex-end;
-  font-weight:560; padding-bottom:6px; letter-spacing:-.036em; font-variant-numeric:tabular-nums;
-}
-.keyboard .natural { width:var(--white); height:100%; background:white; border-radius:0 0 3px 3px }
-.keyboard .accidental { width:calc(var(--white) * .62); transform:translateX(-50%); z-index:1; color:white }
-.keyboard .held { font-size:12px; font-weight:650 }
-.keyboard .accidental.held { font-size:10px }
-.keyboard button.auditioning,.keyboard button:active { color:white!important; background:#1266d9!important; opacity:1 }
-#miniEdit { display:none }
-@container (max-height:535px) {
-  #monitor, #arrange:has(#edits:not([hidden])) #instrumentButton { display:none }
-  #arrange:has(#edits:not([hidden])) #miniEdit { display:inline-flex; color:var(--blue) }
-}
-
-/* One row of audition / adopt controls, anchored above the tool bar. */
-#suggestions { display:grid; grid-template-columns:minmax(0,1fr) }
-.nextHead h2 { line-height:1.3; margin-right:auto }
-#pair { font-size:12px; color:var(--secondary); gap:7px; margin-right:10px }
-#pair i { display:flex; background:#c8d0dc; padding:2px; height:20px; width:34px; border-radius:12px }
-#pair i:after { content:""; background:white; border-radius:50%; width:16px }
+/* Audition and add have separate targets, without a stack of cards. */
+#suggestions { display:grid; grid-template-rows:clamp(46px,var(--height)*.067,60px) minmax(0,1fr);
+  padding:0 var(--edge) clamp(6px,1.3dvh,12px); background:white; min-width:0 }
+.nextHead { gap:10px }
+.nextHead h2 { margin-right:auto; font-weight:630; letter-spacing:-.025em; font-size:16px; white-space:nowrap }
+#previous,#pair { color:var(--muted); font-size:12px; font-weight:490; white-space:nowrap; gap:5px }
+#previous svg { color:var(--blue); width:15px }
+@media(max-width:979px),(max-height:629px){ #previous span { display:none } }
+#previous.auditioning,#previous.reference,#pair[aria-pressed=true] { color:var(--blue) }
+#pair i { height:20px; width:33px; border-radius:10px; background:#cbd1d9; display:flex; padding:2px }
+#pair i:before { content:""; height:16px; width:16px; background:white; border-radius:50%; box-shadow:0 1px 2px #11182b22 }
 #pair[aria-pressed=true] i { background:var(--blue); justify-content:end }
-#refresh svg { width:19px; height:19px }
-#nextList { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(7px,2.2vw,16px); touch-action:pan-y pinch-zoom }
-.choice { display:grid; grid-template-rows:minmax(0,1fr) clamp(44px,5.6dvh,48px); background:var(--canvas); border-radius:10px }
-.choice button { min-height:0; width:100%; border-radius:inherit }
-.choice .listen { font-weight:650; font-size:clamp(16px,4.8vw,23px); letter-spacing:-.035em; gap:4px }
-@media(max-width:699px){
-  .choice .listen.long { font-size:clamp(13px,3.98vw,18px); gap:2px }
-  .choice .listen.long svg { width:11px; height:11px }
-}
-.listen svg,#auditionVoicing svg { width:13px; height:13px; color:var(--secondary) }
-.choice .take { color:var(--blue); position:relative }
-.choice .take:before { content:""; position:absolute; left:12%; right:12%; height:1px; top:0; background:var(--line) }
-.choice .take svg { width:21px; height:21px; stroke-width:2.1 }
-button.auditioning:not(.slot),button.auditioning svg { color:var(--blue); background:var(--soft) }
-nav { border-top:1px solid var(--line); justify-content:space-evenly }
-nav button { flex:1; flex-direction:column; height:100%; color:#38383e; font-size:12px; gap:6px }
-nav svg { width:24px; height:24px; stroke-width:1.8 }
-#toast,noscript {
-  display:none; position:fixed; bottom:calc(12px + var(--bottom)); left:50%; transform:translateX(-50%);
-  background:var(--ink); color:white; font-size:13px; border-radius:10px; padding:10px 15px; width:max-content;
-  max-width:92vw; pointer-events:none; z-index:10;
-}
+#refresh { margin-right:-10px; color:#626c79 }
+#refresh svg { width:20px }
+#nextList { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin-inline:-9px; touch-action:pan-y pinch-zoom; min-height:0 }
+#nextList .choice { position:relative; display:grid; grid-template-rows:minmax(44px,1fr) 44px; border-radius:0; grid-template-columns:minmax(0,1fr) }
+#nextList .choice+.choice:before { content:""; position:absolute; top:9px; bottom:9px; width:1px; background:var(--line) }
+#nextList .listen { gap:4px; font-size:clamp(23px,6.45vw,29px); font-weight:610; letter-spacing:-.03em }
+#nextList .listen small { display:none }
+#nextList .listen.long { font-size:19px }
+#nextList .listen svg { color:#8994a2; height:12px; width:12px }
+#nextList .take { color:var(--blue) }
+#nextList .take svg { width:30px; height:30px; padding:5px; border-radius:50%; background:var(--pale); stroke-width:2.2 }
+#nextList .choice:has(.auditioning) { color:var(--blue) }
+#nextList .auditioning svg { color:var(--blue) }
+#nextList .choice:has(.auditioning) .take svg { background:var(--blue); color:white }
+
+/* Transport stays within thumb reach on a phone. */
+#transport { padding-inline:var(--edge); display:grid; grid-template-columns:minmax(0,1fr) 1fr auto 1fr minmax(0,1fr); align-items:center; justify-items:center; gap:5px; background:var(--wash); border-block:1px solid var(--line) }
+#meter { width:62px; justify-self:start; text-align:center; font-variant-numeric:tabular-nums; font-size:24px; line-height:1.04; font-weight:560 }
+.colon { color:#7a8390; margin-inline:3px }
+#beats { display:grid; grid-template-columns:repeat(4,1fr); gap:3px; margin-top:7px }
+#beats i { height:3px; border-radius:2px; background:#c9cfd9 }
+#beats i.on { background:var(--blue) }
+#previewLabel { color:var(--blue); font-size:12px; white-space:nowrap; line-height:23px }
+#playAll { width:clamp(60px,var(--height)*.09,78px); height:clamp(48px,var(--height)*.074,62px); border-radius:18px; background:var(--blue); color:white }
+#playAll svg,#stopAll svg { height:28px; width:28px }
+#stopAll { justify-self:end; margin-right:8px }
+#loop { justify-self:start; margin-left:8px }
+.toggle svg { height:24px; width:24px; stroke-width:2 }
+.toggle { color:#6f7a88; border-radius:12px }
+.toggle[aria-pressed=true] { color:var(--blue) }
+#drumEnabled { justify-self:end; margin-right:-4px }
+#drumEnabled[aria-pressed=true] { background:#dfebff }
+#signal { display:none }
+#app[aria-busy=true] #playAll { opacity:.55 }
+nav { justify-content:space-between; background:white }
+nav button { color:#363e49; flex:1; height:100%; flex-flow:column; font-size:11px; font-weight:530; gap:5px }
+nav svg { width:24px; height:24px; stroke-width:1.8; color:#202936 }
+#toast,noscript { display:none; position:fixed; bottom:calc(16px + var(--bottom)); left:50%; transform:translateX(-50%); color:white; background:#1f2633; font-size:13px; line-height:1.5; border-radius:10px; padding:11px 15px; width:max-content; max-width:92vw; pointer-events:none; z-index:10 }
 #toast.show,noscript { display:block }
-/* Details stay in a single native modal. Only its body scrolls. */
-#sheet {
-  width:min(100%,760px); max-width:none; background:var(--paper); color:var(--ink);
-  max-height:calc(100dvh - var(--top) - 12px); margin:auto auto 0; padding:0;
-  border:0; border-radius:20px 20px 0 0; overflow:hidden; font-size:14px;
+
+@media(min-width:700px){
+  #nextList { grid-template-columns:repeat(6,minmax(0,1fr)) }
+  #app { --edge:26px }
+  #transport { grid-template-columns:100px 1fr auto 1fr 76px; padding-inline:12% }
+  #meter { width:75px; font-size:27px }
+  #arrange { --titles:62px; --gutter:42px; --kit:clamp(72px,12dvh,112px) }
+  .trackTools button { font-size:16px }
+  #patternButton,#keepTrial { font-size:14px }
+  .slot .chord { padding-left:12px; font-size:30px }
+  .slot .chord:has(small) { font-size:26px }
+  .slot .chord.long,.slot .chord.extra { font-size:23px; padding-left:7px }
+  .clip i { max-width:12px }
+  nav { justify-content:center; gap:5vw }
+  nav button { flex:none; flex-direction:row; gap:9px; font-size:14px; padding-inline:15px }
+  .nextHead { gap:20px }
+  #pair,#previous { font-size:14px }
 }
-#sheet[open] { display:flex; flex-direction:column; outline:0 }
-#sheet::backdrop { background:rgba(15,29,55,.28) }
-#handle { height:14px; padding:6px 0 4px; flex:none; touch-action:none }
-#handle::before { content:""; display:block; margin:auto; width:38px; height:4px; border-radius:3px; background:#d3dae5 }
-.sheetHead { min-height:56px; padding:0 10px 6px 20px; border-bottom:1px solid var(--line); gap:8px; touch-action:none }
-.sheetHead h2 { margin-right:auto; font-size:19px; letter-spacing:-.02em }
-#dismiss,#testDrums { color:var(--secondary) }
-#testDrums { color:var(--blue) }
-#sheetBody { padding:14px 18px calc(20px + var(--bottom)); overflow:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch }
-#librarySheet,#ideasSheet { min-height:min(62dvh,570px) }
-select,input[type=search] { font-size:16px; height:44px; background:var(--canvas); border-radius:9px; padding:0 10px }
+/* Wide studio: keep all six recommendations at hand along the right edge. */
+@media(min-width:980px) and (min-height:630px){
+  #app { --side:clamp(320px,26vw,422px); --head:72px; --controls:92px; --edge:clamp(22px,2.15vw,42px);
+    grid-template-columns:minmax(0,1fr) var(--side); grid-template-rows:var(--head) minmax(0,1fr) var(--controls) }
+  header { grid-area:1/1/2/-1; border-bottom:1px solid var(--line); gap:23px }
+  h1 { font-size:25px; gap:9px }
+  h1 svg { width:33px; height:33px }
+  #keyButton,#tempo { font-size:17px }
+  .tempo { gap:6px; font-size:11px }
+  .tempo:before { margin-left:19px; margin-right:10px }
+  #arrange { grid-area:2/1; --gutter:48px; --kit:clamp(85px,13.5dvh,148px);
+    --titles:clamp(60px,9.6dvh,98px); --row:clamp(54px,7.4dvh,76px) }
+  #slots .chord { font-size:clamp(28px,2.6vw,41px); padding-left:12px }
+  #slots .chord:has(small) { font-size:27px; padding-left:8px }
+  #slots .chord.long,#slots .chord.extra { font-size:24px; padding-left:7px }
+  #slots .chord.extended { font-size:17px; white-space:normal }
+  #arrange.trial .chord { font-size:clamp(36px,3.45vw,54px) }
+  .voices i { height:min(11px,max(3px,var(--stepHeight)*.64)); border-radius:2px }
+  #ruler b { left:12px; font-size:13px }
+  #scale span { font-size:12px }
+  #kitLabels svg { width:19px; height:19px }
+  .clip,#kitLabels { padding-block:9px }
+  .clip i { width:54%; height:18%; max-height:5px }
+  .clip i.hit { width:72%; max-height:16px }
+  .trackTools button,#instrumentButton { font-size:16px }
+  #edits { gap:25px }
+  #edits button { font-size:15px }
+  #patternButton,#keepTrial { font-size:15px }
+  #trialLabel,#drumLength { font-size:13px }
+  #trialLabel { margin-right:12px }
+  #suggestions { grid-area:2/2; display:flex; flex-flow:column; padding:0 24px; border-left:1px solid var(--line) }
+  .nextHead { min-height:clamp(72px,10dvh,100px); gap:14px; flex-wrap:wrap; align-content:center; padding-block:10px; row-gap:0 }
+  .nextHead h2 { font-size:19px }
+  #previous span { font-size:14px; font-weight:600; color:var(--ink) }
+  #previous { order:3; flex:1 0 50%; justify-content:start }
+  #pair { order:4 }
+  #nextList { grid-template-columns:1fr; grid-template-rows:repeat(6,minmax(0,1fr)); margin:0; flex:1; max-height:760px }
+  #nextList .choice { grid-template-columns:minmax(0,1fr) 48px; grid-template-rows:1fr; border-top:1px solid var(--line) }
+  #nextList .choice+.choice:before { display:none }
+  #nextList .listen { flex-direction:row-reverse; justify-content:flex-end; gap:17px; text-align:left; font-size:27px; padding-inline:2px }
+  #nextList .listen.long { font-size:25px }
+  #nextList .listen small { display:block; font-weight:450; font-size:13px; letter-spacing:.025em; margin-top:4px; color:var(--muted) }
+  #nextList .listen svg { width:16px; height:16px; color:var(--muted) }
+  #nextList .take svg { width:35px; height:35px; padding:7px }
+  #transport { grid-area:3/1; border-bottom:0; grid-template-columns:1fr 56px 84px 56px 56px 1fr; padding-inline:var(--edge); gap:12px }
+  #stopAll,#loop,#drumEnabled { justify-self:center; margin:0 }
+  #signal { display:grid; grid-template-columns:12px clamp(65px,8vw,130px); gap:2px 4px; align-items:center; justify-self:end;
+    color:var(--muted); font-size:10px; font-weight:600 }
+  #signal i { height:6px; border-radius:2px; background:#dadee6; overflow:hidden }
+  #signal i:before { content:""; display:block; height:100%; background:#188478; width:var(--level,0%); border-radius:inherit }
+  nav { grid-area:3/2; gap:0; border-left:1px solid var(--line); border-top:1px solid var(--line) }
+  nav button { flex:1; flex-direction:column; font-size:11px; gap:6px; padding:0 }
+}
+@media(max-width:370px){
+  #app { --edge:13px }
+  header { gap:5px }
+  h1 { gap:4px; font-size:18px }
+  h1 svg { width:23px }
+  .settings #keyButton { font-size:13px }
+  .tempo:before { margin-inline:6px 1px }
+  #edits,.nextHead { gap:5px }
+  .nextHead h2 { font-size:14px }
+  .nextHead #previous { font-size:11px }
+  #stopAll,#loop { margin-inline:0 }
+  #nextList .listen { font-size:20px; gap:1px }
+  #nextList .listen.long { font-size:16px }
+  #nextList .listen svg { height:10px; width:10px }
+  .slot .chord { padding-left:4px; font-size:21px }
+  #patternButton { font-size:12px }
+}
+@container (max-height:650px) and (max-width:979px){
+  #arrange { --row:44px; --titles:40px; --kit:54px }
+  .slot .chord:has(small) { line-height:.94; font-size:16px }
+  .chord small { display:block; line-height:1.1; font-size:11px }
+  .slot .chord.extended { font-size:12px; line-height:1 }
+  .slot .chord.extended small { display:inline-block }
+  #suggestions { padding-bottom:4px; grid-template-rows:44px minmax(0,1fr) }
+  #nextList .take svg { height:27px; width:27px; padding:4px }
+  #playAll { height:46px; border-radius:14px }
+}
+@container (max-height:580px){
+  #arrange { --kit:46px; --titles:35px }
+  #kitLabels,.clip { padding-block:1px }
+  #scale span { font-size:8px }
+  #kitLabels svg { height:12px }
+}
+@container (max-height:549px) {
+  #arrange { --ruler:17px }
+}
+@media(max-height:580px){
+  #app { --head:46px; --tools:48px; --controls:58px; --candidates:134px }
+  nav button { gap:1px }
+  nav svg { width:21px; height:21px }
+}
+@media(max-height:475px) and (min-width:630px){
+  #app { --head:48px; --tools:44px; --candidates:96px; grid-template-rows:var(--head) minmax(0,1fr) var(--candidates) var(--tools); --edge:14px }
+  header,#transport { grid-area:1/1 }
+  header { gap:5px }
+  h1 { font-size:19px }
+  #transport { justify-self:center; padding:0; gap:3px; background:white; border:none; grid-template-columns:repeat(5,44px) }
+  #meter { width:43px; font-size:17px }
+  #previewLabel { font-size:10px }
+  #transport button { margin:0; width:44px; height:42px; border-radius:12px }
+  #arrange { --titles:32px; --row:40px; --ruler:15px; --kit:46px }
+  #suggestions #nextList .choice { grid-template-columns:minmax(0,1fr) 40px; grid-template-rows:auto }
+  #nextList .listen { font-size:19px }
+  #nextList .listen svg { display:none }
+  nav button { flex:1; flex-direction:row; gap:6px; font-size:12px }
+}
+
+/* Detail sheets */
+#sheet { max-width:none; width:min(100%,730px); padding:0; background:white; color:var(--ink); overflow:hidden;
+  margin:auto auto 0; border:0; border-radius:22px 22px 0 0; font-size:14px; max-height:calc(100dvh - var(--top) - 9px) }
+#sheet[open] { display:flex; flex-flow:column; outline:none }
+#sheet::backdrop { background:#0a101c66 }
+#handle { flex:none; height:15px; padding-top:6px; touch-action:none }
+#handle:before { content:""; display:block; width:36px; height:5px; border-radius:3px; background:#ced3da; margin:auto }
+.sheetHead { flex:none; height:55px; gap:8px; padding:0 11px 5px 21px; border-bottom:1px solid var(--line); touch-action:none }
+.sheetHead h2 { margin-right:auto; font-size:18px; font-weight:630; letter-spacing:-.02em }
+#dismiss svg { color:#626a76; padding:5px; width:28px; height:28px; background:#edf0f4; border-radius:50% }
+#sheetBody { padding:14px 18px calc(18px + var(--bottom)); overflow:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch }
+#librarySheet,#ideasSheet { min-height:min(64dvh,544px) }
+.line,.slider { min-height:54px; justify-content:space-between; gap:10px; font-weight:540 }
+.line span,output { font-size:13px; color:var(--muted) }
+select,input[type=search] { font-size:16px; height:44px; background:var(--wash); border-radius:10px; padding:0 11px }
 input[type=search],.full { width:100% }
-select {
-  appearance:none; -webkit-appearance:none; font-size:14px; color:var(--blue); font-weight:550; max-width:64%;
-  background:var(--canvas) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 7l5 5 5-5' fill='none' stroke='%232565ce' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 10px center / 16px;
-  padding:0 34px 0 12px;
-}
-.line,.slider { min-height:54px; justify-content:space-between; gap:10px; font-weight:550 }
-.line span,output { font-size:13px; color:var(--secondary); font-variant-numeric:tabular-nums }
+select { appearance:none; -webkit-appearance:none; font-size:14px; color:var(--blue); font-weight:550; max-width:62%;
+  background:var(--wash) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 7l5 5 5-5' fill='none' stroke='%231463de' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 10px center / 16px;
+  padding:0 34px 0 12px }
 .slider input { flex:1; height:44px; accent-color:var(--blue); margin-left:auto; -webkit-appearance:none; appearance:none }
-.slider input::-webkit-slider-runnable-track { height:5px; background:#dbe3f0; border-radius:4px }
-.slider input::-webkit-slider-thumb { -webkit-appearance:none; background:var(--blue); width:22px; height:22px; border-radius:50%; margin-top:-8.5px }
+.slider input::-webkit-slider-runnable-track { height:5px; background:#d9e0ea; border-radius:4px }
+.slider input::-webkit-slider-thumb { -webkit-appearance:none; background:white; border:1px solid #cbd4e2; box-shadow:0 1px 4px #202f4936; width:24px; height:24px; border-radius:50%; margin-top:-9.5px }
 .slider output { min-width:38px; text-align:right }
-.segments { display:flex; padding:3px; border-radius:10px; background:var(--canvas); gap:3px }
-.segments button { flex:1; min-height:40px; font-size:13px; border-radius:7px; color:var(--secondary) }
-.segments button[aria-pressed=true] { background:white; box-shadow:0 1px 4px #273f671f }
+.segments { display:flex; padding:3px; border-radius:10px; background:var(--wash); gap:3px }
+.segments button { flex:1; min-height:39px; font-size:13px; border-radius:7px; color:var(--muted) }
+.segments button[aria-pressed=true] { background:white; color:var(--ink); box-shadow:0 1px 4px #17273822 }
 #key { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; margin-top:18px }
-#key button { font-size:17px; min-height:50px; background:var(--canvas) }
+#key button { font-size:17px; min-height:49px; background:var(--wash) }
 #key button[aria-pressed=true],button.primary { color:white; background:var(--blue) }
-#filters { margin:12px 0 6px }
-#voicing { display:flex; align-items:center; justify-content:space-between; gap:6px; margin:6px 0 12px; background:var(--paper); position:sticky; top:-14px; padding:6px 0; z-index:1; border-bottom:1px solid var(--line) }
-#voicing select { padding-inline:8px 26px; max-width:36%; background-position:right 6px center }
+#filters { margin:12px 0 3px }
+#voicing { display:flex; align-items:center; justify-content:space-between; gap:6px; background:white; position:sticky; top:-14px; padding:8px 0 12px; z-index:1; border-bottom:1px solid var(--line) }
+#voicing select { padding-inline:8px 26px; max-width:39%; background-position:right 6px center }
 #voicing button { padding:0 9px }
-#auditionVoicing { font-size:16px; letter-spacing:-.03em; padding:0!important }
-#library,.variations { display:grid; grid-template-columns:repeat(auto-fill,minmax(98px,1fr)); gap:8px }
-#library .choice { grid-template-rows:64px 44px }
-#library .listen { flex-direction:column; gap:3px; font-size:17px }
-#library .chosen { box-shadow:inset 0 0 0 2px var(--blue) }
-#library small,.variations small { font-weight:450; font-size:11px; color:var(--secondary) }
-.take,.full,#resetDrums { color:var(--blue) }
-.phrase { display:grid; grid-template-columns:1fr auto; align-items:center; gap:9px; border-top:1px solid var(--line); padding:12px 0 }
-.phrase h3 { font-size:14px; margin:0; line-height:1.6 }
-.phrase .notes { grid-column:1/3; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; font-variant-numeric:tabular-nums }
-.phrase .notes span { background:var(--soft); padding:10px 2px; font-weight:600; color:#214e93; font-size:15px; text-align:center; border-radius:6px }
+#voicing #auditionVoicing { font-size:18px; letter-spacing:-.02em; padding:0; flex-shrink:1; overflow-wrap:anywhere }
+#auditionVoicing svg,.phrase svg,#soundPreview svg { width:14px; height:14px; color:var(--blue) }
+#library,.variations { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:12px }
+#library .choice { display:flex; border-bottom:1px solid var(--line); gap:3px; align-items:center; height:68px }
+#library .listen { flex:1; flex-direction:column; align-items:start; padding:6px; gap:3px; font-size:17px; letter-spacing:-.02em }
+#library .take { font-size:12px; padding-inline:4px; min-width:38px }
+#library .chosen .listen,.auditioning:not(.slot),#resetDrums,#testDrums,#previewTarget,#applyTones,#sheet .line button,#soundPreview,.take,.full { color:var(--blue) }
+#library .chosen .listen { background:var(--pale) }
+#library small,.variations small { font-weight:450; font-size:11px; color:var(--muted) }
+#styleLine { margin-top:10px }
+#styleLine select { min-width:138px }
+.phrase { display:grid; grid-template-columns:1fr auto; align-items:center; gap:7px; border-top:1px solid var(--line); padding:12px 0 }
+.phrase h3 { font-size:14px; font-weight:590 }
+.phrase .notes { grid-column:1/3; display:grid; grid-template-columns:repeat(4,1fr); background:var(--panel); color:white; border-radius:7px; overflow:hidden }
+.phrase .notes span { padding:12px 2px; font-weight:550; border-right:1px solid #3d4756; font-size:15px; text-align:center; overflow-wrap:anywhere }
+.phrase:has(.auditioning) .notes { background:#174581 }
 .phrase .buttons { display:flex; gap:5px }
 .phrase button { font-size:13px; padding:0 10px; gap:2px }
-.phrase svg { width:14px; height:14px }
-.variations { grid-template-columns:repeat(auto-fill,minmax(145px,1fr)) }
-.variations button { flex-direction:column; background:var(--canvas); padding:12px 4px; font-size:17px }
-.empty { grid-column:1/-1; padding:20px 0; color:var(--secondary); font-size:14px }
+.variations button { flex-direction:column; border-block-start:1px solid var(--line); border-radius:0; padding:12px 4px; font-size:17px }
+.empty { grid-column:1/-1; padding:20px 0; color:var(--muted) }
+#drumGrid { background:var(--panel); margin:7px -8px; padding:6px 8px 10px; border-radius:10px }
 .step-row { display:grid; grid-template-columns:46px repeat(8,minmax(0,1fr)); align-items:center }
-.step-row span { font-weight:550; color:var(--secondary); font-size:12px }
-.step-row:not(.indexes) { margin-bottom:1px }
-.step-row.indexes { height:28px; margin-top:4px; text-align:center; font-variant-numeric:tabular-nums }
+.step-row span { font-weight:500; color:#ced6e0; font-size:12px }
+.step-row.indexes { height:28px; text-align:center }
 .step-row button { position:relative; width:100%; min-height:44px }
-.step-row button:before { content:""; position:absolute; inset:2px; border-radius:5px; background:#e6ebf3 }
-.step-row button:nth-child(4n+2):before { background:#d5deeb }
-.step-row button[aria-pressed=true]:before { background:var(--blue) }
-.step-row button.current:before { box-shadow:inset 0 0 0 2px var(--red) }
-#resetDrums { font-size:13px; margin-top:4px }
+.step-row button:before { content:""; position:absolute; inset:2px; border-radius:4px; background:#293341 }
+.step-row button:nth-child(4n+2):before { background:#394553 }
+.step-row button[aria-pressed=true]:before { background:var(--mint) }
+.step-row button.current:before { box-shadow:inset 0 0 0 2px var(--cursor) }
+#resetDrums { font-size:13px }
 #resetDrums svg { width:18px }
+#drumSheet .slider input { accent-color:#087e79 }
 #menuSheet>button { width:100%; min-height:54px; gap:12px; justify-content:flex-start; border-bottom:1px solid var(--line); border-radius:0; font-weight:530; font-size:15px }
 #menuSheet>button svg { width:20px }
-#menuSheet small,kbd { margin-left:auto; color:var(--secondary); font-size:12px; font-family:inherit }
-#menuSheet .line { min-height:64px; border-bottom:1px solid var(--line) }
+#menuSheet small,kbd { margin-left:auto; color:var(--muted); font-size:12px; font-family:inherit }
 #menuSheet #clear { color:var(--red); border-bottom:none }
-.version,.shortcuts { color:var(--secondary); text-align:center; font-size:12px; margin-top:16px }
-@media (hover:none) { .shortcuts,kbd { display:none } }
-@media (hover:hover) {
-  button:not(:disabled):hover { filter:brightness(.955); color:var(--blue) }
-  button.primary:not(:disabled):hover,.slot.selected:not(:disabled):hover,#playAll:hover { color:white; filter:brightness(.9) }
-  .choice button:not(:disabled):hover { background:var(--soft) }
-}
-@media (min-width:700px) {
-  #nextList { grid-template-columns:repeat(6,minmax(0,1fr)) }
-  .choice .listen { gap:10px; font-size:23px }
-  .choice .listen svg { width:15px; height:15px }
-  nav { justify-content:center; gap:clamp(24px,6vw,100px) }
-  nav button { flex:none; flex-direction:row; gap:10px; min-width:150px; font-size:14px }
-  #pair { font-size:13px; margin-right:20px }
-  #sheetBody { padding:18px 24px calc(24px + var(--bottom)) }
-  .step-row { grid-template-columns:52px repeat(16,minmax(0,1fr)) }
-  .sheetHead { padding-inline:24px 16px }
-  #library { grid-template-columns:repeat(6,1fr) }
-}
-@media (min-width:960px) {
-  #app { --head:clamp(64px,9dvh,86px); grid-template-rows:var(--head) minmax(0,1fr) var(--suggest) var(--tools); --pad:max(4.5vw,(100vw - 1440px)/2) }
-  header,#transport { grid-area:1/1 }
-  #transport { justify-self:center; border:0; padding:0; gap:16px }
-  #keyButton,#tempo { font-size:17px }
-  .nextHead h2 { font-size:17px }
-}
-@media (max-width:365px) {
-  #app { --pad:12px }
-  header { gap:3px }
-  h1 { font-size:17px; gap:3px }
-  h1 svg { width:21px }
-  #transport { gap:6px }
-  #drumEnabled { padding-inline:8px; gap:4px }
-  #meter { font-size:19px; min-width:52px }
-  .choice .listen { font-size:15px; gap:2px }
-  #pair { margin-right:2px; gap:3px }
-}
-@media (max-height:640px) {
-  nav button { gap:4px }
-}
-@media (max-height:500px) {
-  #app { --head:44px; --transport:48px; --tools:44px; --suggest:98px }
-  #playAll { width:44px }
-  #arrange { --ruler:16px; padding-bottom:4px }
-  #ruler { font-size:10px }
-  #suggestions { padding-bottom:6px }
-  .choice { grid-template-columns:minmax(0,1fr) 40%; grid-template-rows:auto }
-  .choice .take:before { height:auto; width:1px; inset:12% auto 12% 0 }
-  .choice .listen { font-size:14px; gap:0 }
-  .choice .listen svg,nav svg { display:none }
-  .slot .voices { display:none }
-  .slot { justify-content:center }
-  .clip { padding-block:2px }
-}
-@media (max-height:500px) and (min-width:650px) {
-  #app { --head:52px; --lane:36px; --suggest:84px; grid-template-rows:var(--head) minmax(0,1fr) var(--suggest) var(--tools) }
-  header,#transport { grid-area:1/1 }
-  #transport { justify-self:center; padding:0; gap:6px; border:0 }
-  h1 { font-size:18px }
-  #drumEnabled span { display:none }
-  #meter { margin-left:0; font-size:17px; min-width:46px }
-  #arrange { --lane:36px }
-  #suggestions { grid-template-rows:38px minmax(0,1fr) }
-  .step-row button { min-height:40px }
-}
-#previous { gap:3px; padding:0 5px; font-size:12px; color:var(--blue); font-weight:570; margin-right:8px }
-#previous svg { width:13px; height:13px }
-#previous.reference { background:var(--soft) }
-#applyTones { font-size:16px; padding-inline:9px }
-#soundSheet h3 { font-size:14px; margin:0 }
-#instruments,#patterns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px }
-#instruments button,#patterns button {
-  flex-direction:column; min-height:63px; background:var(--canvas); font-size:14px;
-  border-radius:11px; color:var(--ink); padding:10px 12px; gap:5px; position:relative;
-}
-#instruments button { align-items:flex-start; text-align:left }
-#instruments strong { font-weight:640; font-size:15px; letter-spacing:-.02em }
-#instruments svg { position:absolute; right:8px; top:10px; width:18px; height:18px; display:none }
-#instruments [aria-pressed=true] svg { display:block }
-#patterns button { padding-inline:4px; font-size:13px }
-#patterns svg { width:100px; height:21px; stroke:none; fill:currentColor; color:#797f8b }
-#instruments button[aria-pressed=true],#patterns button[aria-pressed=true] {
-  box-shadow:inset 0 0 0 1.5px var(--blue); background:var(--soft); color:var(--blue)
-}
-#patterns [aria-pressed=true] svg { color:var(--blue) }
-#soundSheet .line { min-height:45px }
-#draftName { max-width:50vw; line-height:1.1; color:inherit; font-size:24px; letter-spacing:-.035em; font-weight:690 }
-#draftPlay { padding:0 6px; margin-left:-6px }
+.version,.shortcuts { color:var(--muted); text-align:center; font-size:12px; margin-top:16px }
+#credits { text-align:center; color:var(--muted); font-size:12px; line-height:1.5; margin:8px auto; max-width:500px }
+#credits summary { padding:8px }
+#credits p { margin-block:6px }
+#credits a { color:var(--blue) }
+#onBar { font-size:12px; margin-left:auto }
+#soundSheet h3 { font-size:15px; font-weight:610 }
+#instruments,#patterns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
+#instruments { background:var(--panel); border-radius:11px; overflow:hidden }
+#instruments button { position:relative; min-height:68px; padding:11px 13px; gap:7px; align-items:start; flex-direction:column;
+  border-radius:0; border:1px solid #2b333f; color:#e4eaf3 }
+#instruments strong { font-weight:540; font-size:14px; letter-spacing:-.015em }
+#instruments button[aria-pressed=true] { background:#164788; color:white }
+#instruments button svg:last-child { display:none }
+#instruments button[aria-pressed=true] svg:last-child { display:block; position:absolute; top:10px; right:7px; width:15px; height:16px }
+#instruments .wave { width:100%; height:24px; stroke:#849cb7; stroke-linecap:round; stroke-width:1.45 }
+#instruments button[aria-pressed=true] .wave { stroke:#9dd9ff }
+#patterns { gap:1px 14px }
+#patterns button { min-height:56px; justify-content:start; padding-inline:4px; gap:8px; border-radius:0; border-bottom:1px solid var(--line); font-size:12px; font-weight:500 }
+#patterns button svg { width:clamp(40px,12vw,82px); height:19px; stroke:none; fill:currentColor; color:#7a899e }
+#patterns button[aria-pressed=true],#patterns button[aria-pressed=true] svg { color:var(--blue); font-weight:650 }
+#sheetBody:has(#soundSheet:not([hidden])) { padding-top:0 }
+#applyTones { padding:0 8px; font-size:16px }
+#draftName { max-width:50vw; line-height:1.1; color:var(--ink); font-size:26px; letter-spacing:-.03em; font-weight:620; overflow-wrap:anywhere }
 #draftName.extended { font-size:17px }
-#draftKeyboard { height:96px; margin:8px 0 16px }
-.noteRow { display:grid; grid-template-columns:minmax(72px,1fr) repeat(4,minmax(44px,58px)); gap:6px; align-items:center; padding:4px 0 }
-.noteRow button { background:var(--canvas); font-variant-numeric:tabular-nums; font-size:14px; color:var(--secondary) }
-.noteRow button[data-solo] { justify-content:flex-start; background:transparent; color:var(--ink); font-size:17px; font-weight:600 }
-.noteRow button[data-delta="1"],.noteRow button[data-delta="-1"] { background:var(--soft); color:var(--blue) }
-.noteRow button svg { height:19px; width:19px }
-.noteRow button[data-solo] svg { height:16px; width:16px; color:var(--secondary) }
+#draftPlay { flex-shrink:1 }
+#draftPlay svg { width:18px }
+#draftInversion { max-width:48% }
+.keyboard { height:clamp(84px,14dvh,130px); margin:12px 0 16px; background:#bcc5d1; border:1px solid #b9c1cd; position:relative; overflow:hidden; isolation:isolate; border-radius:8px }
+.keyboard button { position:absolute; top:0; min-height:0; font-size:10px; display:flex; align-items:end; font-weight:560; padding-bottom:6px }
+.keyboard .natural { width:var(--white); height:100%; background:white; color:#8893a5; border-radius:0 0 3px 3px; box-shadow:inset -1px 0 #c4cbd6,inset 0 -3px #e2e6eb }
+.keyboard .accidental { width:calc(var(--white)*.62); transform:translateX(-50%); z-index:1; color:white; height:60%; border-radius:0 0 3px 3px; background:#242935; box-shadow:inset 0 -4px #0f131b,0 2px 2px #1d253536 }
+.keyboard .held { font-size:12px; font-weight:650; color:white; background:#286adb; box-shadow:inset 0 -3px #194aa0,inset -1px 0 #154b96 }
+.keyboard .accidental.held { background:#12409c; font-size:10px }
+.keyboard button:active,.keyboard button.auditioning { background:#73c1ff; color:var(--ink); opacity:1 }
+.noteRow { display:grid; grid-template-columns:minmax(68px,1fr) repeat(4,minmax(44px,68px)); gap:6px; align-items:center; padding:4px 0 }
+.noteRow button { background:var(--wash); font-size:14px; color:var(--muted) }
+.noteRow button[data-solo] { justify-content:flex-start; background:transparent; color:var(--ink); font-size:17px; font-weight:560 }
+.noteRow button[data-delta="1"],.noteRow button[data-delta="-1"] { background:var(--pale); color:var(--blue) }
+.noteRow button svg { height:18px; width:18px }
+.noteRow button[data-solo] svg { height:16px; width:16px; color:var(--muted) }
 .noteRow.modified button[data-solo] { color:var(--blue) }
 #toneSheet .line:last-child { margin-top:10px; border-top:1px solid var(--line) }
 #toneSheet .line:last-child button { font-size:13px }
-#styleLine { margin-top:10px }
-#styleLine select { min-width:140px }
-#ideasSheet .phrase h3 { letter-spacing:-.02em }
-#ideasSheet .notes span { overflow-wrap:anywhere }
-@media (min-width:700px) {
-  #instruments { grid-template-columns:repeat(3,1fr) }
-  #patterns { grid-template-columns:repeat(4,1fr) }
-  #previous { font-size:14px; margin-right:18px }
-  #monitor .keyboard { height:clamp(74px,var(--usable) * .145,158px) }
-  .keyboard button { font-size:12px; padding-bottom:9px }
-  .keyboard .held { font-size:14px }
-  .keyboard .accidental.held { font-size:12px }
-}
-@media (max-width:365px) {
-  #previous { margin-right:2px; font-size:11px }
-  .nextHead h2 { font-size:14px }
-  #instruments button { padding-inline:7px }
-  .monitorHead { gap:4px }
-  .settings #keyButton { padding-inline:6px; font-size:13px }
-  #hearBar { font-size:16px }
-}
-@media (max-height:730px) {
-  #instruments button,#patterns button { min-height:55px; padding-block:6px; gap:3px }
-  #soundSheet .line { min-height:40px }
-  #sheetBody:has(#soundSheet:not([hidden])) { padding-top:3px }
-  #draftKeyboard { height:75px }
-}
-/* The transport, score and keys share a baseline grid. */
-:root {
-  --ink:#181a20; --secondary:#606a7a; --blue:#1262dd; --soft:#eaf2ff;
-  --canvas:#f1f3f7; --line:#e2e5eb; --cyan:#177d78; --region:#3473dc;
-  font-family:-apple-system,BlinkMacSystemFont,system-ui,"Helvetica Neue","Hiragino Sans",sans-serif;
-}
-#app { --head:clamp(48px,var(--usable)*.072,66px); --transport:clamp(62px,var(--usable)*.098,84px);
-  --tools:clamp(54px,var(--usable)*.08,74px); --suggest:clamp(144px,var(--usable)*.207,172px) }
-header { gap:10px }
-h1 { font-weight:660; letter-spacing:-.04em; gap:6px; font-size:clamp(18px,5.25vw,24px) }
-h1 svg { padding:0; background:none; color:var(--blue); width:26px; height:26px; border-radius:0 }
-.settings { height:32px; background:none }
-#keyButton { padding:0 11px 0 2px; gap:4px; font-weight:570 }
-#keyButton svg { width:12px }
-.tempo { font-weight:590; padding-right:0 }
-.tempo:before { height:14px; margin-right:4px; background:#cacdd5 }
-#tempo { font-weight:600; width:3.15ch }
-#more svg { width:25px; height:25px; background:none; padding:2px; border:1.5px solid currentColor }
-#transport { display:grid; grid-template-columns:1fr 1fr auto 1fr 1fr; align-items:center; justify-items:center;
-  gap:4px; border:0; padding-bottom:8px }
-#meter { grid-area:1/1; width:61px; margin:0; justify-self:start; font-size:23px; font-weight:550 }
-#beats { margin-top:5px; gap:4px }
-#beats i { height:3px; background:#d8dde6 }
-#beats i.on { background:var(--blue) }
-.colon { margin:0 3px; font-weight:640; color:var(--ink) }
-#counter { letter-spacing:.005em }
-#stopAll { grid-area:1/2; justify-self:end; margin-right:12px }
-#stopAll:disabled { opacity:.46 }
-#stopAll svg { width:25px; height:25px }
-#playAll { grid-area:1/3; width:clamp(48px,var(--usable)*.066,56px); box-shadow:0 3px 7px #105cca22 }
-#playAll svg { width:53%; height:53% }
-#loop { grid-area:1/4; justify-self:start; margin-left:12px }
-#drumEnabled { grid-area:1/5; justify-self:end }
-#drumEnabled span { display:none }
-.toggle { position:relative; isolation:isolate; color:#697382; background:none; padding:0 }
-.toggle[aria-pressed=true]:before { content:""; z-index:-1; position:absolute; inset:4px 1px; border-radius:11px; background:var(--soft) }
-.toggle svg { width:22px; height:22px; stroke-width:1.85 }
-#app[aria-busy=true] #playAll { opacity:.55 }
-
-#arrange { --lane:clamp(44px,var(--usable)*.059,55px); --ruler:clamp(18px,var(--usable)*.025,25px);
-  padding-bottom:0; background:#f5f7fa; border-block:1px solid var(--line) }
-.laneHead { justify-content:flex-start; gap:9px }
-.laneHead button { gap:7px; font-size:15px; font-weight:600; letter-spacing:-.012em }
-.laneHead svg:not(.chevron) { color:var(--blue); width:21px; height:21px }
-.laneHead .chevron { color:#737c8a; width:13px }
-#toneSettings,#edits { margin-left:auto }
-#trialLabel { color:var(--blue); font-size:11px; font-weight:590; padding:2px 6px; border:1px solid #b6ccee; border-radius:5px }
-#patternButton { font-weight:510; gap:6px }
-#patternButton svg:first-child { margin:0 }
-#insert svg { width:16px }
-#deleteBar svg,#deselect svg { color:inherit; width:18px; height:18px }
-#ruler { color:#657080; font-weight:590; font-size:11px }
-#ruler>span { border:0; padding-right:1px; align-items:end }
-#ruler>span:before { content:""; height:75%; position:absolute; left:0; width:1px; background:#b4bdc9 }
-#ruler b { top:auto; bottom:1px; left:6px; line-height:1.24 }
-#ruler i { border-color:#cdd4df; height:24% }
-#ruler i:nth-of-type(2) { height:40% }
-#ruler .now { color:#bd4619 }
-.slot,.blank { width:calc(var(--bar) - 2px); margin-right:2px; border-radius:6px }
-.slot { background:var(--region); color:white; align-items:flex-start; padding:clamp(6px,1.2dvh,13px) 8px; gap:3px;
-  border:0; position:relative }
-.slot .chord { font-size:clamp(20px,5.8vw,24px); letter-spacing:-.035em; line-height:1.14; font-weight:650 }
-.quality { font-size:.77em; letter-spacing:-.028em; font-weight:550; margin-left:.035em }
-.chord small { display:inline; font-weight:530; font-size:.65em; margin-left:1px }
-.chord:has(small) { white-space:normal; max-width:100%; line-height:1.04 }
-.chord:has(small) small { display:inline-block }
-.voices { color:#cce3ff; height:58%; opacity:.96 }
-.voices i { border-radius:1px; height:clamp(2px,.36dvh,4px) }
-.slot.selected { color:#103d86; background:#d5e7ff; box-shadow:inset 0 0 0 2px #145ac5 }
-.slot.selected .voices { color:#3573ce }
-.slot.playing:not(.selected),.slot.auditioning:not(.selected) { background:#1554c9; box-shadow:none }
-.slot.playing.selected { box-shadow:inset 0 0 0 2px #145ac5 }
-.slot.playing:not(.selected) .voices,.slot.auditioning:not(.selected) .voices { color:white }
-.slot.add { align-items:center; background:#e8edf5; border:0; border-radius:6px }
-.blank { border:0; background:#eceff4 }
-.drumHead { background:#f5f7fa }
-#drumButton { font-size:15px; font-weight:600; gap:7px }
-#drumButton svg:first-child { color:var(--cyan) }
-#grooveName { font-size:13px; font-weight:480; color:var(--secondary); padding-left:10px; margin-left:3px; border-left:1px solid #c9d0da; line-height:1.05 }
-#keepTrial { margin-left:auto; color:var(--blue); font-size:13px; gap:3px }
-#keepTrial svg { width:16px }
-#drumLength { margin-left:auto; font-variant-numeric:tabular-nums; color:var(--secondary) }
-#drumLength:empty { display:none }
-.clip { background:#d9efe9; border:0; gap:1px; padding:clamp(5px,1.1dvh,11px) 3px; border-radius:6px;
-  width:calc(var(--bar) - 2px); margin-right:2px }
-.clip:first-child,.clip:last-child { border-radius:6px }
-.clip i { height:48%; border-radius:1px; background:#c1e2dc }
-.clip i:nth-child(4n+1):not(.hit) { background:#b2d9d1 }
-.clip i.hit { background:#22847e; height:68% }
-.clip i.hit:nth-child(-n+16) { background:#43a49b; height:53% }
-.clip i.hit:nth-child(n+33) { background:#137570 }
-.clip.rest { background:#e8edf2; opacity:.56 }
-.clip.rest i { visibility:hidden }
-#playhead { z-index:3; background:#fa6636; box-shadow:0 0 0 1px #ffffff87 }
-#playhead:before { border:0; width:12px; height:11px; background:inherit; clip-path:polygon(0 0,100% 0,100% 56%,50% 100%,0 56%) }
-
-#monitor { margin:clamp(10px,1.85dvh,18px) calc(-1 * var(--pad)) 0; padding:0 var(--pad) clamp(12px,1.85dvh,18px);
-  background:white; border-top:1px solid var(--line) }
-.monitorHead { height:clamp(46px,var(--usable)*.07,63px) }
-#hearBar { font-size:22px; gap:8px; font-weight:625 }
-#hearBar svg { width:19px }
-#editTones { font-size:13px; font-weight:540 }
-#quickInversion { margin-right:4px }
-.keyboard { border-radius:8px; background:#ced3dc; border-color:#b9c1cd; height:clamp(72px,var(--usable)*.125,117px) }
-.keyboard .natural { box-shadow:inset 0 1px 4px #0a12220b,inset -1px 0 #c4cbd6,inset 0 -3px #e2e6eb; color:#8893a5 }
-.keyboard .accidental { height:59%; border-radius:0 0 3px 3px; background:#242935; box-shadow:inset 0 -4px #0f131b,inset 0 0 0 1px #0c14214f,0 2px 2px #1d253536 }
-.keyboard .natural.held { color:#1250b6; background:#d6e7ff; box-shadow:inset 0 -3px #77a9f7,inset -1px 0 #aac5ed }
-.keyboard .accidental.held { background:#346fd8; box-shadow:inset 0 -3px #194aa0,0 2px 3px #082c6e39 }
-.keyboard .natural.sounding,.keyboard .accidental.sounding { color:white; background:var(--blue); box-shadow:inset 0 -3px #154b96,inset -1px 0 #144998 }
-#suggestions { grid-template-rows:clamp(44px,var(--usable)*.065,56px) minmax(0,1fr); padding-bottom:clamp(10px,var(--usable)*.017,16px); background:white }
-.nextHead h2 { font-size:16px; font-weight:620; letter-spacing:-.02em }
-#nextList { gap:8px }
-#nextList .choice { background:#f1f4f8; border-radius:12px; grid-template-rows:minmax(44px,1fr) clamp(44px,5.7dvh,48px); overflow:hidden }
-#nextList .listen { font-size:clamp(20px,5.7vw,24px); font-weight:630; gap:3px; padding-top:5px; border-radius:0 }
-#nextList .listen.long { font-size:clamp(15px,4.3vw,21px) }
-#nextList .listen svg { width:10px; height:11px; color:#757f91 }
-#nextList .take { border-radius:0; padding-bottom:7px }
-#nextList .take:before { display:none }
-#nextList .take svg { color:#1c64ce; height:29px; width:29px; padding:5px; border-radius:50%; background:#dde9fc }
-#nextList .choice:has(.auditioning) { box-shadow:inset 0 0 0 2px var(--blue); background:var(--soft) }
-#nextList .auditioning { background:none }
-#pair i { height:21px; width:35px }
-#pair i:after { height:17px; width:17px; box-shadow:0 1px 3px #15233929 }
-#previous,#pair { font-weight:520 }
-#refresh { color:var(--secondary) }
-nav button { font-weight:510; color:#323c4e; gap:5px; font-size:11px }
-nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
-#credits { text-align:center; color:var(--secondary); font-size:12px; line-height:1.5; margin:8px auto; max-width:500px }
-#credits summary { cursor:pointer; padding:8px }
-#credits p { margin-block:6px }
-#credits a { color:var(--blue) }
-@media(hover:hover){
-  .slot:not(.add):not(.selected):hover { color:white; filter:brightness(.92) }
-  .slot.selected:not(:disabled):hover { color:#113d77 }
-}
-@media(min-width:700px) {
-  #transport { grid-template-columns:82px 52px auto 52px 52px; justify-content:center; gap:9px }
-  #stopAll,#loop { margin-inline:0; justify-self:center }
-  #meter { font-size:24px }
-  #nextList { gap:12px }
-  .slot { padding-inline:11px }
-  .slot .chord { font-size:25px }
-  .clip { gap:2px; padding-inline:6px }
-  #nextList .choice { grid-template-columns:1fr 48px; grid-template-rows:auto; align-items:stretch; background:#f0f4fa }
-  #nextList .listen,#nextList .take { padding:0 }
-  #nextList .listen { gap:6px }
-  #nextList .take { border-left:1px solid #e2e6ec }
-  #nextList .take svg { background:none; width:33px; height:33px }
-  #app { --suggest:clamp(123px,var(--usable)*.16,143px) }
-  nav button { font-size:14px; gap:10px }
-  #monitor .keyboard { height:clamp(78px,var(--usable)*.144,150px) }
-}
-@media(min-width:960px) {
-  #app { --head:clamp(72px,9dvh,86px); --pad:max(3.8vw,(100vw - 1440px)/2) }
-  #transport { padding:0 }
-  #playAll { width:46px }
-  h1 svg { height:32px; width:32px }
-  #keyButton { padding-right:16px }
-  .tempo { padding-right:4px }
-  .tempo:before { margin-right:10px }
-}
-@container (max-height:730px) {
-  .voices i { height:1.7px }
-  #monitor { margin-top:9px; padding-bottom:10px }
-  #keyboard { height:clamp(74px,11.6cqh,82px) }
-  #monitor .monitorHead { height:44px }
-  .slot { padding:6px }
-}
-@container (max-height:665px) {
-  #app #transport { padding-bottom:4px }
-  #monitor { margin-top:7px; padding-bottom:7px }
-  #arrange { --lane:44px; --ruler:16px }
-  #keyboard { height:74px }
-}
-@container (max-height:640px) {
-  #monitor { margin-top:6px; padding-bottom:0 }
-  #keyboard { display:none }
-}
-@container (max-height:570px){
-  .slot { justify-content:center }
-  .slot .voices { display:none }
-}
-@media(max-width:365px){
-  header { gap:1px }
-  .laneHead button { font-size:13px }
-  #edits button { font-size:12px }
-  #nextList { gap:5px }
-  #trialLabel { display:none }
-  .slot { padding-inline:4px }
-  #nextList .listen { font-size:17px }
-  #previous { margin-right:0 }
-}
-@media(max-height:500px){
-  #app { --head:44px; --transport:48px; --tools:44px; --suggest:98px }
-  #app #transport { padding-bottom:0 }
-  #playAll { width:44px }
-  #suggestions { padding-bottom:6px }
-  #nextList .choice { grid-template-columns:minmax(0,1fr) 40%; grid-template-rows:auto }
-  #nextList .listen,#nextList .take { font-size:14px; padding:0 }
-}
-@media(max-height:500px) and (min-width:650px) {
-  #app { --head:50px; --suggest:90px }
-  #transport { grid-template-columns:54px repeat(4,44px); gap:2px }
-  #arrange { --lane:36px }
-  #meter { font-size:16px; width:50px }
-  #stopAll,#loop { margin:0 }
-  #trialLabel { display:none }
-  #suggestions { grid-template-rows:38px minmax(0,1fr) }
-}
-#arrange { grid-template-rows:var(--lane) minmax(0,1fr) var(--lane) auto }
-#arrange #tracks { grid-template-rows:var(--ruler) minmax(48px,1.52fr) minmax(48px,1fr) }
-#slots { padding-top:3px }
-#drumTrack { padding-top:5px }
-.drumHead { position:static; width:100%; z-index:auto }
-#monitor { margin-top:0 }
-#meter { font-family:ui-rounded,system-ui,sans-serif }
-#meter .colon { margin-inline:2px }
-#drumLength { font-size:12px; font-weight:500; letter-spacing:0 }
-#keyboard .held.sounding { background:#266fde }
-#heard { display:flex; align-items:center; height:clamp(46px,var(--usable)*.07,63px); gap:12px }
-#monitor:has(#heard:not([hidden])) .monitorHead { display:none }
-#heardName { font-weight:640; font-size:22px; letter-spacing:-.025em; overflow-wrap:anywhere; line-height:1.04 }
-#heardNotes { color:#54647a; font-size:13px; white-space:pre; font-weight:500 }
-#heardBar { margin-left:auto; font-size:13px; color:var(--blue); font-weight:550; white-space:nowrap }
-.slot .chord,#nextList .listen { letter-spacing:-.018em }
-.slot .quality,#nextList .quality { letter-spacing:-.015em; font-weight:530; font-size:.74em }
-#nextList .listen svg { margin-left:2px }
-#app h1 { letter-spacing:-.032em }
-@container (max-height:730px){
-  #heard { height:44px }
-}
-@container (max-height:565px){
-  #arrange { --lane:44px }
-  #arrange #tracks { grid-template-rows:16px minmax(47px,1.4fr) minmax(44px,1fr) }
-  #drumTrack { padding-top:3px }
-}
-@container (max-height:535px){
-  #arrange { padding-bottom:0 }
-}
-@media (min-width:960px) and (min-height:680px){
-  #arrange { grid-template-columns:188px minmax(0,1fr); column-gap:18px; grid-template-rows:var(--ruler) minmax(97px,1.52fr) minmax(90px,1fr) auto;
-    padding-top:22px; --ruler:25px; }
-  #arrange>.laneHead { grid-area:2/1; flex-flow:column; justify-content:center; align-items:start; gap:0 }
-  #arrange>.drumHead { grid-area:3/1; border-top:1px solid var(--line) }
-  #timeline { grid-area:1/2/4/3 }
-  #monitor { grid-area:4/1/5/-1; margin-top:22px }
-  #toneSettings,#edits,#keepTrial { margin:0 }
-  #instrumentButton,#drumButton { font-size:17px }
-  #instrumentButton svg:first-child,#drumButton svg:first-child { width:25px; height:25px }
-  #toneSettings { gap:0 }
-  #patternButton { font-size:14px; color:var(--secondary); margin-left:32px }
-  #patternButton svg:first-child { display:none }
-  #trialLabel { display:none }
-  #keepTrial { margin-left:30px }
-  #drumLength { margin:0 0 0 32px; line-height:2; font-size:13px }
-  #drumLength:empty { display:none }
-  #tracks { min-height:0 }
-  #arrange #tracks { grid-template-rows:var(--ruler) minmax(97px,1.52fr) minmax(90px,1fr) }
-  .slot,.blank,.clip { width:calc(var(--bar) - 4px); margin-right:4px; padding-inline:10px }
-  .trial .slot { padding:15px }
-  .trial .slot .chord { font-size:29px }
-  .trial .clip { gap:4px; padding-inline:12px }
-  .trial .clip i { border-radius:2px }
-  #drumTrack { padding-top:7px }
-  .slot .chord { font-size:23px }
-  #drumButton { gap:7px }
-  #drumButton #grooveName { font-size:14px }
-  #patternButton,#drumLength { font-size:14px }
-}
-#sheet .sheetHead { min-height:54px; padding-bottom:4px }
-#sheet .sheetHead h2 { letter-spacing:-.025em; font-weight:620 }
-#dismiss svg { width:27px; height:27px; background:#eef0f4; color:#575f6e; padding:5px; border-radius:50% }
-#sheetBody:has(#soundSheet:not([hidden])) { padding-top:4px }
-#soundSheet h3 { font-size:15px; font-weight:600 }
-#instruments { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
-#instruments button { padding:10px 0; align-items:center; gap:4px; background:#f4f6f9 }
-#instruments strong { font-weight:560; font-size:clamp(11px,3.1vw,14px); white-space:nowrap }
-#instruments button svg:first-child { display:block; position:static; stroke:none; width:64px; height:45px }
-#instruments button svg:last-child { top:6px; right:6px; width:14px; height:14px; background:var(--blue); padding:2px; border-radius:50%; color:white }
-#instruments button[aria-pressed=true],#patterns button[aria-pressed=true] { background:var(--soft); color:#1053be }
-#patterns button { min-height:64px; border-radius:8px; background:#f5f7fa; font-weight:520; font-size:12px }
-#patterns button svg { color:#60728b; width:84px }
-#patterns button[aria-pressed=true] svg { color:var(--blue) }
-#soundSheet .line { min-height:50px }
-#soundSheet #soundPreview { padding:0 6px; font-size:14px }
-#soundSheet .line:not(:first-child) { margin-top:8px }
+#toneSheet .line:last-child svg { width:17px }
 @media(min-width:700px){
-  #instruments button { padding:13px; min-height:102px }
-  #instruments button svg:first-child { width:84px; height:56px }
-  #patterns button { min-height:78px }
+  .step-row { grid-template-columns:54px repeat(16,minmax(0,1fr)) }
+  #instruments,#library { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  #library .take { font-size:13px }
+  #patterns button { font-size:14px; gap:18px }
+  .noteRow { grid-template-columns:minmax(74px,1fr) repeat(4,minmax(48px,105px)) }
+  #sheet { max-height:calc(100dvh - var(--top) - 40px); margin:auto; border-radius:18px }
+  #handle { display:none }
+  .sheetHead { height:68px; padding:0 18px 0 26px }
+  #sheetBody { padding-inline:26px }
 }
-@media(max-height:730px){
-  #instruments button svg:first-child { width:52px; height:35px }
-  #patterns button { min-height:53px }
-  #instruments button { padding-block:7px }
-  #soundSheet .line { min-height:42px }
+@media(hover:none){ .shortcuts,kbd { display:none } }
+@media(hover:hover){
+  button:not(:disabled):hover { background-color:#8494ac16 }
+  #arrange button:not(:disabled):hover { background-color:#7292bd26 }
+  #arrange .slot.selected:hover { background-color:#223e60 }
+  #playAll:hover,button.primary:hover { filter:brightness(.94) }
+  #nextList .listen:hover,.take:hover,nav button:hover { color:var(--blue) }
 }
-
 </style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:none">
-  <symbol id="art-piano" viewBox="0 0 72 48">
-    <path d="M10 24 24 5c16-7 23 4 33 6q10 2 5 12l-4 5z" fill="#303c51"/>
-    <path d="m15 23 12-15c12-4 18 3 28 6l-1 10Z" fill="#b6c9e2"/>
-    <path d="M27 8v15m5-16v16m6-15v15m6-13v13m6-10v10" stroke="#7289a5"/>
-    <path d="M10 31h49v5H10zm2 6v7h3l1-7m38 0v7h3l1-7" fill="#1e2738"/>
-    <path d="M7 22h55v12H7z" fill="#273145"/>
-    <path d="M10 25h49v7H10z" fill="white"/><path d="M13 25v4m4-4v4m7-4v4m4-4v4m4-4v4m7-4v4m4-4v4m7-4v4m4-4v4" stroke="#192639" stroke-width="2.3"/>
-  </symbol>
-  <symbol id="art-ep" viewBox="0 0 72 48">
-    <path d="m15 30-5 14m47-14 5 14M21 30l2 9m28-9-2 9" stroke="#555f73" stroke-width="2"/>
-    <path d="M6 16q0-9 8-9h44q8 0 8 9v14H6z" fill="#38475f"/>
-    <path d="M7 15h58v6H7z" fill="#a5b1c3"/><circle cx="12" cy="18" r="1.6" fill="#18283f"/><circle cx="17" cy="18" r="1.6" fill="#18283f"/>
-    <path d="M10 22h52v6H10z" fill="white"/>
-    <path d="M13 22v4m4-4v4m7-4v4m4-4v4m4-4v4m7-4v4m4-4v4m7-4v4m4-4v4m4-4v4" stroke="#172332" stroke-width="2"/>
-    <path d="M9 31h54" stroke="#18283f" stroke-width="2"/>
-  </symbol>
-  <symbol id="art-nylon" viewBox="0 0 72 48">
-    <g transform="rotate(-33 36 24)">
-      <path d="M6 24c0-10 9-16 19-11 6 3 14-7 18 5q3 6 0 12c-4 12-12 2-18 5-10 5-19-1-19-11" fill="#d29857" stroke="#794122" stroke-width="1.3"/>
-      <path d="M16 18v12" stroke="#663724" stroke-width="3"/>
-      <circle cx="30" cy="24" r="5.6" fill="#3e2b29" stroke="#f5d196" stroke-width="1.5"/>
-      <path d="M37 21h24v6H37z" fill="#422e2a"/><path d="M60 20h10v8H60z" fill="#8d532d"/>
-      <path d="M16 23h51M16 25h51" stroke="#fff3de" stroke-width=".6"/>
-      <path d="M62 19h6m-6 10h6" stroke="#756558" stroke-width="1.6" stroke-dasharray="1 2"/>
+  <symbol id="brand" viewBox="0 0 32 32">
+    <g fill="currentColor" stroke="none" transform="skewX(-10) translate(3 0)">
+      <rect x="2" y="6" width="5.5" height="21" rx="2.75"/>
+      <rect x="9.5" y="2" width="5.5" height="27" rx="2.75"/>
+      <rect x="17" y="11" width="5.5" height="10" rx="2.75"/>
+      <rect x="24.5" y="4" width="5.5" height="23" rx="2.75"/>
     </g>
   </symbol>
-  <symbol id="art-vibes" viewBox="0 0 72 48">
-    <path d="M12 22v20m47-20v20M12 38h47" stroke="#2f4355" stroke-width="2.5"/>
-    <path d="M16 24v11m5-11v10m5-10v10m5-10v8m5-8v7m5-7v6m5-6v6m5-6v5m5-5v5" stroke="#b58449" stroke-width="3"/>
-    <path d="M7 18h58v6H7z" fill="#364459"/><path d="M9 17h54" stroke="#879bb6" stroke-width="6" stroke-dasharray="4 2"/>
-    <path d="m20 13 20-9m-8-1 23 10" stroke="#8c6441" stroke-width="2"/><circle cx="20" cy="12" r="4" fill="#546c91"/><circle cx="55" cy="12" r="4" fill="#546c91"/>
-  </symbol>
-  <symbol id="art-pad" viewBox="0 0 72 48">
-    <rect x="6" y="7" width="60" height="34" rx="3" fill="#344261"/>
-    <path d="M7 9v30m58-30v30" stroke="#986849" stroke-width="3.2"/>
-    <rect x="12" y="11" width="14" height="9" rx="1.5" fill="#93dfd9"/>
-    <path d="m14 16 3-2 3 4 4-3" stroke="#1a555e" stroke-width="1.3"/>
-    <path d="M31 13h29M31 19h29" stroke="#b5c3d8" stroke-width="3.5" stroke-dasharray=".1 6.6"/>
-    <path d="M12 24h48v13H12z" fill="#f9fafc"/>
-    <path d="M16 24v8m5-8v8m8-8v8m5-8v8m5-8v8m9-8v8m5-8v8" stroke="#182433" stroke-width="3" stroke-linecap="butt"/>
-  </symbol>
-  <symbol id="art-strings" viewBox="0 0 72 48">
-    <g transform="rotate(-35 36 24)">
-      <path d="M7 24Q8 12 21 12l4 3q3 6 8 0l3-1q10 1 10 10t-10 10l-3-1q-5-6-8 0l-4 3Q8 36 7 24" fill="#b76333" stroke="#783f25" stroke-width="1.3"/>
-      <path d="M10 21h9l4 3-4 3h-9zM35 22h27v4H35z" fill="#422e28"/>
-      <path d="M57 20h8m-8 8h8" stroke="#713f23" stroke-width="3" stroke-dasharray="1 4"/>
-      <path d="M14 24h49" stroke="#f7d597" stroke-width="1.3"/>
-      <path d="m25 19 7 1m-7 9 7-1" stroke="#6c3925" stroke-width="1.6"/>
+  <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 6h5m4 0h9M3 12h10m4 0h4M3 18h3m4 0h11"/><circle cx="10" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
+  <symbol id="hat" viewBox="0 0 24 24"><path d="M12 4v4M3 12q8-6 18 0H3Zm0 4h18m-9 0v4"/></symbol>
+  <symbol id="snare" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="10" rx="2"/><path d="M3 11h18m-14 0v7m10-7v7"/></symbol>
+  <symbol id="kick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m5 17-2 4m16-4 2 4m-9-6v6"/><circle cx="12" cy="14" r="1"/></symbol>
+  <symbol id="steps" viewBox="0 0 24 24">
+    <g stroke-width="3.5" stroke-dasharray=".2 5.8">
+      <path opacity=".35" d="M3 6h19M3 12h19M3 18h19"/>
+      <path d="M3 6h7m5 6h1m-13 6h1m17 0h1"/>
     </g>
-    <path d="M17 4 55 44" stroke="#7d513e" stroke-width="2"/><path d="M16 7 51 44" stroke="#cfb699" stroke-width="1"/>
   </symbol>
+  <symbol id="wand" viewBox="0 0 24 24"><path d="M10 4c-1 7-1.5 8-8 9 6.5 1 7 2 8 9 1-7 1.5-8 8-9-6.5-1-7-2-8-9Z"/><path d="M19 2v6m-3-3h6m-2 12v4m-2-2h4"/></symbol>
+  <symbol id="findChord" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m15.5 15.5 6 6M7 9v2m3-5v8m3-6v4"/></symbol>
+  <symbol id="keys" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="M8.5 6v13m7-13v13" stroke-width="1.4"/><path d="M8.5 5v8m7-8v8" stroke-width="3.6" stroke-linecap="butt"/></symbol>
+  <symbol id="drum" viewBox="0 0 24 24"><path d="M2.5 10H21c1 3 1 7 0 10H3c-1-2-1-7-.5-10ZM3 13h18m-14 0v7m10-7v7M4 3l9 4m7-5-6 4"/></symbol>
+  <symbol id="notes" viewBox="0 0 24 24"><path d="M3 7h6m4 0h8M3 17h10m4 0h4M3 12h3m4 0h4m4 0h3" stroke-width="2.6"/></symbol>
   <symbol id="pencil" viewBox="0 0 24 24"><path d="m4 15 12-12q1-1 2 0l3 3q1 1 0 2L9 20l-6 1zM13 6l5 5"/></symbol>
   <symbol id="speaker" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 8h4l5-4q2-2 2 1v14q0 3-2 1l-5-4H2z"/><path d="M16 8q3 4 0 8m3-11q6 7 0 14"/></symbol>
-  <symbol id="notes" viewBox="0 0 24 24"><path stroke-width="2.6" d="M3 17h5m-5-5h5m-5-5h5m4 10h2m-2-5h2m-2-5h2m4 10h3m-3-5h3m-3-5h3"/></symbol>
   <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 5 5L20 6" stroke-width="2.5"/></symbol>
   <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14" stroke-width="2.2"/></symbol>
-  <symbol id="wave" viewBox="0 0 32 32">
-    <g stroke="currentColor" stroke-width="4.1" stroke-linecap="round">
-      <path d="M4 14v9M10 6v20M16 11v10M22 6v20M28 9v9"/>
-    </g>
-  </symbol>
-  <symbol id="ideas" viewBox="0 0 24 24"><path d="M3 12h3l3-7 4 14 2.5-7H21"/><path d="M18 2v6m-3-3h6"/></symbol>
   <symbol id="cycle" viewBox="0 0 24 24"><path d="M19.6 9A8.4 8.4 0 0 0 5.3 6.5L3 9m1.4 6a8.4 8.4 0 0 0 14.3 2.5L21 15M3 4v5h5m8 6h5v5"/></symbol>
   <symbol id="dots" viewBox="0 0 24 24"><path d="M5 12h.1m6.9 0h.1m6.9 0h.1" stroke-width="4"/></symbol>
   <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" stroke-width="2.5"/></symbol>
@@ -719,16 +497,10 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
   <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="5" stroke-linecap="square"/></symbol>
   <symbol id="stop" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5" fill="currentColor" stroke="none"/></symbol>
   <symbol id="repeat" viewBox="0 0 24 24"><path d="M3 11V9a4 4 0 0 1 4-4h12m-3-3 3 3-3 3m5 5v2a4 4 0 0 1-4 4H5m3-3-3 3 3 3"/></symbol>
-  <symbol id="drum" viewBox="0 0 24 24"><path d="M2 10h20v9a38 38 0 0 1-20 0Zm1 0 4.5 9.5L12 10l4.5 9.5L21 10M5 3l8 4m7-5-4 4"/></symbol>
-  <symbol id="keys" viewBox="0 0 24 24"><rect x="1.5" y="4" width="21" height="16" rx="2.5"/><path d="M8.5 5v14m7-14v14"/><path stroke-width="4" stroke-linecap="butt" d="M8.5 4v9m7-9v9"/></symbol>
   <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke-width="2.2"/></symbol>
   <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" stroke-width="2.2"/></symbol>
   <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 14q0 1 2 1h8q2 0 2-1l1-14m-9 4v7m4-7v7"/></symbol>
   <symbol id="swap" viewBox="0 0 24 24"><path d="M3 8h17l-4-4m5 12H4l4 4"/></symbol>
-  <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 10a8 8 0 0 0-14-4L3 9m0-5v5h5m-4 5a8 8 0 0 0 14 4l3-3m0 5v-5h-5"/></symbol>
-  <symbol id="magnifier" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.2"/><path d="m15.3 15.3 6 6" stroke-width="2.4"/></symbol>
-  <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 16.5c0-3.5-4-4-4-8a7 7 0 0 1 14 0c0 4-4 4.5-4 8Zm.5 3h5m-3.5 3h2"/></symbol>
-  <symbol id="grid" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="3"/><path d="M9 3v18m6-18v18M3 9h18M3 15h18"/><path d="M3 3h6v6H3zm12 6h6v6h-6zm-6 6h6v6H9z" fill="currentColor" stroke="none"/></symbol>
   <symbol id="back" viewBox="0 0 24 24"><path d="M9 5 3 10l6 5M4 10h10c5 0 7 3 7 9"/></symbol>
   <symbol id="save" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5q0 1 2 1h14q2 0 2-1v-5"/></symbol>
   <symbol id="folder" viewBox="0 0 24 24"><path d="M2 6q0-2 2-2h5l2 2h9q2 0 2 2v10q0 2-2 2H4q-2 0-2-2ZM2 10h20"/></symbol>
@@ -736,7 +508,7 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
 </svg>
 <main id="app">
   <header>
-    <h1><svg aria-hidden="true"><use href="#wave"/></svg>Harmonic</h1>
+    <h1><svg aria-hidden="true"><use href="#brand"/></svg>Harmonic</h1>
     <div class="settings">
       <button id="keyButton" data-sheet="keySheet" aria-label="キーとスケール">
         <span id="keyLabel">C Major</span><svg class="chevron"><use href="#down"/></svg>
@@ -745,71 +517,72 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
     </div>
     <button class="icon" id="more" data-sheet="menuSheet" aria-label="その他"><svg><use href="#dots"/></svg></button>
   </header>
-  <section id="transport" aria-label="再生コントロール">
-    <button id="playAll" aria-label="再生"><svg><use href="#play"/></svg></button>
-    <button class="icon" id="stopAll" aria-label="停止" title="停止"><svg><use href="#stop"/></svg></button>
-    <div id="meter" aria-label="小節と拍">
-      <div id="previewLabel" hidden>試聴中</div>
-      <div id="counter"><span id="barNum">01</span><span class="colon">.</span><span id="beatNum">1</span></div>
-      <div id="beats" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    </div>
-    <button class="toggle icon" id="loop" aria-pressed="true" aria-label="ループ" title="ループ"><svg><use href="#repeat"/></svg></button>
-    <button class="toggle icon" id="drumEnabled" aria-pressed="true" aria-label="ドラム" title="ドラムのオン・オフ"><svg><use href="#drum"/></svg><span>ドラム</span></button>
-  </section>
 
   <section id="arrange" aria-label="タイムライン">
-    <div class="laneHead">
-      <button class="trackTitle" data-sheet="soundSheet" id="instrumentButton" aria-label="コードの音色"><svg><use href="#keys"/></svg><span id="instrumentName"></span><svg class="chevron"><use href="#down"/></svg></button>
-      <button id="miniEdit" data-sheet="toneSheet"><svg><use href="#pencil"/></svg>音を編集</button>
-      <span id="trialLabel" hidden>提案</span>
-      <div id="toneSettings">
-        <button id="patternButton" data-sheet="soundSheet" aria-label="演奏パターン"><svg><use href="#notes"/></svg><span id="patternName"></span><svg class="chevron"><use href="#down"/></svg></button>
+    <div id="toneSettings" class="trackTools">
+      <button data-sheet="soundSheet" id="instrumentButton" aria-label="コードの音色">
+        <svg class="instrumentIcon"><use href="#keys"/></svg><span id="instrumentName"></span><svg class="chevron"><use href="#down"/></svg>
+      </button>
+      <button id="patternButton" data-sheet="soundSheet" aria-label="演奏パターン">
+        <svg><use href="#notes"/></svg><span id="patternName"></span><svg class="chevron"><use href="#down"/></svg>
+      </button>
+    </div>
+    <div id="edits" class="trackTools" hidden>
+      <button id="editTones" data-sheet="toneSheet"><svg><use href="#sliders"/></svg>音を編集</button>
+      <button id="insert" title="選択した小節の後に挿入"></button>
+      <button id="deleteBar" class="icon" aria-label="選択した小節を削除" title="小節を削除"><svg><use href="#trash"/></svg></button>
+      <button id="deselect" class="icon" aria-label="選択解除" title="選択解除"><svg><use href="#close"/></svg></button>
+    </div>
+    <div id="score">
+      <div id="axis" aria-hidden="true">
+        <div id="scale"></div>
+        <div id="kitLabels"><svg><use href="#hat"/></svg><svg><use href="#snare"/></svg><svg><use href="#kick"/></svg></div>
       </div>
-      <div id="edits" hidden>
-        <button id="insert" title="選択した小節の後に挿入"><svg><use href="#plus"/></svg>後に挿入</button>
-        <button id="deleteBar" class="icon" aria-label="選択した小節を削除" title="小節を削除"><svg><use href="#trash"/></svg></button>
-        <button id="deselect" class="icon" aria-label="選択解除" title="選択解除"><svg><use href="#close"/></svg></button>
+      <div id="timeline" tabindex="0" aria-label="小節">
+        <div id="tracks">
+          <div id="ruler" role="group" aria-label="再生位置を指定"></div>
+          <div id="slots"></div>
+          <button id="drumTrack" data-sheet="drumSheet" aria-label="ドラムのステップを編集"></button>
+          <div id="playhead" hidden></div>
+        </div>
       </div>
     </div>
-    <div id="timeline" tabindex="0" aria-label="小節">
-      <div id="tracks">
-        <div id="ruler" aria-hidden="true"></div>
-        <div id="slots"></div>
-        <button id="drumTrack" data-sheet="drumSheet" aria-label="ドラムのステップを編集"></button>
-        <div id="playhead" hidden></div>
-      </div>
-    </div>
-    <div class="laneHead drumHead">
-      <button id="drumButton" data-sheet="drumSheet" aria-label="ドラムパターンを変更"><svg><use href="#drum"/></svg>Drums<span id="grooveName"></span><svg class="chevron"><use href="#down"/></svg></button>
+    <div id="rhythm" class="trackTools">
+      <button id="drumButton" data-sheet="drumSheet" aria-label="ドラムパターンを変更">
+        <svg><use href="#drum"/></svg><span id="grooveName"></span><svg class="chevron"><use href="#down"/></svg>
+      </button>
+      <span id="trialLabel" hidden>プレビュー</span>
       <button id="keepTrial" hidden><svg><use href="#plus"/></svg>4小節を使う</button>
       <span id="drumLength"></span>
-    </div>
-    <div id="monitor">
-      <div class="monitorHead">
-        <button id="hearBar" aria-label="コードを試聴"><svg><use href="#speaker"/></svg><span id="currentName"></span></button>
-        <select id="quickInversion" aria-label="転回形を変更"></select>
-        <button id="editTones" data-sheet="toneSheet"><svg><use href="#pencil"/></svg>音を編集</button>
-      </div>
-      <div id="heard" hidden>
-        <span id="heardName"></span><span id="heardNotes"></span><span id="heardBar"></span>
-      </div>
-      <div id="keyboard" class="keyboard" role="group" aria-label="鍵盤で単音を試聴"></div>
     </div>
   </section>
 
   <section id="suggestions" aria-label="コード候補">
     <div class="nextHead">
       <h2 id="nextTitle">最初のコード</h2>
-      <button id="previous" hidden><svg><use href="#play"/></svg>前のコード</button>
+      <button id="previous" hidden><svg><use href="#speaker"/></svg>前のコード<span></span></button>
       <button id="pair" aria-pressed="true" aria-label="前のコードとつなげて試聴" hidden>連続<i></i></button>
       <button id="refresh" class="icon" title="ほかの候補" aria-label="ほかの候補"><svg><use href="#cycle"/></svg></button>
     </div>
     <div id="nextList"></div>
   </section>
+
+  <section id="transport" aria-label="再生コントロール">
+    <div id="meter" aria-label="小節と拍">
+      <div id="previewLabel" hidden>試聴中</div>
+      <div id="counter"><span id="barNum">01</span><span class="colon">.</span><span id="beatNum">1</span></div>
+      <div id="beats" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <button class="icon" id="stopAll" aria-label="停止" title="停止"><svg><use href="#stop"/></svg></button>
+    <button id="playAll" aria-label="再生"><svg><use href="#play"/></svg></button>
+    <button class="toggle icon" id="loop" aria-pressed="true" aria-label="ループ" title="ループ"><svg><use href="#repeat"/></svg></button>
+    <button class="toggle icon" id="drumEnabled" aria-pressed="true" aria-label="ドラム" title="ドラムのオン・オフ"><svg><use href="#drum"/></svg></button>
+    <div id="signal" aria-hidden="true"><span>L</span><i></i><span>R</span><i></i></div>
+  </section>
   <nav aria-label="制作ツール">
-    <button data-sheet="librarySheet"><svg><use href="#magnifier"/></svg>コードを探す</button>
-    <button data-sheet="ideasSheet"><svg><use href="#ideas"/></svg>進行アイデア</button>
-    <button data-sheet="drumSheet"><svg><use href="#grid"/></svg>ドラム編集</button>
+    <button data-sheet="librarySheet"><svg><use href="#findChord"/></svg>コードを探す</button>
+    <button data-sheet="ideasSheet"><svg><use href="#wand"/></svg>進行アイデア</button>
+    <button data-sheet="drumSheet"><svg><use href="#steps"/></svg>ドラム編集</button>
   </nav>
 </main>
 <dialog id="sheet" aria-labelledby="sheetTitle">
@@ -822,7 +595,7 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
   </div>
   <div id="sheetBody">
     <section id="soundSheet" data-title="音色と演奏パターン" hidden>
-      <div class="line"><h3>音色</h3><button id="soundPreview">試聴</button></div>
+      <div class="line"><h3>音色</h3><span id="onBar" hidden>次の小節で切替</span><button id="soundPreview">試聴</button></div>
       <div id="instruments"></div>
       <div class="line"><h3>演奏パターン</h3></div>
       <div id="patterns"></div>
@@ -887,7 +660,7 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
       <button id="exportMIDI"><svg><use href="#music"/></svg>MIDIを書き出す<small>.mid</small></button>
       <button id="clear"><svg><use href="#trash"/></svg>進行を全消去</button>
       <p class="shortcuts">Space　再生 / 一時停止　　← →　小節選択　　Delete　削除</p>
-      <p class="version">Harmonic 3.2</p>
+      <p class="version">Harmonic 4.0</p>
       <details id="credits"><summary>音源クレジット</summary>
         <p>Tine EP samples adapted from <a href="https://github.com/sfzinstruments/jlearman.jRhodes3d">jRhodes3d</a> by Jeff Learman (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Trimmed, retuned, level-matched and re-encoded.</p>
         <p>Grand Piano &amp; Vibraphone · <a href="https://github.com/sgossner/VCSL">VCSL</a> / Strings · <a href="https://versilian-studios.com/vsco-community/">VSCO 2 CE</a> by Versilian Studios</p>
@@ -978,7 +751,6 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
     catch{notify('自動保存できません。JSONで保存してください');}
   }
   function applyProject(s){
-    quickChoices=[];
     const key=Number(s.key);
     state.key=Number.isInteger(key)?pc(key):0;
     state.mode=s.mode==='minor'?'minor':'major';
@@ -1426,7 +1198,12 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
     hold:'ロング', pulse:'シンコペーション', arp:'アルペジオ', strum:'ストローク',
     offbeat:'裏拍', ballad:'バラード', funk:'16ビート', ripple:'往復アルペジオ'
   };
-  function makeMusicEvents(seq,pattern=state.pattern){
+  // Both lanes use the same tick for a swung eighth. The gate runs from
+  // that tick, bounded by the next strike of the same note and the bar end.
+  function stepTick(step){
+    return step*TICK/4+(step%4===2?Math.round(state.swing*TICK/400):0);
+  }
+  function makeMusicEvents(seq,pattern=state.pattern,live=false){
     const chords=[],bass=[];
     let prev=null;
     for(let bar=0;bar<seq.length;bar++){
@@ -1434,16 +1211,21 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
       prev=notes;
       const hi=notes.length-1;
       const hit=(step,beats,velocity,tones=notes,strum=0)=>{
-        const swing=['strum','offbeat','funk','ripple'].includes(pattern)&&step%4===2?Math.round(state.swing*1.2):0;
-        const offset=step*TICK/4+swing;
-        const end=Math.min(BAR,step*TICK/4+Math.round(beats*TICK));
+        const offset=stepTick(step);
+        const end=Math.min(BAR,offset+Math.round(beats*TICK));
+        // Choose one piano layer per gesture. Individual note accents can
+        // then vary without toggling the entire attack at the layer split.
+        const strike=live?{velocity,gain:Math.min(1.12,Math.max(.88,(4/tones.length)**.25))}:null;
         tones.forEach((note,i)=>{
           const start=offset+i*strum;
           const d=Math.max(1,end-start);
           // Bring out the top line, soften inner voices. Keep accents reproducible in MIDI.
           const weight=tones.length===1?0:note===notes[hi]?5:note===notes[0]?-1:-7;
           const touch=Math.round(2*Math.sin(note*3.1+bar*1.37+step*.95));
-          if(start<BAR)chords.push({note,t:base+start,d:Math.min(BAR-start,d),vel:velocity+weight+touch-(strum?i*2:0)});
+          if(start>=BAR)return;
+          const event={note,t:base+start,d:Math.min(BAR-start,d),vel:velocity+weight+touch-(strum?i*2:0)};
+          if(strike)event.strike=strike;
+          chords.push(event);
         });
       };
       switch(pattern){
@@ -1515,10 +1297,8 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
     for(let bar=0;bar<barCount;bar++) for(let step=0;step<16;step++){
       for(const voice of ['kick','snare','hat']){
         if(!pat[voice][step])continue;
-        // Delay offbeat eighths, keeping each bar's downbeat fixed.
-        const pushed=(step%4===2?state.swing/100*120:0);
         const human=voice==='hat' && step!==0?Math.sin((bar*16+step+3)*2.1)*3:0;
-        const tick=Math.max(0,Math.round(bar*BAR+step*(TICK/4)+pushed+human));
+        const tick=Math.max(0,Math.round(bar*BAR+stepTick(step)+human));
         const backbeat=step===4||step===12||(step===8&&state.drumGroove==='half');
         const vel=voice==='kick'?(step===0?105:step%4?81:94):voice==='snare'?(backbeat?(step===12?100:105):76):
           (step%4===2?68:52)+Math.round(4*Math.sin(bar*1.7+step));
@@ -1537,7 +1317,9 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
   }
   function drumLevel(){return state.drumEnabled ? state.drumVolume/100*.95 : 0}
   function updateDrumMix(){
-    if(playback)drumBus.gain.setTargetAtTime(drumLevel(),audio.currentTime,.004);
+    if(!playback)return;
+    drumBus.gain.setTargetAtTime(drumLevel(),audio.currentTime,.004);
+    if(playback.withDrums&&playback.hasDrums!==(drumLevel()>0))refreshDrumEvents();
   }
   function getAudio(){
     if(!audio || audio.state==='closed'){
@@ -1560,6 +1342,7 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
         return over===0?x:Math.sign(x)*(.63+.33*Math.tanh(over/.33));
       });
       compressor.connect(limiter);limiter.connect(output);output.connect(audio.destination);
+      watchOutput(output);
       noiseBuffer=audio.createBuffer(1,Math.floor(audio.sampleRate),audio.sampleRate);
       const data=noiseBuffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
     }
@@ -1617,7 +1400,8 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
         decoded.set(id,sample);
         // Keep the rhythm section and current instrument, discard old PCM.
         for(const key of decoded.keys()){
-          if(![state.instrument,'bass','kit'].includes(key) && !(key==='felt'&&state.instrument==='piano'))decoded.delete(key);
+          const keep=[state.instrument,playback?.instrument,'bass','kit'];
+          if(!keep.includes(key) && !(key==='felt'&&keep.includes('piano')))decoded.delete(key);
         }
         return sample;
       }).catch(()=>null).finally(()=>loading.delete(id));
@@ -1658,8 +1442,8 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
     Promise.all(required.map(prepareBank)).then(start);
   }
 
-  function sampleVoice(ctx,key,midi,start,duration,level,velocity,pan,bus){
-    if(key==='piano'&&velocity<=67&&decoded.has('felt'))key='felt';
+  function sampleVoice(ctx,key,midi,start,duration,level,velocity,pan,bus,strikeVelocity=velocity){
+    if(key==='piano'&&strikeVelocity<=67&&decoded.has('felt'))key='felt';
     const file=decoded.get(key);
     if(!file)return false;
     const {slot,keys,gain,tail}=banks[key];
@@ -1767,15 +1551,20 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
       node.connect(p);p.connect(target);
     }else node.connect(target);
   }
-  function instrumentRoom(ctx,bus){
-    if(rooms.has(bus))return rooms.get(bus);
+  function instrumentRoom(ctx,bus,key){
+    // Three reusable send configurations per playback, even when switching
+    // instruments repeatedly. The previous instrument can ring out naturally.
+    const send=key==='ep'||key==='pad'?key:'room';
+    if(!rooms.has(bus))rooms.set(bus,new Map());
+    const sends=rooms.get(bus);
+    if(sends.has(send))return sends.get(send);
     // Short, filtered early reflections. No feedback and no residual signal
     // after the transport fades its bus when stopping or changing auditions.
     const dry=ctx.createGain(), walls=ctx.createBiquadFilter();
-    if(state.instrument==='ep'||state.instrument==='pad'){
+    if(send!=='room'){
       // A quiet stereo chorus return around the original, in-tune attack.
       const lfo=ctx.createOscillator();
-      lfo.frequency.value=state.instrument==='pad'?.29:.74;
+      lfo.frequency.value=key==='pad'?.29:.74;
       for(const side of [-1,1]){
         const tap=ctx.createDelay(.04),width=ctx.createGain(),mix=ctx.createGain();
         tap.delayTime.value=.017+side*.004;
@@ -1792,6 +1581,9 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
       tap.delayTime.value=time;wet.gain.value=level;
       walls.connect(tap);tap.connect(wet);routeVoice(ctx,wet,side,bus);
     }
+    // Single keys often retrigger in quick succession. Keep the early
+    // reflections, and reserve the stereo convolution for complete chords.
+    if(playback?.singleNote){sends.set(send,dry);return dry;}
     // A damped stereo room, synthesized once per context. Keep the return upstream
     // of the session fader so stopping also mutes the reverberation immediately.
     if(!spaces.has(ctx)){
@@ -1810,19 +1602,19 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
     room.normalize=false;
     room.buffer=spaces.get(ctx);
     walls.connect(room);room.connect(bus);
-    rooms.set(bus,dry);
+    sends.set(send,dry);
     return dry;
   }
-  function startVoice(midi,start,duration,volume,bass=false,velocity=76){
+  function startVoice(midi,start,duration,volume,bass=false,velocity=76,strike=null){
     if(!audio || duration<=0 || volume<=0)return;
     const ctx=audio, hz=440*2**((midi-69)/12);
-    const key=bass?'bass':state.instrument;
+    const key=bass?'bass':(playback?.instrument??state.instrument);
     const force=Math.min(1.45,Math.max(.06,velocity/76));
-    const level=volume*force**1.15;
+    const level=volume*force**1.15*(strike?.gain??1);
     const damping=2**((62-midi)/34);
     const spread=Math.max(-.28,Math.min(.28,(midi-64)*.014));
-    const bus=bass?musicBus:instrumentRoom(ctx,musicBus);
-    if(sampleVoice(ctx,key,midi,start,duration,level,velocity,spread,bus))return;
+    const bus=bass?musicBus:instrumentRoom(ctx,musicBus,key);
+    if(sampleVoice(ctx,key,midi,start,duration,level,velocity,spread,bus,strike?.velocity))return;
     function sound(osc,end){
       osc.start(start);osc.stop(end+.005);trackSource(osc,start);
     }
@@ -1947,17 +1739,42 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
     return Math.max(p.offset,(audio.currentTime-p.origin)/p.seconds);
   }
   function collectBars(p){
+    p.hasDrums=!!p.withDrums&&drumLevel()>0;
     p.bars=Array.from({length:p.count},()=>[]);
     for(const ev of p.notes)p.bars[Math.floor(ev.t/BAR)].push(ev);
-    if(p.withDrums)for(const ev of makeDrumEvents(p.count))p.bars[Math.floor(ev.t/BAR)].push(ev);
+    if(p.hasDrums)for(const ev of makeDrumEvents(p.count))p.bars[Math.floor(ev.t/BAR)].push(ev);
+  }
+  function refreshScore(p){
+    const data=makeMusicEvents(p.seq,p.pattern,true);
+    p.notes=data.chords.concat(data.bass.map(ev=>({...ev,bass:true})));
+  }
+  function advanceSound(p,bar){
+    p.lastBar=bar;
+    const key=state.instrument;
+    // Keep the existing bank on a slow connection until the next downbeat.
+    if(p.instrument!==key && !loading.has(key)){
+      p.instrument=key;
+      const fallback=key!=='pad'&&!decoded.has(key);
+      $('transport').dataset.sound=fallback?'fallback':key==='pad'?'synth':'samples';
+      if(fallback)notify('音源の準備ができるまで内蔵シンセで再生します');
+    }
+    if(p.pattern===state.pattern)return;
+    p.pattern=state.pattern;
+    refreshScore(p);
+    collectBars(p);
   }
   function schedule(p){
     if(playback!==p||p.waiting)return;
     const now=audio.currentTime, tick=playbackTick(p);
-    if(tick>=p.end){isPreviewing ? endPreview() : stopAudio();return;}
+    if(tick>=p.end){
+      p.naturalEnd=true;
+      isPreviewing ? endPreview() : stopAudio();
+      return;
+    }
     const until=Math.min(p.end,(now+.14-p.origin)/p.seconds);
     const from=Math.max(p.next,tick-.02/p.seconds);
     for(let b=Math.floor(from/BAR);b*BAR<until;b++){
+      if(isPlaying&&b>p.lastBar)advanceSound(p,b);
       const bar=b%p.count, base=(b-bar)*BAR;
       for(const ev of p.bars[bar]){
         const t=base+ev.t;
@@ -1970,7 +1787,7 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
         if(ev.voice)startDrum(ev,at);
         else {
           const duration=(t+ev.d-Math.max(t,tick))*p.seconds;
-          if(duration>0)startVoice(ev.note,at,duration,ev.bass?.11:.07,ev.bass,ev.vel);
+          if(duration>0)startVoice(ev.note,at,duration,ev.bass?.11:.07,ev.bass,ev.vel,ev.strike);
         }
       }
     }
@@ -1979,6 +1796,10 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
   function animatePlayback(p){
     if(playback!==p)return;
     const tick=playbackTick(p);
+    if(p.paintedPattern!==p.pattern && tick>=p.lastBar*BAR){
+      p.paintedPattern=p.pattern;
+      renderTimeline();
+    }
     if(tick<p.end)drawPosition((tick%p.total)/BAR);
     p.frame=requestAnimationFrame(()=>animatePlayback(p));
   }
@@ -2003,23 +1824,41 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
     if(p.next>p.end)reschedule(p);
     else schedule(p);
   }
+  // At a natural end only, let the current voices and room decay after the
+  // transport returns to zero. A new tap or explicit stop always cancels
+  // this tail before creating a new bus or scheduling another source.
+  let tailTimer=null;
+  function silencePass(){
+    clearTimeout(tailTimer);
+    tailTimer=null;
+    const now=audio.currentTime, buses=[musicBus,drumBus];
+    for(const bus of buses){
+      bus.gain.cancelScheduledValues(now);
+      bus.gain.setTargetAtTime(0,now,.003);
+    }
+    for(const [node,start] of sources)node.stop(start>now?now:now+.016);
+    sources.clear();
+    // Capture the old buses; a later audition owns a different pair.
+    setTimeout(()=>{for(const bus of buses)bus.disconnect();},55);
+  }
   function releaseAudio(){
+    if(tailTimer!==null)silencePass();
     const p=playback;
     if(!p)return;
     clearInterval(p.timer);cancelAnimationFrame(p.frame);clearTimeout(p.unlockTimer);
     clearTimeout(p.waitTimer);
     $('app').removeAttribute('aria-busy');
-    const now=audio.currentTime;
-    musicBus.gain.setTargetAtTime(0,now,.003);
-    drumBus.gain.setTargetAtTime(0,now,.003);
-    for(const [node,start] of sources)node.stop(start>now ? now : now+.016);
-    sources.clear();
+    if(p.naturalEnd){
+      const start=audio.currentTime+.08;
+      musicBus.gain.setTargetAtTime(0,start,.064);
+      drumBus.gain.setTargetAtTime(0,start,.064);
+      tailTimer=setTimeout(silencePass,560);
+    }else silencePass();
     p.button?.classList.remove('auditioning');
-    if(p.lead || p.monitored || !$('heard').hidden){
-      $('previous').classList.remove('reference');
-      renderMonitor();
-    }
+    if(p.lead)$('previous').classList.remove('reference');
+    p.referenceBar?.classList.remove('reference');
     playback=null;isPlaying=isPreviewing=false;
+    if(p.paintedPattern!==state.pattern)renderTimeline();
   }
   function endPreview(){
     releaseAudio();
@@ -2055,7 +1894,7 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
     let ctx;
     try{ctx=getAudio();}catch{notify('音声再生を開始できません');transportChanged();return;}
     const seconds=60/(state.tempo*TICK), offset=animate && isPaused ? pausedTick : 0;
-    const data=makeMusicEvents(seq,options.block?'hold':state.pattern);
+    const data=makeMusicEvents(seq,options.block?'hold':state.pattern,true);
     let notes=data.chords.concat(data.bass.map(ev=>({...ev,bass:true}))),total=data.total;
     let lead=0;
     if(options.note){
@@ -2064,17 +1903,22 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
     }else if(options.pair){
       // A short, unaccompanied reference chord keeps comparisons quick at slow tempos.
       lead=Math.min(2*TICK,Math.round(.92/seconds));
-      const reference=makeMusicEvents([seq[0]],'hold');
+      const reference=makeMusicEvents([seq[0]],'hold',true);
       const intro=reference.chords.concat(reference.bass.map(ev=>({...ev,bass:true})));
       notes=intro.map(ev=>({...ev,d:Math.round(lead*.88)})).concat(
         notes.filter(ev=>ev.t>=BAR).map(ev=>({...ev,t:ev.t-BAR+lead})));
       total=lead+BAR;
     }
     const p=playback={
-      button,seq,lead,notes,count:seq.length,withDrums:animate||options.drums||(!options.pair && seq.length>1),
+      instrument:state.instrument,pattern:state.pattern,paintedPattern:state.pattern,lastBar:Math.floor(offset/BAR),
+      button,seq,lead,notes,singleNote:!!options.note,count:seq.length,withDrums:animate||options.drums||(!options.pair && seq.length>1),
       seconds,total,offset,next:offset,end:animate && state.loop ? Infinity : total,
       origin:ctx.currentTime+.035-offset*seconds
     };
+    if(options.reference!=null){
+      p.referenceBar=$('slots').children[options.reference];
+      p.referenceBar?.classList.add('reference');
+    }
     isPlaying=animate;isPreviewing=!animate;
     if(animate)isPaused=false;
     else button?.classList.add('auditioning');
@@ -2091,11 +1935,6 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
     collectBars(p);
     beginWhenReady(p);
     if(animate){currentStep=-1;animatePlayback(p);}
-    else if(!lead && !options.note && seq.length===1 && !sheet.open){
-      p.monitored=true;
-      if(name(seq[0])!==name(focusChord()))showHeard(seq[0],upperNotes(seq[0]),'試聴中');
-      else renderMonitor();
-    }
     else if(lead){
       const listen=()=>{
         if(playback!==p)return;
@@ -2104,7 +1943,7 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
           p.heard=index;
           $('previewLabel').textContent=index?'候補':'前のコード';
           $('previous').classList.toggle('reference',index===0);
-          showHeard(seq[index],upperNotes(seq[index],index?upperNotes(seq[0]):null),index?'候補':'前のコード');
+          p.referenceBar?.classList.toggle('reference',index===0);
         }
         p.frame=requestAnimationFrame(listen);
       };
@@ -2205,7 +2044,6 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
     $('edits').hidden=atEnd();
     $('insert').disabled=state.sequence.length===64;
     $('insert').innerHTML=inserting?icon('swap')+'差し替え':icon('plus')+'後に挿入';
-    renderMonitor();
     $('slots').querySelectorAll('[data-slot]').forEach(b=>{
       const chosen=!atEnd() && Number(b.dataset.slot)===state.editing;
       b.classList.toggle('selected',chosen);
@@ -2220,24 +2058,38 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
   function resizeTracks(){
     const old=barWidth, left=timeline.scrollLeft;
     width=timeline.clientWidth;
-    capacity=wide.matches&&state.sequence.length?Math.max(5,Math.floor((width-48)/128)):4;
-    barWidth=(width-(state.sequence.length>=capacity&&state.sequence.length!==64?48:0))/capacity;
+    capacity=wide.matches&&state.sequence.length?Math.max(5,Math.floor((width-44)/134)):4;
+    const length=state.sequence.length;
+    barWidth=(width-(length>=capacity&&length<64?44:0))/capacity;
     $('arrange').style.setProperty('--bar',barWidth+'px');
     renderTimeline();
     if(old)timeline.scrollLeft=left/old*barWidth;
     if(!atEnd())showBar(state.editing);
     if(drawn>=0)drawPosition(drawn);
   }
-  function noteMarks(seq){
-    const {chords}=makeMusicEvents(seq);
-    const clips=seq.map(()=>[]);
-    const pitch=chords.map(e=>e.note);
-    const low=Math.min(...pitch,58)-1, high=Math.max(...pitch,74)+1;
-    for(const {t,d,note} of chords){
-      const y=(note-low)/(high-low)*94;
-      clips[Math.floor(t/BAR)].push(`<i style="bottom:${y.toFixed(2)}%;left:${t%BAR/BAR*100}%;width:${(d/BAR*100).toFixed(2)}%"></i>`);
+  // One shared pitch range preserves vertical movement between measures.
+  // Note length and velocity are taken from the same event list as MIDI.
+  function scoreLayout(seq){
+    const {chords}=makeMusicEvents(seq,isPlaying?playback.paintedPattern:state.pattern);
+    const pitches=chords.map(e=>e.note);
+    const low=Math.min(...pitches,60)-2,high=Math.max(...pitches,69)+2;
+    const steps=high-low+1, row=n=>((n-low+.5)/steps*100).toFixed(3)+'%';
+    $('arrange').style.setProperty('--stepHeight',100/steps+'%');
+    let labels='',lines='';
+    for(let n=low;n<=high;n++){
+      if(pc(n)===0 || (pc(n)===7 && steps<=23 && timeline.clientHeight>240)){
+        labels+='<span style="bottom:'+row(n)+'">'+midiName(n)+'</span>';
+      }
+      if([1,3,6,8,10].includes(pc(n)))lines+='<b class="stripe" style="bottom:'+row(n)+'"></b>';
     }
-    return clips;
+    for(let i=1;i<4;i++)lines+='<b class="beat" style="left:'+i*25+'%"></b>';
+    $('scale').innerHTML=labels;
+    const clips=seq.map(()=>[]);
+    for(const {t,d,note,vel} of chords){
+      const from=t%BAR, x=from/BAR*100, size=Math.min(100-x,Math.max(1.3,d/BAR*100));
+      clips[Math.floor(t/BAR)].push(`<i data-at="${from}" data-off="${from+d}" style="bottom:${row(note)};left:${x.toFixed(3)}%;width:${size.toFixed(3)}%;opacity:${Math.min(1,.38+vel/134).toFixed(2)}"></i>`);
+    }
+    return {lines,clips};
   }
   function typeChord(label){
     const parts=label.match(/^([A-G][b#]?)([^/ ]{1,7})$/);
@@ -2247,71 +2099,72 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
     const trial=!state.sequence.length, seq=trial?starter():state.sequence;
     const n=seq.length, count=Math.max(n,capacity);
     $('arrange').classList.toggle('trial',trial);
-    $('keepTrial').hidden=!trial;
-    $('trialLabel').hidden=!trial;
-    const addWidth=n<capacity?barWidth-4:48;
-    $('arrange').style.setProperty('--add',addWidth+'px');
-    $('ruler').innerHTML=Array.from({length:count},(_,i)=>
-      `<span><b>${i+1}</b><i></i><i></i><i></i></span>`).join('');
-    const marks=noteMarks(seq);
+    $('keepTrial').hidden=$('trialLabel').hidden=!trial;
+    $('arrange').style.setProperty('--add',(n<capacity?barWidth:44)+'px');
+    const seekable=$('ruler').clientHeight>=44;
+    $('ruler').innerHTML=Array.from({length:count},(_,i)=>{
+      const marks=`<b>${i+1}</b><i></i><i></i><i></i>`;
+      const cue=`${i+1}小節目に移動`;
+      return seekable&&i<n?`<button data-cue="${i}" title="${cue}" aria-label="${cue}">${marks}</button>`:`<span>${marks}</span>`;
+    }).join('');
+    const {clips,lines}=scoreLayout(seq);
     const blocks=seq.map((c,i)=>{
       const bass=slash(c)?`<small>${slash(c)}</small>`:'';
       const label=compactName(c);
+      const size=label.length>=9?'extended':label.length>=7?'extra':label.length>=6?'long':'';
       return `<button class="slot" ${trial?'data-trial':'data-slot'}="${i}" aria-label="${trial?'提案を試聴 ':''}${i+1}小節目 ${name(c)}" title="${name(c)}">
-        <span class="chord ${label.length>=9?'extended':label.length>=7?'extra':label.length>=6?'long':''}">${typeChord(label)}${bass}</span>
-        <span class="voices" aria-hidden="true">${marks[i].join('')}</span></button>`;
+        <span class="chord ${size}">${typeChord(label)}${bass}</span>
+        <span class="voices" aria-hidden="true">${lines}${clips[i].join('')}</span></button>`;
     }).join('');
     const add=`<button class="slot add" data-slot="-1" aria-label="末尾にコードを追加">${icon('plus')}</button>`;
     const blanks=Math.max(0,capacity-n-Number(!trial));
-    $('slots').innerHTML=blocks+(trial||n===64?'':add)+'<span class="blank"></span>'.repeat(blanks);
+    const blank=`<span class="blank" aria-hidden="true"><span class="voices">${lines}</span></span>`;
+    $('slots').innerHTML=blocks+(trial||n===64?'':add)+blank.repeat(blanks);
     renderSelection();
     renderDrumTrack();
     if(drawn>=0)drawPosition(drawn);
   }
   function renderDrumTrack(){
-    const pat=drumPattern(), n=state.sequence.length||4;
-    const marks=['hat','snare','kick'].flatMap(k=>pat[k].map(on=>on?'<i class="hit"></i>':'<i></i>')).join('');
+    const pat=drumPattern(),n=state.sequence.length||4;
+    const marks=['hat','snare','kick'].flatMap(k=>pat[k].map((on,i)=>`<i class="${on?'hit':''}" data-column="${i}"></i>`)).join('');
     $('drumTrack').innerHTML=Array.from({length:Math.max(n,capacity)},(_,i)=>
-      `<span class="clip ${n && i>=n?'rest':''}">${marks}</span>`).join('');
+      `<span class="clip ${i>=n?'rest':''}">${marks}</span>`).join('');
     $('drumTrack').classList.toggle('muted',!state.drumEnabled);
     $('grooveName').textContent=$('drumGroove').selectedOptions[0].textContent;
   }
 
-  // The audio clock drives the playhead, measure highlight, beats and step editor.
+  // Read the audio clock rather than counting frames. Only inspect the active bar.
   function drawPosition(position){
-    const bar=Math.floor(position), step=position<0?-1:Math.floor(position*16)%16;
-    const moved=bar!==Math.floor(drawn);
-    const cursor=$('playhead');
-    cursor.hidden=position<0;
+    const bar=Math.floor(position), prev=Math.floor(drawn);
+    const tick=(position-bar)*BAR;
+    let step=position<0?-1:Math.min(15,Math.floor(tick/(TICK/4)));
+    if(step>=0&&tick<stepTick(step))step--;
+    const cursor=$('playhead'), x=position*barWidth;
     if(position>=0){
-      cursor.style.transform=`translateX(${position*barWidth}px)`;
-      if(moved || position*barWidth<timeline.scrollLeft || position*barWidth>timeline.scrollLeft+width-2)showBar(bar);
+      cursor.style.transform='translateX('+x+'px)';
+      if(prev!==bar||x<timeline.scrollLeft||x>timeline.scrollLeft+width-2)showBar(bar);
     }
-    if(moved || position<0 || !$('slots').children[bar]?.classList.contains('playing')){
+    cursor.hidden=position<0;
+    const slot=$('slots').children[bar],clip=$('drumTrack').children[bar];
+    const changed=prev!==bar||position<0||!slot?.classList.contains('playing');
+    if(changed){
       $('slots').querySelector('.playing')?.classList.remove('playing');
       $('ruler').querySelector('.now')?.classList.remove('now');
-      $('slots').children[bar]?.classList.add('playing');
+      $('tracks').querySelectorAll('.lit').forEach(el=>el.classList.remove('lit'));
+      slot?.classList.add('playing');
       $('ruler').children[bar]?.classList.add('now');
     }
-    if(moved || step!==currentStep){
-      const events=bar>=0 && playback?playback.bars[bar]||[]:[];
-      const tick=(bar*16+step+.5)*TICK/4;
-      if(bar>=0 && playback?.seq[bar] && atEnd()){
-        const region=playback.seq[bar];
-        const notes=events.filter(e=>!e.voice&&!e.bass);
-        const pitches=[...new Set(notes.map(e=>e.note))].sort((a,b)=>a-b);
-        const signature=pitches.join(',');
-        if(moved||$('keyboard').dataset.playing!==signature){
-          showHeard(region,pitches,`${bar+1} 小節目`);
-          $('keyboard').dataset.playing=signature;
-        }
-      }else if($('keyboard').dataset.playing){
-        renderMonitor();
+    if(isPlaying&&slot){
+      for(const el of slot.querySelectorAll('.voices i')){
+        const active=tick>=Number(el.dataset.at)&&tick<Number(el.dataset.off);
+        if(active!==el.classList.contains('lit'))el.classList.toggle('lit',active);
       }
-      const sounding=new Set(events.filter(e=>!e.voice&&!e.bass&&e.t<=tick&&e.t+e.d>tick).map(e=>e.note));
-      for(const key of $('keyboard').children)key.classList.toggle('sounding',(atEnd()||bar===state.editing)&&sounding.has(Number(key.dataset.midi)));
     }
-    if(step!==currentStep || moved || position<0){
+    if(step!==currentStep||changed||!isPlaying){
+      if(clip)for(const el of clip.querySelectorAll('.hit')){
+        el.classList.toggle('lit',isPlaying&&Number(el.dataset.column)===step);
+      }
+      if(!isPlaying)slot?.querySelectorAll('.lit').forEach(el=>el.classList.remove('lit'));
       $('barNum').textContent=String(Math.max(1,bar+1)).padStart(2,'0');
       $('beatNum').textContent=Math.floor(Math.max(step,0)/4)+1;
       [...$('beats').children].forEach((b,i)=>b.classList.toggle('on',i===Math.floor(step/4)));
@@ -2319,6 +2172,34 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
       if(!$('drumSheet').hidden)markStep();
     }
     drawn=position;
+  }
+  // The large layout has room for a stereo output meter. It taps the master,
+  // and runs only while there is an audible session.
+  let meters,levelFrame;
+  function watchOutput(output){
+    const stereo=audio.createChannelSplitter(2);
+    output.connect(stereo);
+    meters=[...$('signal').querySelectorAll('i')].map((el,i)=>{
+      const analyser=audio.createAnalyser();
+      analyser.fftSize=1024;
+      stereo.connect(analyser,i);
+      return {el,analyser,buffer:new Float32Array(analyser.fftSize),level:0};
+    });
+  }
+  function updateMeters(){
+    cancelAnimationFrame(levelFrame);
+    if(!meters)return;
+    const active=(isPlaying||isPreviewing)&&$('signal').offsetWidth;
+    for(const m of meters){
+      let peak=0;
+      if(active){
+        m.analyser.getFloatTimeDomainData(m.buffer);
+        for(const sample of m.buffer)peak=Math.max(peak,Math.abs(sample));
+      }
+      m.level=active?Math.max(peak,m.level*.91):0;
+      m.el.style.setProperty('--level',Math.max(0,Math.min(100,100+36*Math.log10(m.level||.0001)))+'%');
+    }
+    if(active)levelFrame=requestAnimationFrame(updateMeters);
   }
   function transportChanged(){
     for(const id of ['playAll','testDrums']){
@@ -2330,11 +2211,15 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
     $('stopAll').disabled=!(isPlaying||isPaused||isPreviewing);
     $('meter').classList.toggle('preview',isPreviewing);
     $('previewLabel').textContent='試聴中';
-    $('soundPreview').innerHTML=icon(isPreviewing?'stop':'play')+(isPreviewing?'停止':'試聴');
+    $('onBar').hidden=!isPlaying;
+    $('soundPreview').innerHTML=isPlaying?icon('pause')+'一時停止':
+      isPreviewing?icon('stop')+'停止':icon('play')+(isPaused?'再開':'試聴');
     $('previewLabel').hidden=!isPreviewing;
     $('counter').hidden=isPreviewing;
     pressed($('drumEnabled'),state.drumEnabled);
     pressed($('loop'),state.loop);
+    $('kitLabels').classList.toggle('muted',!state.drumEnabled);
+    updateMeters();
   }
 
   function startChoices(){
@@ -2358,12 +2243,13 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
     $('pair').hidden=!before;
     $('previous').hidden=!before;
     $('previous').title=before?name(before)+' を試聴':'';
+    $('previous').querySelector('span').textContent=before&&!before.cluster?name(before):'';
     $('previous').onclick=e=>{
-      if(before)playChords([voicedBar(target-1)],false,e.currentTarget,{block:true});
+      if(before)playChords([voicedBar(target-1)],false,e.currentTarget,{block:true,reference:target-1});
     };
     pressed($('pair'),paired);
     $('nextList').innerHTML=list.map((c,i)=>`<div class="choice">
-      <button class="listen ${compactName(c).length>=6?'long':''}" data-preview="${i}" aria-label="${name(c)} を試聴"><span>${typeChord(compactName(c))}</span>${icon('play')}</button>
+      <button class="listen ${compactName(c).length>=6?'long':''}" data-preview="${i}" aria-label="${name(c)} を試聴"><span>${typeChord(compactName(c))}<small>${upperNotes(c).map(n=>spellTone(c,n)).join(" · ")}</small></span>${icon('play')}</button>
       <button class="take" data-use="${i}" aria-label="${name(c)} を${labelForAction()}">${icon(atEnd()||inserting?'plus':'swap')}</button>
     </div>`).join('');
     $('nextList').onclick=e=>{
@@ -2459,7 +2345,7 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
         return;
       }
       state.selectedLibrary=clone(visible[Number(b.dataset.hear)]);
-      if(!state.sequence.length){state.seed=clone(state.selectedLibrary);renderMonitor();saveLocal();}
+      if(!state.sequence.length){if(isPlaying||isPaused)stopAudio();state.seed=clone(state.selectedLibrary);renderTimeline();saveLocal();}
       renderVoicing();
       previewCandidate(state.selectedLibrary,b);
     };
@@ -2478,7 +2364,7 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
   const midiName=(n,c)=>spellTone(c,n)+(Math.floor(n/12)-1);
   const focusIndex=()=>atEnd()?state.sequence.length-1:state.editing;
   const focusChord=()=>state.sequence[focusIndex()]||state.seed;
-  let draft=null, original=null, draftChoices=[], quickChoices=[], libraryChoices=[], choiceBar=-2;
+  let draft=null, original=null, draftChoices=[], libraryChoices=[];
   // Keep the original register when toggling an inversion and returning to the root.
   function choicesFor(c,notes,existing){
     if(existing.some(x=>ckey(x.c)===ckey(c) && x.c.notes.join()===notes.join()))return existing;
@@ -2496,7 +2382,7 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
     if(index<0)seq.push(c);
     else seq[index]=c;
     setSequence(seq,state.editing,Math.max(0,index));
-    playChords([c],false,$('hearBar'),{block:true});
+    playChords([c],false,$('slots').children[index<0?0:index],{block:true});
   }
   function inversionMenu(el,choices,c){
     el.innerHTML=choices.map(({label,c:voicing},i)=>
@@ -2505,10 +2391,9 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
     el.disabled=choices.length<2;
   }
   function drawKeys(el,notes,c){
-    delete el.dataset.playing;
     const white=n=>![1,3,6,8,10].includes(pc(n));
     const min=Math.min(...notes),max=Math.max(...notes);
-    let count=Math.max(14,Math.round((el===$('keyboard')?width:Math.min(width,684))/35));
+    let count=Math.max(11,Math.round(Math.min(innerWidth-36,680)/32));
     count=Math.max(count,Math.ceil((max-min+3)*7/12));
     // Keep the keyboard stationary across chord changes within the usual playing range.
     const center=count>=14&&min>=55&&max<=76?66:(min+max)/2;
@@ -2536,25 +2421,6 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
       key.textContent=on?spellTone(c,n):pc(n)===0?midiName(n):'';
       key.setAttribute('aria-label',midiName(n,on?c:null));
     }
-  }
-  function showHeard(c,notes,label){
-    $('heardName').textContent=name(c);
-    $('heardNotes').textContent=notes.map(n=>spellTone(c,n)).join('  ');
-    $('heardBar').textContent=label;
-    $('heard').hidden=false;
-    drawKeys($('keyboard'),notes,c);
-  }
-  function renderMonitor(){
-    $('heard').hidden=true;
-    const c=voicedBar(focusIndex());
-    const notes=upperNotes(c);
-    $('currentName').textContent=name(c);
-    $('currentName').classList.toggle('extended',name(c).length>10);
-    $('hearBar').setAttribute('aria-label',name(c)+' を試聴');
-    quickChoices=choicesFor(c,notes,choiceBar===focusIndex()?quickChoices:[]);
-    choiceBar=focusIndex();
-    inversionMenu($('quickInversion'),quickChoices,c);
-    drawKeys($('keyboard'),notes,c);
   }
   function hearKey(n,button){
     playChords([focusChord()],false,button,{note:n});
@@ -2584,23 +2450,10 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
     $('resetTones').disabled=original.notes.join()===draft.notes.join();
   }
   function initEditor(){
-    $('hearBar').onclick=e=>playChords([voicedBar(focusIndex())],false,e.currentTarget);
-    $('quickInversion').onchange=e=>{
-      const c=quickChoices[e.target.selectedIndex].c;
-      if(focusIndex()<0){
-        if(isPlaying||isPaused)stopAudio();
-        state.seed=c;
-        renderTimeline();
-        saveLocal();
-        playChords([c],false,$('hearBar'),{block:true});
-      }else editBar(c);
+    $('draftKeyboard').onclick=e=>{
+      const b=e.target.closest('[data-midi]');
+      if(b)hearKey(Number(b.dataset.midi),b);
     };
-    for(const id of ['keyboard','draftKeyboard']){
-      $(id).onclick=e=>{
-        const b=e.target.closest('[data-midi]');
-        if(b)hearKey(Number(b.dataset.midi),b);
-      };
-    }
     $('draftInversion').onchange=e=>{
       const c=draftChoices[e.target.selectedIndex].c;
       setDraft(c.notes,c,true);
@@ -2641,9 +2494,15 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
     for(const b of $('instruments').children)pressed(b,b.dataset.instrumentId===state.instrument);
     for(const b of $('patterns').children)pressed(b,b.dataset.pattern===state.pattern);
   }
+  // Peak envelope of one isolated sample per instrument. Pad is a synth contour.
+  const contours={"piano":[8,11,9,8,7,6,5,5,4,4,4,4,4,3,3,2,2,2,2,2,2,2,2,1,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"ep":[1,11,10,9,9,9,8,8,8,8,7,7,7,7,7,6,6,6,6,6,6,5,5,5,5,5,5,5,5,5,4,4,4,4,4,4,4,4,4,4,4,3,3,3,3,3,3,3],"nylon":[11,10,6,6,5,5,4,4,4,3,3,3,3,2,2,2,2,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"vibes":[2,9,11,11,10,10,10,9,9,9,9,8,8,8,8,7,7,7,7,7,7,7,6,6,6,6,6,6,6,6,5,5,5,5,5,5,5,5,5,4,4,4,4,4,4,4,4,4],"pad":[1,1,2,2,3,4,5,7,8,9,10,10,10,10,9,8,8,8,8,8,8,8,9,10,10,11,11,11,11,11,10,10,9,8,8,8,8,8,8,8,9,10,10,11,11,11,11,11],"strings":[1,7,10,10,8,8,9,6,8,6,8,7,10,10,6,6,9,11,9,8,6,6,7,8,10,9,7,6,8,8,7,5,6,9,10,9,7,9,8,8,8,6,6,10,9,7,9,9]};
+  function timbreShape(key){
+    const d=contours[key].map((h,i)=>`M${1+i*3} ${12-h}v${h*2}`).join('');
+    return `<svg aria-hidden="true" class="wave" viewBox="0 0 144 24" preserveAspectRatio="none"><path d="${d}"/></svg>`;
+  }
   function initSound(){
     $('instruments').innerHTML=Object.entries(INSTRUMENTS).map(([key,o])=>
-      `<button data-instrument-id="${key}" aria-description="${o.label}">${icon('art-'+key)}<strong>${o.name}</strong>${icon('tick')}</button>`).join('');
+      `<button data-instrument-id="${key}" aria-description="${o.label}"><strong>${o.name}</strong>${timbreShape(key)}${icon('tick')}</button>`).join('');
     $('patterns').innerHTML=Object.entries(PATTERNS).map(([key,label])=>{
       const {chords}=makeMusicEvents([chord(0,'maj7')],key);
       const roll=chords.map(ev=>`<rect x="${ev.t/BAR*90}" width="${Math.max(1,ev.d/BAR*90)}" y="${(71-ev.note)*1.3}" height="2.3" rx=".7"/>`).join('');
@@ -2659,21 +2518,26 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
           saveHistory({[field]:state[field]});
           state[field]=value;
           renderSound();
-          if(field==='pattern')renderTimeline();
+          if(field==='pattern'&&!isPlaying)renderTimeline();
           saveLocal();
-          auditionSound(b);
-        }else if(isPreviewing && playback.button===b)endPreview();
+        }
+        if(isPlaying)return;
+        if(isPreviewing && playback.button===b)endPreview();
         else auditionSound(b);
       };
     }
-    $('soundPreview').onclick=e=>isPreviewing?endPreview():auditionSound(e.currentTarget);
+    $('soundPreview').onclick=e=>{
+      if(isPreviewing)endPreview();
+      else if(isPlaying||isPaused)togglePlay();
+      else auditionSound(e.currentTarget);
+    };
   }
   function previewCandidate(c,button){
     const target=atEnd()?state.sequence.length:state.editing+Number(inserting);
     const pair=paired && target>0;
     const before=target>0?voicedBar(target-1):null;
     const seq=pair?[before,c]:[{...c,notes:upperNotes(c,before?.notes)}];
-    playChords(seq,false,button,{pair});
+    playChords(seq,false,button,{pair,reference:pair?target-1:null});
   }
 
   function renderIdeas(){
@@ -2765,7 +2629,6 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
     if(!state.sequence.length){stopAudio();state.seed=tonic();renderTimeline();}
     page=0;
     syncKey();
-    renderMonitor();
     renderNext();
     saveLocal();
   }
@@ -2791,7 +2654,7 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
       return;
     }
     if(e.altKey||e.isComposing || /INPUT|SELECT/.test(e.target.tagName))return;
-    if(e.code==='Space' && (!sheet.open || activeSheet==='drumSheet')){
+    if(e.code==='Space' && (!sheet.open || activeSheet==='drumSheet'||activeSheet==='soundSheet')){
       e.preventDefault();
       if(!e.repeat)togglePlay();
       return;
@@ -2864,6 +2727,18 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
     };
     $('playAll').onclick=$('testDrums').onclick=togglePlay;
     $('stopAll').onclick=()=>{stopAudio();showBar(0);};
+    $('ruler').onclick=e=>{
+      const b=e.target.closest('[data-cue]');
+      if(!b)return;
+      const running=isPlaying;
+      releaseAudio();
+      const bar=Number(b.dataset.cue);
+      pausedTick=bar*BAR;
+      isPaused=true;
+      drawPosition(bar);
+      if(running)togglePlay();
+      else transportChanged();
+    };
     $('loop').onclick=()=>{toggleLoop();transportChanged();saveLocal();};
     $('drumEnabled').onclick=()=>{
       state.drumEnabled=!state.drumEnabled;
@@ -2908,7 +2783,11 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
       renderNext();
     };
     $('deleteBar').onclick=deleteBar;
-    $('deselect').onclick=()=>selectBar(-1);
+    $('deselect').onclick=()=>{
+      const left=timeline.scrollLeft;
+      selectBar(-1);
+      timeline.scrollLeft=left;
+    };
     $('refresh').onclick=()=>{page++;renderNext();};
     // Swipe swaps the fixed set of candidates without moving the editor.
     let swipe=null;
@@ -2968,10 +2847,7 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
         $(id+'Value').textContent=state[id]+'%';
         if(id==='drumVolume')updateDrumMix();
         else if(id==='swing'){
-          if(isPlaying){
-            const data=makeMusicEvents(playback.seq);
-            playback.notes=data.chords.concat(data.bass.map(ev=>({...ev,bass:true})));
-          }
+          if(isPlaying)refreshScore(playback);
           refreshDrumEvents();
           renderTimeline();
         }
@@ -3022,7 +2898,8 @@ nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
     document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAudio();});
     window.addEventListener('pagehide',stopAudio);
     new ResizeObserver(()=>{
-      if(width!==timeline.clientWidth)resizeTracks();
+      resizeTracks();
+      updateMeters();
     }).observe(timeline);
     wide.addEventListener('change',()=>{
       resizeTracks();
