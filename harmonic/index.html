@@ -266,6 +266,8 @@ header { border-bottom:1px solid var(--line) }
 .trackTools button { color:#1b2739; font-weight:560; white-space:nowrap; gap:6px; font-size:14px }
 .trackTools button svg:not(.chevron) { width:18px; color:var(--blue) }
 .trackTools .chevron { color:var(--muted); width:12px }
+#soundStatus { color:#895213; font-size:11px }
+#instrumentButton:has(#soundStatus:not([hidden])) #instrumentName { max-width:21vw; overflow:hidden; text-overflow:ellipsis }
 #patternButton { font-size:13px; font-weight:500 }
 #deleteBar svg { color:var(--red); width:19px }
 #deselect svg { color:#56616c; background:#e2e7ef; width:26px }
@@ -686,7 +688,7 @@ nav button svg { width:22px; height:22px }
   <section id="arrange" aria-label="タイムライン">
     <div id="toneSettings" class="trackTools">
       <button data-sheet="soundSheet" id="instrumentButton" aria-label="コードの音色">
-        <svg class="instrumentIcon"><use href="#keys"/></svg><span id="instrumentName"></span><svg class="chevron"><use href="#down"/></svg>
+        <svg class="instrumentIcon"><use href="#keys"/></svg><span id="instrumentName"></span><span id="soundStatus" role="status" hidden>仮音源</span><svg class="chevron"><use href="#down"/></svg>
       </button>
       <button id="patternButton" data-sheet="soundSheet" aria-label="演奏パターン">
         <svg><use href="#notes"/></svg><span id="patternName"></span><svg class="chevron"><use href="#down"/></svg>
@@ -2040,10 +2042,10 @@ nav button svg { width:22px; height:22px }
     }
   }
   const files=new Map(), loading=new Map(), decoded=new Map();
-  let decoder;
+  let decoder, requests=new AbortController();
   function fetchBank(id){
     if(!files.has(id)){
-      const file=fetch('sounds/'+id+'.mp3').then(response=>{
+      const file=fetch('sounds/'+id+'.mp3',{signal:requests.signal}).then(response=>{
         if(!response.ok)throw Error('Sound bank '+id);
         return response.arrayBuffer();
       }).catch(()=>{files.delete(id);return null;});
@@ -2071,6 +2073,7 @@ nav button svg { width:22px; height:22px }
           const keep=[state.instrument,playback?.instrument,'bass','kit'];
           if(!keep.includes(key) && !(key==='felt'&&keep.includes('piano')))decoded.delete(key);
         }
+        if(playback&&!playback.waiting)soundStatus(playback);
         return sample;
       }).catch(()=>null).finally(()=>loading.delete(id));
       loading.set(id,job);
@@ -2080,26 +2083,34 @@ nav button svg { width:22px; height:22px }
   function prepareSounds(){
     if(location.protocol==='file:')return;
     const key=state.instrument;
-    if(key!=='pad')prepareBank(key).then(()=>{
-      if(key==='piano'&&state.instrument===key)prepareBank('felt');
-    });
+    if(key!=='pad')prepareBank(key);
     prepareBank('bass');
     prepareBank('kit');
+    // Start both layers in the same document lifetime. Waiting for the
+    // main piano decode can launch a late fetch during rapid reloads.
+    if(key==='piano')prepareBank('felt');
+  }
+  function soundStatus(p){
+    const key=p.instrument;
+    const fallback=(key!=='pad'&&!decoded.has(key)) ||
+      (p.needsBass&&!decoded.has('bass')) || (p.hasDrums&&!decoded.has('kit'));
+    const indicator=$('transport');
+    indicator.dataset.sound=fallback?'fallback':key==='pad'?'synth':'samples';
+    $('soundStatus').hidden=!fallback;
   }
   function beginWhenReady(p){
     // Tap still resumes AudioContext synchronously. Never start half a chord,
     // or resume a stale audition if the user changes their mind during a fetch.
     const key=state.instrument;
-    const required=[key!=='pad'&&key,p.notes.some(ev=>ev.bass)&&'bass',p.withDrums&&state.drumEnabled&&'kit'].filter(Boolean);
+    p.needsBass=p.notes.some(ev=>ev.bass);
+    const required=[key!=='pad'&&key,p.needsBass&&'bass',p.hasDrums&&'kit'].filter(Boolean);
     const start=()=>{
       if(playback!==p || !p.waiting)return;
       clearTimeout(p.waitTimer);
       p.waiting=false;
       p.origin=audio.currentTime+.022-p.offset*p.seconds;
-      const fallback=required.some(id=>!decoded.has(id));
-      $('transport').dataset.sound=fallback?'fallback':key==='pad'?'synth':'samples';
+      soundStatus(p);
       $('app').removeAttribute('aria-busy');
-      if(fallback)notify('音源の準備ができるまで内蔵シンセで再生します');
       p.timer=setInterval(()=>schedule(p),25);
       schedule(p);
     };
@@ -2479,9 +2490,7 @@ nav button svg { width:22px; height:22px }
     // Keep the existing bank on a slow connection until the next downbeat.
     if(p.instrument!==key && !loading.has(key)){
       p.instrument=key;
-      const fallback=key!=='pad'&&!decoded.has(key);
-      $('transport').dataset.sound=fallback?'fallback':key==='pad'?'synth':'samples';
-      if(fallback)notify('音源の準備ができるまで内蔵シンセで再生します');
+      soundStatus(p);
     }
     if(p.pattern===state.pattern)return;
     p.pattern=state.pattern;
@@ -2575,6 +2584,7 @@ nav button svg { width:22px; height:22px }
     clearInterval(p.timer);cancelAnimationFrame(p.frame);clearTimeout(p.unlockTimer);
     clearTimeout(p.waitTimer);
     $('app').removeAttribute('aria-busy');
+    $('soundStatus').hidden=true;
     if(p.naturalEnd){
       const start=audio.currentTime+.08;
       musicBus.gain.setTargetAtTime(0,start,.064);
@@ -3905,7 +3915,15 @@ nav button svg { width:22px; height:22px }
     document.addEventListener('keydown',shortcuts);
     document.addEventListener('pointerdown',()=>$('toast').classList.remove('show'),{passive:true});
     document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAudio();});
-    window.addEventListener('pagehide',stopAudio);
+    window.addEventListener('pagehide',()=>{
+      stopAudio();
+      requests.abort();
+    });
+    window.addEventListener('pageshow',event=>{
+      if(!event.persisted)return;
+      requests=new AbortController();
+      prepareSounds();
+    });
     const observeLayout=new ResizeObserver(()=>{
       resizeTracks();
       inspectorKey='';showInspector();
