@@ -228,7 +228,7 @@ nav svg { width:24px; height:24px; stroke-width:1.8; color:#202936 }
   .tempo:before { margin-left:19px; margin-right:10px }
   #arrange { grid-area:2/1; --gutter:48px; --kit:clamp(85px,13.5dvh,148px);
     --titles:clamp(60px,9.6dvh,98px); --row:clamp(54px,7.4dvh,76px) }
-  #slots .chord { font-size:clamp(28px,2.6vw,41px); padding-left:12px }
+  #slots .chord { font-size:clamp(28px,min(2.6vw,var(--bar)*.274),41px); padding-left:10px }
   #slots .chord:has(small) { font-size:27px; padding-left:8px }
   #slots .chord.long,#slots .chord.extra { font-size:24px; padding-left:7px }
   #slots .chord.extended { font-size:17px; white-space:normal }
@@ -247,11 +247,13 @@ nav svg { width:24px; height:24px; stroke-width:1.8; color:#202936 }
   #trialLabel,#drumLength { font-size:13px }
   #trialLabel { margin-right:12px }
   #suggestions { grid-area:2/2; display:flex; flex-flow:column; padding:0 24px; border-left:1px solid var(--line) }
-  .nextHead { min-height:clamp(72px,10dvh,100px); gap:14px; flex-wrap:wrap; align-content:center; padding-block:10px; row-gap:0 }
+  .nextHead { display:grid; grid-template-columns:minmax(0,1fr) auto;
+    min-height:clamp(72px,10dvh,100px); gap:0 12px; align-content:center; padding-block:10px }
   .nextHead h2 { font-size:19px }
-  #previous span { font-size:14px; font-weight:600; color:var(--ink) }
-  #previous { order:3; flex:1 0 50%; justify-content:start }
-  #pair { order:4 }
+  #refresh { grid-area:1/2; justify-self:end }
+  #previous { grid-area:2/1; justify-content:start }
+  #previous span { font-size:14px; font-weight:600; color:var(--ink); overflow:hidden; text-overflow:ellipsis }
+  #pair { grid-area:2/2; justify-self:end }
   #nextList { grid-template-columns:1fr; grid-template-rows:repeat(6,minmax(0,1fr)); margin:0; flex:1; max-height:760px }
   #nextList .choice { grid-template-columns:minmax(0,1fr) 48px; grid-template-rows:1fr; border-top:1px solid var(--line) }
   #nextList .choice+.choice:before { display:none }
@@ -2058,7 +2060,7 @@ select { appearance:none; -webkit-appearance:none; font-size:14px; color:var(--b
   function resizeTracks(){
     const old=barWidth, left=timeline.scrollLeft;
     width=timeline.clientWidth;
-    capacity=wide.matches&&state.sequence.length?Math.max(5,Math.floor((width-44)/134)):4;
+    capacity=wide.matches&&state.sequence.length?Math.max(5,Math.floor((width-44)/120)):4;
     const length=state.sequence.length;
     barWidth=(width-(length>=capacity&&length<64?44:0))/capacity;
     $('arrange').style.setProperty('--bar',barWidth+'px');
