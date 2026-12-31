@@ -2,319 +2,488 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f5f5f7">
-<title>Harmonic — iPhone対応版</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Harmonic 3.0 — コード進行スタジオ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='none' stroke='%232968d8' stroke-width='4' stroke-linecap='round' d='M4 13v6M10 6v20M16 11v10M22 4v24M28 13v6'/%3E%3C/svg%3E">
 <style>
-:root{
+:root {
   color-scheme:light;
-  --bg:#f5f5f7;--surface:#fff;--subtle:#f8f8fa;--soft:#f0f1f4;
-  --ink:#1d1d1f;--secondary:#6e6e73;--tertiary:#92949d;--edge:#e7e8ec;
-  --blue:#0071e3;--blue-hover:#0063c5;--blue-tint:#edf5ff;
-  --danger:#c34848;--shadow:0 3px 24px rgba(17,24,39,.032);
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;
-  font-synthesis:none;-webkit-font-smoothing:antialiased;
+  --ink:#192337; --secondary:#617087; --blue:#2565ce; --soft:#e7f0ff;
+  --paper:#fff; --canvas:#f4f6fa; --line:#dde3ed; --red:#d54844;
+  --pad:clamp(16px,4.6vw,60px);
+  --top:env(safe-area-inset-top,0px); --bottom:env(safe-area-inset-bottom,0px);
+  font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Sans","Noto Sans JP",sans-serif;
+  color:var(--ink); background:var(--paper);
+  -webkit-text-size-adjust:100%; -webkit-tap-highlight-color:transparent;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);line-height:1.55;font-size:14px}
-button,input,select{font:inherit}
-button{cursor:pointer;-webkit-tap-highlight-color:transparent}
-button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #80baff;outline-offset:3px}
-button:disabled{opacity:.36;cursor:not-allowed}
-button:not(:disabled){transition:background .16s ease,border-color .16s ease,transform .16s ease,box-shadow .16s ease}
-.app{max-width:1320px;margin:0 auto;padding:0 clamp(18px,4vw,56px) 84px}
-header.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:75px;border-bottom:1px solid #e1e1e6}
-.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:750;letter-spacing:-.06em}
-.brandmark{height:30px;width:30px;background:var(--ink);border-radius:9px;display:flex;align-items:center;justify-content:center;gap:3px}
-.brandmark i{width:3px;background:#fff;border-radius:5px;display:block}
-.brandmark i:nth-child(1){height:8px}.brandmark i:nth-child(2){height:16px}.brandmark i:nth-child(3){height:11px}.brandmark i:nth-child(4){height:20px}
-.version{font-size:11px;font-weight:590;color:var(--secondary);letter-spacing:.035em}
-/* ChatGPT/iOS Quick Look preview often does not execute scripts. Do not show blank sections without explanation. */
-.preview-warning{background:#fff;border:1px solid #dce8f8;border-left:4px solid var(--blue);border-radius:16px;padding:16px 18px;margin:21px 0 0;font-size:13px;line-height:1.7;color:#34373d}
-.preview-warning strong{display:block;font-size:15px;letter-spacing:-.02em;margin-bottom:5px}
-.preview-warning p{margin:4px 0 0;color:var(--secondary)}
-.preview-warning code{font-size:11px;color:var(--blue)}
-html.js-active .preview-warning{display:none}
-.preview-empty{padding:20px;font-size:12px;color:var(--secondary);border:1px dashed var(--edge);border-radius:12px;background:#fafafb;line-height:1.8}
-html.js-active .preview-empty{display:none}
-html:not(.js-active) #library,html:not(.js-active) #nextList{display:block;max-height:none}
-html:not(.js-active) button:not(.preview-note){pointer-events:none;opacity:.6}
+* { box-sizing:border-box }
+html,body { margin:0; width:100%; height:100%; overflow:hidden; overscroll-behavior:none }
+[hidden] { display:none!important }
+h1,h2,p { margin:0 }
+button,input,select { font:inherit; color:inherit; margin:0; border:0; padding:0; background:none; outline-offset:2px; min-width:0 }
+button,select,input[type=range] { cursor:pointer; touch-action:manipulation }
+button,svg { flex-shrink:0 }
+button {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; font-weight:600;
+  min-height:44px; font-size:14px; border-radius:9px; -webkit-user-select:none; user-select:none;
+}
+button:disabled { opacity:.36; cursor:default }
+button:not(:disabled):active { opacity:.66 }
+:focus-visible { outline:2px solid var(--blue) }
+svg { width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; pointer-events:none }
+.icon { width:44px; height:44px }
+.chevron { height:15px; width:15px }
+#app {
+  --usable:calc(100dvh - var(--top) - var(--bottom));
+  --head:clamp(44px,var(--usable) * .08,68px); --transport:clamp(56px,var(--usable) * .11,98px);
+  --tools:clamp(48px,var(--usable) * .094,84px); --suggest:clamp(154px,var(--usable) * .25,224px);
+  width:100%; height:100vh; height:100dvh; padding:var(--top) env(safe-area-inset-right) var(--bottom) env(safe-area-inset-left);
+  display:grid; grid-template-rows:var(--head) var(--transport) minmax(0,1fr) var(--suggest) var(--tools);
+  grid-template-columns:minmax(0,1fr); user-select:none; -webkit-user-select:none;
+}
+header,#transport,nav,.laneHead,.nextHead,.sheetHead,.line,.slider,h1,h2,#edits { display:flex; align-items:center }
+header,#transport,#arrange,#suggestions { padding-inline:var(--pad) }
+header { gap:clamp(6px,2vw,14px); border-bottom:1px solid var(--line) }
+h1 { font-size:clamp(18px,5vw,22px); letter-spacing:-.045em; gap:6px; margin-right:auto; font-weight:750 }
+h1 svg { color:var(--blue); width:26px; height:26px }
+#keyButton { font-size:15px; gap:3px; white-space:nowrap; padding:0 3px }
+#keyButton svg { color:var(--secondary) }
+.tempo { display:flex; align-items:center; gap:3px; font-size:10px; color:var(--secondary); font-weight:650; cursor:text }
+.tempo:before { content:""; height:18px; width:1px; background:var(--line); margin-right:2px }
+#tempo { -moz-appearance:textfield; appearance:textfield; color:var(--ink); text-align:right; width:3.3ch; height:44px; font-weight:650; font-size:16px; border-radius:6px; font-variant-numeric:tabular-nums }
+#tempo::-webkit-inner-spin-button,#tempo::-webkit-outer-spin-button { -webkit-appearance:none; margin:0 }
+#more,#refresh,#deselect { margin-right:-10px }
+#more svg { width:25px; height:25px }
+#transport { gap:clamp(8px,3vw,16px); border-bottom:1px solid var(--line) }
+#playAll { border-radius:50%; background:var(--blue); color:white; width:clamp(48px,6.9dvh,58px); aspect-ratio:1; min-height:0 }
+#playAll svg { width:52%; height:52% }
+#stopAll svg { width:28px; height:28px }
+.toggle { padding:0 12px; color:var(--secondary); background:var(--canvas) }
+.toggle[aria-pressed=true],.segments button[aria-pressed=true],#pair[aria-pressed=true] { color:var(--blue) }
+.toggle[aria-pressed=true] { background:var(--soft) }
+.toggle svg { stroke-width:2.1 }
+#drumEnabled { font-size:13px; gap:7px; letter-spacing:.01em }
+#meter { margin-left:auto; font-variant-numeric:tabular-nums; font-size:22px; font-weight:650; text-align:center; min-width:62px }
+#counter { line-height:1.1 }
+.colon { color:#97a2b3; margin:0 5px; font-weight:500 }
+#beats { display:grid; grid-template-columns:repeat(4,1fr); gap:4px; margin-top:7px }
+#beats i { height:4px; background:#dbe1eb; border-radius:2px }
+#beats i.on { background:var(--blue) }
+#previewLabel { color:var(--blue); font-size:14px; line-height:24px }
 
-.hero{padding:65px 0 30px}
-.eyebrow{color:var(--blue);font-size:11px;font-weight:740;letter-spacing:.145em;text-transform:uppercase}
-h1{font-size:clamp(37px,5.2vw,68px);line-height:1.15;letter-spacing:-.075em;margin:13px 0 17px;font-weight:770}
-.hero p{margin:0;color:var(--secondary);font-size:clamp(13px,1.35vw,17px);line-height:1.75}
-.settings{display:flex;align-items:stretch;gap:9px;flex-wrap:wrap;margin-bottom:21px}
-.setting{min-height:68px;flex:1 1 150px;border:1px solid var(--edge);background:var(--surface);border-radius:17px;padding:12px 16px;display:flex;flex-direction:column;justify-content:center;gap:2px}
-.setting>label{color:var(--tertiary);font-size:10px;font-weight:710;letter-spacing:.075em;white-space:nowrap}
-.setting select,.setting input[type=number]{appearance:none;-webkit-appearance:none;border:none;background:transparent;color:var(--ink);font-weight:680;font-size:15px;min-width:0;max-width:100%;outline:none;padding:0;min-height:25px}
-.setting select{cursor:pointer;padding-right:18px;background:linear-gradient(45deg,transparent 50%,#777 50%) right 6px top 11px/5px 5px no-repeat,linear-gradient(135deg,#777 50%,transparent 50%) right 1px top 11px/5px 5px no-repeat}
-.setting .unit{color:var(--tertiary);font-size:11px}
-.tempo-wrap{display:flex;align-items:center;gap:7px}
-.setting.surprise{flex:1.24 1 185px}
-.range-line{display:flex;align-items:center;gap:10px;min-height:25px}
-input[type=range]{accent-color:var(--blue);width:100%;cursor:pointer;min-width:45px;height:17px}
-.range-line output,.range-line span{font-size:11px;min-width:25px;text-align:right;color:var(--secondary);font-weight:650;font-variant-numeric:tabular-nums}
-.panel{background:var(--surface);border:1px solid var(--edge);border-radius:24px;padding:clamp(19px,2.5vw,30px);box-shadow:var(--shadow);min-width:0}
-.panel-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:22px}
-.panel-title{font-size:clamp(20px,2vw,26px);line-height:1.2;letter-spacing:-.055em;font-weight:760;margin:3px 0 0}
-.sectionno{color:var(--blue);font-size:10px;font-weight:740;letter-spacing:.12em;margin:0 0 7px}
-.desc{font-size:12px;line-height:1.65;color:var(--secondary);margin:8px 0 0}
-.small-status{font-size:11px;color:var(--tertiary);white-space:nowrap;padding-top:7px}
-.muted,.meta{color:var(--secondary)}
-.work{margin-bottom:20px;padding-bottom:0}
-.timeline{display:flex;gap:9px;overflow-x:auto;padding:4px 1px 20px;scroll-snap-type:x proximity;scrollbar-color:#d8dae0 transparent;scrollbar-width:thin}
-.slot{position:relative;flex:1 0 117px;min-width:117px;max-width:180px;min-height:132px;border:1px solid #eeeff2;border-radius:15px;padding:15px;text-align:left;background:var(--subtle);display:flex;flex-direction:column;justify-content:space-between;align-items:start;scroll-snap-align:start}
-.slot:hover{border-color:#b3d3fb;transform:translateY(-2px)}
-.slot.active{background:var(--blue-tint);border-color:#8ec0ff;box-shadow:inset 0 0 0 1px #8ec0ff}
-.slot.playing{background:#e2f0ff;border-color:var(--blue);box-shadow:0 0 0 2px #80bdff54}
-.slot .num{color:var(--tertiary);font-size:10px;font-weight:650;letter-spacing:.05em}
-.slot .chord{font-size:clamp(20px,2vw,26px);font-weight:730;letter-spacing:-.065em;line-height:1.2;overflow-wrap:anywhere}
-.slot .sub{color:var(--secondary);font-size:10px;line-height:1.45}
-.slot.add{border:1.5px dashed #cdd5e0;justify-content:center;align-items:center;gap:6px;color:var(--secondary);background:#fff}
-.slot.add .plus{font-size:27px;font-weight:350;line-height:1;color:var(--blue)}
-.toolrow{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding-bottom:27px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--edge);background:#f5f5f7;color:var(--ink);border-radius:999px;font-size:12px;font-weight:690;line-height:1.2;min-height:40px;padding:10px 18px;white-space:nowrap}
-.btn:not(:disabled):hover{background:#e9e9ed;border-color:#dfe1e6}
-.btn.primary{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 2px 8px #0071e32a}
-.btn.primary:not(:disabled):hover{background:var(--blue-hover);border-color:var(--blue-hover);box-shadow:0 4px 12px #0071e329}
-.btn.small{min-height:33px;padding:8px 12px;font-size:11px}
-.btn.quiet{border-color:transparent;background:transparent;color:var(--secondary)}
-.btn.quiet:not(:disabled):hover{background:#f2f3f6;color:var(--ink)}
-.btn.danger{color:var(--danger)}
-.btn.export{margin-left:auto;background:#fff;border-color:#e2e3e9}
-.toolrow .meta{margin-left:0;font-size:11px;flex-basis:100%;padding-top:2px}
-.rhythm{border-top:1px solid var(--edge);margin:0 -1px;padding:23px 1px 24px}
-.rhythm-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
-.rhythm-label{display:flex;align-items:center;gap:13px}
-.rhythm-icon{display:flex;gap:3px;align-items:center;justify-content:center;flex-shrink:0;width:41px;height:41px;border-radius:13px;background:var(--blue-tint)}
-.rhythm-icon i{display:block;background:var(--blue);width:3px;border-radius:3px}
-.rhythm-icon i:nth-child(1){height:11px}.rhythm-icon i:nth-child(2){height:23px}.rhythm-icon i:nth-child(3){height:15px}.rhythm-icon i:nth-child(4){height:27px}
-.rhythm-title{font-size:15px;letter-spacing:-.03em;font-weight:740}
-.rhythm-caption{font-size:11px;color:var(--secondary);margin-top:1px}
-.switch{display:flex;align-items:center;gap:9px;color:var(--secondary);font-size:11px;font-weight:700;cursor:pointer;user-select:none}
-.switch input{position:absolute;opacity:0;width:0;height:0}
-.switch-track{display:block;background:#dcdee4;border-radius:999px;width:43px;height:26px;position:relative;transition:background .15s}
-.switch-track:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 4px #0002;transition:transform .15s}
-.switch input:checked + .switch-track{background:#34c759}
-.switch input:checked + .switch-track:after{transform:translateX(17px)}
-.switch input:focus-visible + .switch-track{outline:3px solid #80baff;outline-offset:3px}
-.rhythm-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.8fr);gap:18px;align-items:center}
-.rhythm.is-off .rhythm-body{opacity:.39;pointer-events:none}
-.drum-fields{display:grid;grid-template-columns:minmax(110px,1.15fr) repeat(2,minmax(100px,1fr));gap:9px;align-items:stretch}
-.drum-field{background:var(--subtle);border-radius:13px;padding:10px 13px;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:5px}
-.drum-field label{font-size:9px;letter-spacing:.07em;font-weight:720;color:var(--tertiary)}
-.drum-field select{border:0;background:transparent;font-size:13px;max-width:100%;min-height:23px;color:var(--ink);font-weight:730;outline:0}
-.drum-field .range-line{gap:5px}.drum-field .range-line span{font-size:10px;min-width:26px}
-.beat-visual{display:flex;flex-direction:column;gap:10px;min-width:0}
-.beat-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:9px;letter-spacing:.09em;font-weight:700;color:var(--tertiary)}
-.beat-strip{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px;align-items:end;height:30px}
-.beat-tick{background:#e3e5e9;border-radius:4px;height:12px;min-width:0;transition:background .06s,transform .06s,height .06s}
-.beat-tick.kick{background:#9cc7f7;height:24px}
-.beat-tick.snare{background:#96a0ae;height:19px}
-.beat-tick.hat:not(.kick):not(.snare){background:#c6cad2;height:10px}
-.beat-tick.on{background:var(--blue)!important;transform:translateY(-3px);height:28px;box-shadow:0 3px 9px #0071e324}
-.rhythm-bottom{display:flex;justify-content:flex-end;margin-top:11px}
-.drum-details{font-size:11px;color:var(--secondary)}
-.drum-details summary{cursor:pointer;list-style:none;text-align:right;color:var(--blue);font-weight:650;user-select:none}
-.drum-details summary::-webkit-details-marker{display:none}
-.drum-details summary:after{content:"  ＋";font-size:14px;font-weight:450}
-.drum-details[open] summary:after{content:"  −"}
-.step-wrap{margin-top:19px;border:1px solid var(--edge);border-radius:14px;padding:16px;min-width:0}
-.step-help{margin:0 0 12px;font-size:11px;color:var(--secondary)}
-.step-grid{display:flex;flex-direction:column;gap:6px}
-.step-row{display:grid;grid-template-columns:60px repeat(16,minmax(0,1fr));gap:4px;align-items:center}
-.step-row-label{color:var(--secondary);font-size:10px;font-weight:630}
-.step-cell{height:22px;border:1px solid #e5e8ee;border-radius:5px;background:#f0f1f5;min-width:0;padding:0}
-.step-cell.beat-start{border-left-color:#bac3d1}
-.step-cell.active.kick{background:var(--blue);border-color:var(--blue)}
-.step-cell.active.snare{background:#4e596a;border-color:#4e596a}
-.step-cell.active.hat{background:#9daec2;border-color:#9daec2}
-.step-cell:hover{outline:1px solid var(--blue)}
-.step-reset{margin-top:10px}
-.details{font-size:11px;color:var(--secondary);line-height:1.75;border-top:1px solid var(--edge);padding-top:15px;margin-top:0}
-.details summary{cursor:pointer;color:var(--secondary);font-weight:650}
-.file-label{position:relative;overflow:hidden}
-#loadProject{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
-.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
-.column{display:flex;flex-direction:column;gap:20px;min-width:0}
-.filterrow{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 16px}
-.chip{font-size:11px;font-weight:650;border:1px solid #e5e6eb;color:var(--secondary);background:#f6f6f8;border-radius:999px;padding:7px 14px;min-height:33px}
-.chip.active{border-color:var(--blue);background:var(--blue-tint);color:var(--blue)}
-.chip:hover{background:#edf3fb}
-.search{width:100%;background:#f7f7f9;border:1px solid #e9eaee;color:var(--ink);border-radius:13px;outline:0;padding:14px 16px;font-size:13px;min-height:46px}
-.search:focus{background:#fff;border-color:#8bbffb;box-shadow:0 0 0 3px #0071e30e}
-.search::placeholder{color:#a5a5ae}
-.chordgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:500px;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#d8dae1 transparent;scrollbar-width:thin;padding:1px}
-.chordtile{background:var(--subtle);border:1px solid transparent;border-radius:13px;min-height:113px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0}
-.chordtile:hover{background:#f0f5fd;border-color:#c7ddfa}
-.chordtile.selected{background:var(--blue-tint);border-color:#abd1ff}
-.tiletop{display:flex;align-items:flex-start;justify-content:space-between;gap:4px}
-.tile-name{font-size:clamp(16px,1.55vw,20px);font-weight:740;letter-spacing:-.065em;line-height:1.2;overflow-wrap:anywhere}
-.tilenote{color:var(--secondary);font-size:10px}
-.inlineadopt{background:#e7eefa;color:var(--blue);border:1px solid transparent;border-radius:7px;padding:5px 8px;min-height:28px;font-size:10px;font-weight:700;text-align:center}
-.inlineadopt:hover{background:#d4e6ff}
-.peek{font-size:11px;color:var(--tertiary)}
-.gridfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
-.highlight{color:var(--blue)}
-.anchorbox{background:#f2f7ff;border:1px solid #deebff;border-radius:14px;padding:15px 16px;margin-bottom:11px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.anchorbox strong{font-size:25px;letter-spacing:-.06em}
-.anchorbox small{font-size:11px;color:var(--secondary)}
-.labelon{font-size:9px;color:var(--blue);background:#e2efff;border-radius:5px;padding:3px 6px;font-weight:670}
-.candidategrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.candidate{border:1px solid var(--edge);background:#fff;border-radius:14px;padding:15px;min-width:0}
-.candidate .rowtop{display:flex;justify-content:space-between;align-items:center;gap:5px}
-.candidate .name{font-size:23px;letter-spacing:-.065em;font-weight:730}
-.candidate .reason{font-size:11px;line-height:1.7;color:var(--secondary);margin:9px 0 13px;min-height:40px}
-.candidate .actions{display:flex;flex-wrap:wrap;gap:6px}
-.candidate .actions .btn{padding:7px 10px;min-height:32px;font-size:10px}
-.outline{border:1px solid #e6e7eb;background:#f7f7f9;color:var(--ink);border-radius:50%;width:31px;height:31px;min-width:31px;display:flex;align-items:center;justify-content:center;font-size:12px}
-.outline:hover{border-color:var(--blue);background:var(--blue-tint)}
-.phrasegrid{display:flex;flex-direction:column;gap:10px}
-.phrase{background:#fafafb;border:1px solid #eceef1;border-radius:15px;padding:16px}
-.phrase .topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px}
-.phrase .title{font-size:13px;font-weight:750;letter-spacing:-.025em}
-.phrase .tag{font-size:10px;color:var(--tertiary)}
-.phrase .notes{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
-.noteblock{font-size:12px;font-weight:700;letter-spacing:-.02em;background:#f0f1f4;border:1px solid #ebecf0;padding:7px 10px;border-radius:8px}
-.phrase .buttons{display:flex;gap:6px;flex-wrap:wrap}
-.naked-head{font-size:14px;font-weight:700}
-.variations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.varbtn{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;background:var(--subtle);border:1px solid transparent;border-radius:12px;padding:12px;min-height:76px;text-align:left;color:var(--ink);min-width:0}
-.varbtn:hover{border-color:#bed8f9;background:var(--blue-tint)}
-.varbtn strong{font-size:17px;letter-spacing:-.05em}
-.varbtn small{color:var(--secondary);font-size:10px;line-height:1.4}
-.select-note,.notice{font-size:11px;line-height:1.65;color:var(--tertiary);margin:12px 0 0}
-.empty{border:1px dashed #d8dce3;background:var(--subtle);border-radius:13px;color:var(--secondary);font-size:12px;padding:27px 17px;text-align:center}
-.footer{text-align:center;font-size:10px;color:#a1a2aa;margin:33px auto 0;letter-spacing:.04em}
-.toast{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(9px);border-radius:14px;padding:12px 19px;white-space:nowrap;max-width:calc(100vw - 30px);background:#232427;color:#fff;font-size:12px;font-weight:670;box-shadow:0 10px 28px #0002;z-index:999;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-#loading{display:none}
-.kbd{color:var(--blue);font-family:ui-monospace,monospace}
-@media(min-width:1250px){.chordgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:950px){
- .workspace{grid-template-columns:minmax(0,1fr)}
- .column{display:contents}
- .workspace>.column>.panel{width:100%}
- #palette{order:1}#suggestions{order:2}#phrases{order:3}#variations{order:4}#develop{order:5}
- .rhythm-body{grid-template-columns:minmax(0,1fr) minmax(220px,.7fr)}
- .chordgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* Both lanes and the ruler share one horizontally scrolling surface. */
+#arrange {
+  --lane:clamp(44px,var(--usable) * .068,64px); --ruler:clamp(20px,var(--usable) * .03,28px);
+  display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:var(--lane) minmax(0,1fr);
+  background:var(--canvas); padding-bottom:clamp(12px,3dvh,30px); border-bottom:1px solid var(--line)
 }
-@media(max-width:650px){
- .app{padding:0 14px 55px}
- header.topbar{min-height:62px}
- .brand{font-size:18px}.version{font-size:10px}
- .hero{padding:46px 0 24px}
- h1{font-size:clamp(35px,9.5vw,50px);margin:10px 0 12px}
- .hero p{font-size:13px}
- .settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
- .setting{min-height:68px;min-width:0;flex:unset;padding:11px 13px;border-radius:14px}
- .setting.surprise{grid-column:1/-1}
- .panel{border-radius:19px;padding:19px 16px}
- .panel-head{margin-bottom:17px}.panel-title{font-size:22px}
- .work{padding-bottom:0;margin-bottom:14px}
- .slot{flex:0 0 126px;min-width:126px;min-height:121px;padding:13px}
- .slot .chord{font-size:22px}
- .toolrow{gap:6px;padding-bottom:18px}
- .toolrow .btn{padding:9px 13px;min-height:38px}
- .btn.export{margin-left:0}
- .rhythm{padding:17px 0 20px}
- .rhythm-body{grid-template-columns:minmax(0,1fr);gap:15px}
- .drum-fields{grid-template-columns:1.15fr 1fr 1fr}
- .rhythm-bottom{justify-content:flex-start}
- .beat-strip{height:25px}
- .chordgrid{grid-template-columns:repeat(3,minmax(0,1fr));max-height:430px}
- .chordtile{min-height:104px;padding:11px}
- .tile-name{font-size:18px}
- .candidategrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .candidate{padding:12px}
- .candidate .name{font-size:21px}
- .candidate .actions{flex-direction:column}
- .candidate .actions .btn{justify-content:center}
- .variations{grid-template-columns:repeat(2,minmax(0,1fr))}
- .step-wrap{padding:9px}
- .step-row{grid-template-columns:39px repeat(16,minmax(0,1fr));gap:2px}
- .step-row-label{font-size:8px}.step-cell{height:20px;border-radius:3px}
+.laneHead { justify-content:space-between; font-size:13px; font-weight:500; color:var(--secondary) }
+.laneHead h2 { font-size:13px; letter-spacing:.08em; font-weight:700; gap:8px; color:#344359 }
+.laneHead h2 svg { width:20px; height:20px }
+#edits { gap:2px }
+#edits button { color:var(--blue); font-size:13px; gap:2px }
+#edits svg { width:19px; height:19px }
+#edits #deleteBar { color:var(--red) }
+#edits #deselect { color:var(--secondary) }
+#timeline { min-width:0; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scrollbar-width:none; touch-action:pan-x pinch-zoom }
+#timeline::-webkit-scrollbar { display:none }
+#tracks {
+  position:relative; height:100%; display:grid; width:max-content; min-width:100%;
+  grid-template-rows:var(--ruler) minmax(0,1.36fr) var(--lane) minmax(44px,1fr);
 }
-@media(max-width:355px){.drum-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.drum-field:first-child{grid-column:1/-1}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+#ruler,#slots,#drumTrack { display:flex; width:max-content; min-width:100% }
+#ruler { color:var(--secondary); font-size:12px; font-weight:550; font-variant-numeric:tabular-nums }
+#ruler>span,.slot,.blank,.clip { width:var(--bar); flex:none; position:relative }
+#ruler>span { border-left:1px solid #b6c1d0; display:flex; align-items:end }
+#ruler b { position:absolute; top:-1px; left:6px; font-weight:inherit }
+#ruler i { width:25%; border-right:1px solid #cbd4e1; height:27% }
+#ruler i:nth-of-type(2) { height:42% }
+#ruler .now { color:var(--red); font-weight:750 }
+#slots { gap:0; padding-top:4px }
+.slot,.blank { width:calc(var(--bar) - 4px); margin-right:4px; border-radius:8px; min-height:0 }
+.slot {
+  flex-direction:column; align-items:flex-start; justify-content:space-between;
+  padding:clamp(8px,1.9dvh,18px) clamp(6px,2.1vw,16px); background:#dceaff; color:#1e509e;
+  gap:4px; overflow:hidden; text-align:left; outline-offset:-3px;
+}
+.slot .chord { line-height:1.15; font-weight:650; letter-spacing:-.035em; white-space:nowrap; font-size:clamp(17px,5vw,22px); align-self:center }
+.slot .chord.long { font-size:clamp(14px,4.1vw,19px) }
+.slot .chord.extra { font-size:clamp(13px,3.7vw,18px) }
+.chord small { display:block; font-size:.68em; letter-spacing:0; margin-top:2px }
+.voices { display:block; width:100%; height:60%; position:relative; color:#6c9ce9; pointer-events:none }
+.voices i { display:block; position:absolute; height:clamp(1.5px,.43dvh,4px); border-radius:2px; background:currentColor }
+.slot.selected { background:var(--blue); color:white }
+.slot.selected .voices { color:#c7dfff }
+.slot.playing { box-shadow:inset 0 3px var(--red) }
+.slot.auditioning .voices { color:currentColor }
+.slot.add,.blank { border:1.5px dashed #c9d2e1; background:transparent }
+.slot.add { color:var(--blue); align-items:center; justify-content:center; padding:0; margin:0; width:var(--add); gap:8px }
+.slot.add svg { width:25px; height:25px }
+.slot.first { width:var(--view); flex-direction:row; background:#edf3fc; border-color:#abc4e6 }
+.blank { border-style:solid; border-color:#e2e7ef }
+.slot.add:not(:last-child) { margin-right:4px }
+.drumHead { position:sticky; left:0; width:var(--view); background:var(--canvas); z-index:2 }
+.drumHead button { color:var(--blue); font-size:14px; gap:4px; white-space:nowrap }
+#drumTrack { min-height:0; justify-content:flex-start; gap:0; outline-offset:-3px }
+.clip {
+  height:100%; display:grid; grid-template-columns:repeat(16,minmax(0,1fr)); gap:1px;
+  align-items:center; padding:clamp(4px,1.45dvh,15px) 3px; border-right:1px solid #c6d0e1; background:#e4eaf4;
+}
+.clip:first-child { border-radius:8px 0 0 8px }
+.clip:last-child { border-radius:0 8px 8px 0; border:0 }
+.clip i { height:56%; min-height:2px; border-radius:1px; background:#d4ddeb }
+.clip i.hit { background:#506e9c }
+.clip.rest { opacity:.4 }
+#drumTrack.muted { opacity:.35 }
+#playhead { position:absolute; z-index:1; left:0; top:0; bottom:0; width:2px; background:var(--red); pointer-events:none; will-change:transform }
+#playhead::before { content:""; position:absolute; top:0; left:-5px; border-top:9px solid var(--red); border-inline:6px solid transparent }
+
+/* One row of audition / adopt controls, anchored above the tool bar. */
+#suggestions {
+  display:grid; grid-template-rows:clamp(44px,var(--usable) * .076,68px) minmax(0,1fr);
+  padding-bottom:clamp(10px,var(--usable) * .03,30px); grid-template-columns:minmax(0,1fr)
+}
+.nextHead h2 { font-size:16px; line-height:1.3; font-weight:660; margin-right:auto }
+#pair { font-size:12px; color:var(--secondary); gap:7px; margin-right:10px }
+#pair i { display:flex; background:#c8d0dc; padding:2px; height:20px; width:34px; border-radius:12px }
+#pair i:after { content:""; background:white; border-radius:50%; width:16px }
+#pair[aria-pressed=true] i { background:var(--blue); justify-content:end }
+#refresh { color:var(--blue) }
+#refresh svg { width:19px; height:19px }
+#nextList { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(7px,2.2vw,16px); touch-action:pan-y pinch-zoom }
+.choice { display:grid; grid-template-rows:minmax(0,1fr) clamp(44px,6dvh,56px); background:var(--canvas); border-radius:10px }
+.choice button { min-height:0; width:100%; border-radius:inherit }
+.choice .listen { font-weight:650; font-size:clamp(16px,4.8vw,23px); letter-spacing:-.035em; gap:4px }
+@media(max-width:699px){
+  .choice .listen.long { font-size:clamp(13px,3.98vw,18px); gap:2px }
+  .choice .listen.long svg { width:11px; height:11px }
+}
+.listen svg,#auditionVoicing svg { width:13px; height:13px; color:var(--secondary) }
+.choice .take { color:var(--blue); position:relative }
+.choice .take:before { content:""; position:absolute; left:12%; right:12%; height:1px; top:0; background:var(--line) }
+.choice .take svg { width:21px; height:21px; stroke-width:2.1 }
+button.auditioning:not(.slot),button.auditioning svg { color:var(--blue); background:var(--soft) }
+nav { border-top:1px solid var(--line); justify-content:space-evenly }
+nav button { flex:1; flex-direction:column; height:100%; color:#3b4c65; font-size:12px; gap:6px }
+nav svg { width:24px; height:24px; stroke-width:1.8 }
+#toast,noscript {
+  display:none; position:fixed; bottom:calc(12px + var(--bottom)); left:50%; transform:translateX(-50%);
+  background:var(--ink); color:white; font-size:13px; border-radius:10px; padding:10px 15px; width:max-content;
+  max-width:92vw; pointer-events:none; z-index:10;
+}
+#toast.show,noscript { display:block }
+/* Details stay in a single native modal. Only its body scrolls. */
+#sheet {
+  width:min(100%,760px); max-width:none; background:var(--paper); color:var(--ink);
+  max-height:calc(100dvh - var(--top) - 12px); margin:auto auto 0; padding:0;
+  border:0; border-radius:20px 20px 0 0; overflow:hidden; font-size:14px;
+}
+#sheet[open] { display:flex; flex-direction:column; outline:0 }
+#sheet::backdrop { background:rgba(15,29,55,.28) }
+#handle { height:14px; padding:6px 0 4px; flex:none; touch-action:none }
+#handle::before { content:""; display:block; margin:auto; width:38px; height:4px; border-radius:3px; background:#d3dae5 }
+.sheetHead { min-height:56px; padding:0 10px 6px 20px; border-bottom:1px solid var(--line); gap:8px; touch-action:none }
+.sheetHead h2 { margin-right:auto; font-size:19px; letter-spacing:-.02em }
+#dismiss,#testDrums { color:var(--secondary) }
+#testDrums { color:var(--blue) }
+#sheetBody { padding:14px 18px calc(20px + var(--bottom)); overflow:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch }
+#librarySheet,#ideasSheet { min-height:min(62dvh,570px) }
+select,input[type=search] { font-size:16px; height:44px; background:var(--canvas); border-radius:9px; padding:0 10px }
+input[type=search],.full { width:100% }
+select {
+  appearance:none; -webkit-appearance:none; font-size:14px; color:var(--blue); font-weight:550; max-width:64%;
+  background:var(--canvas) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 7l5 5 5-5' fill='none' stroke='%232565ce' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 10px center / 16px;
+  padding:0 34px 0 12px;
+}
+.line,.slider { min-height:54px; justify-content:space-between; gap:10px; font-weight:550 }
+.line span,output { font-size:13px; color:var(--secondary); font-variant-numeric:tabular-nums }
+.slider input { flex:1; height:44px; accent-color:var(--blue); margin-left:auto; -webkit-appearance:none; appearance:none }
+.slider input::-webkit-slider-runnable-track { height:5px; background:#dbe3f0; border-radius:4px }
+.slider input::-webkit-slider-thumb { -webkit-appearance:none; background:var(--blue); width:22px; height:22px; border-radius:50%; margin-top:-8.5px }
+.slider output { min-width:38px; text-align:right }
+.segments { display:flex; padding:3px; border-radius:10px; background:var(--canvas); gap:3px }
+.segments button { flex:1; min-height:40px; font-size:13px; border-radius:7px; color:var(--secondary) }
+.segments button[aria-pressed=true] { background:white; box-shadow:0 1px 4px #273f671f }
+#key { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; margin-top:18px }
+#key button { font-size:17px; min-height:50px; background:var(--canvas) }
+#key button[aria-pressed=true],button.primary { color:white; background:var(--blue) }
+#filters { margin:12px 0 6px }
+#voicing { display:flex; align-items:center; justify-content:space-between; gap:6px; margin:6px 0 12px; background:var(--paper); position:sticky; top:-14px; padding:6px 0; z-index:1; border-bottom:1px solid var(--line) }
+#voicing select { padding-inline:8px 26px; max-width:36%; background-position:right 6px center }
+#voicing button { padding:0 9px }
+#auditionVoicing { font-size:16px; letter-spacing:-.03em; padding:0!important }
+#library,.variations { display:grid; grid-template-columns:repeat(auto-fill,minmax(98px,1fr)); gap:8px }
+#library .choice { grid-template-rows:64px 44px }
+#library .listen { flex-direction:column; gap:3px; font-size:17px }
+#library .chosen { box-shadow:inset 0 0 0 2px var(--blue) }
+#library small,.variations small { font-weight:450; font-size:11px; color:var(--secondary) }
+.take,.full,#resetDrums { color:var(--blue) }
+.phrase { display:grid; grid-template-columns:1fr auto; align-items:center; gap:9px; border-top:1px solid var(--line); padding:12px 0 }
+.phrase h3 { font-size:14px; margin:0; line-height:1.6 }
+.phrase .notes { grid-column:1/3; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; font-variant-numeric:tabular-nums }
+.phrase .notes span { background:var(--soft); padding:10px 2px; font-weight:600; color:#214e93; font-size:15px; text-align:center; border-radius:6px }
+.phrase .buttons { display:flex; gap:5px }
+.phrase button { font-size:13px; padding:0 10px; gap:2px }
+.phrase svg { width:14px; height:14px }
+.variations { grid-template-columns:repeat(auto-fill,minmax(145px,1fr)) }
+.variations button { flex-direction:column; background:var(--canvas); padding:12px 4px; font-size:17px }
+.empty { grid-column:1/-1; padding:20px 0; color:var(--secondary); font-size:14px }
+.step-row { display:grid; grid-template-columns:46px repeat(8,minmax(0,1fr)); align-items:center }
+.step-row span { font-weight:550; color:var(--secondary); font-size:12px }
+.step-row:not(.indexes) { margin-bottom:1px }
+.step-row.indexes { height:28px; margin-top:4px; text-align:center; font-variant-numeric:tabular-nums }
+.step-row button { position:relative; width:100%; min-height:44px }
+.step-row button:before { content:""; position:absolute; inset:2px; border-radius:5px; background:#e6ebf3 }
+.step-row button:nth-child(4n+2):before { background:#d5deeb }
+.step-row button[aria-pressed=true]:before { background:var(--blue) }
+.step-row button.current:before { box-shadow:inset 0 0 0 2px var(--red) }
+#resetDrums { font-size:13px; margin-top:4px }
+#resetDrums svg { width:18px }
+#menuSheet>button { width:100%; min-height:54px; gap:12px; justify-content:flex-start; border-bottom:1px solid var(--line); border-radius:0; font-weight:530; font-size:15px }
+#menuSheet>button svg { width:20px }
+#menuSheet small,kbd { margin-left:auto; color:var(--secondary); font-size:12px; font-family:inherit }
+#menuSheet .line { min-height:64px; border-bottom:1px solid var(--line) }
+#menuSheet #clear { color:var(--red); border-bottom:none }
+.version,.shortcuts { color:var(--secondary); text-align:center; font-size:12px; margin-top:16px }
+@media (hover:none) { .shortcuts,kbd { display:none } }
+@media (hover:hover) {
+  button:not(:disabled):hover { filter:brightness(.955); color:var(--blue) }
+  button.primary:not(:disabled):hover,.slot.selected:not(:disabled):hover,#playAll:hover { color:white; filter:brightness(.9) }
+  .choice button:not(:disabled):hover { background:var(--soft) }
+}
+@media (min-width:700px) {
+  #app { --suggest:clamp(162px,24dvh,210px); --tools:clamp(62px,9dvh,86px) }
+  #nextList { grid-template-columns:repeat(6,minmax(0,1fr)) }
+  #transport { justify-content:center; gap:22px }
+  #meter { margin-left:14px }
+  #arrange { --lane:clamp(44px,7dvh,68px) }
+  .laneHead h2 { font-size:14px }
+  .laneHead h2 svg { width:22px; height:22px }
+  .clip { gap:2px; padding-inline:5px }
+  .slot { padding-inline:12px }
+  .slot .chord { font-size:22px; align-self:flex-start }
+  .slot .chord.long { font-size:19px }
+  .choice .listen { gap:10px; font-size:23px }
+  .choice .listen svg { width:15px; height:15px }
+  nav { justify-content:center; gap:clamp(24px,6vw,100px) }
+  nav button { flex:none; flex-direction:row; gap:10px; min-width:150px; font-size:14px }
+  #pair { font-size:13px; margin-right:20px }
+  #sheetBody { padding:18px 24px calc(24px + var(--bottom)) }
+  .step-row { grid-template-columns:52px repeat(16,minmax(0,1fr)) }
+  .sheetHead { padding-inline:24px 16px }
+  #library { grid-template-columns:repeat(6,1fr) }
+}
+@media (min-width:960px) {
+  #app { --head:clamp(72px,10dvh,96px); grid-template-rows:var(--head) minmax(0,1fr) var(--suggest) var(--tools); --pad:max(4.5vw,(100vw - 1440px)/2) }
+  header,#transport { grid-area:1/1 }
+  #transport { justify-self:center; border:0; padding:0; gap:16px }
+  header { gap:20px }
+  h1 { font-size:24px; gap:9px }
+  h1 svg { width:32px; height:32px }
+  #arrange { --lane:clamp(50px,8dvh,80px); padding-bottom:clamp(16px,3.8dvh,48px) }
+  #keyButton,#tempo { font-size:17px }
+  .nextHead h2 { font-size:17px }
+}
+@media (max-width:365px) {
+  #app { --pad:12px }
+  header { gap:3px }
+  h1 { font-size:17px; gap:3px }
+  h1 svg { width:21px }
+  #transport { gap:6px }
+  #drumEnabled { padding-inline:8px; gap:4px }
+  #meter { font-size:19px; min-width:52px }
+  .choice .listen { font-size:15px; gap:2px }
+  #pair { margin-right:2px; gap:3px }
+}
+@media (max-height:640px) {
+  #app { --suggest:144px }
+  #arrange { --lane:44px; padding-bottom:10px }
+  #suggestions { padding-bottom:10px; grid-template-rows:44px minmax(0,1fr) }
+  .slot { padding-block:7px }
+  .voices i { height:1.5px }
+  nav button { gap:4px }
+}
+@media (max-height:500px) {
+  #app { --head:44px; --transport:48px; --tools:44px; --suggest:98px }
+  #playAll { width:44px }
+  #arrange { --ruler:16px; padding-bottom:4px }
+  #ruler { font-size:10px }
+  #suggestions { padding-bottom:6px }
+  .choice { grid-template-columns:minmax(0,1fr) 40%; grid-template-rows:auto }
+  .choice .take:before { height:auto; width:1px; inset:12% auto 12% 0 }
+  .choice .listen { font-size:14px; gap:0 }
+  .choice .listen svg,nav svg { display:none }
+  .slot .voices { display:none }
+  .slot { justify-content:center }
+  .clip { padding-block:2px }
+  #tracks { grid-template-rows:var(--ruler) minmax(0,1.36fr) var(--lane) minmax(0,1fr) }
+}
+@media (max-height:500px) and (min-width:650px) {
+  #app { --head:52px; --lane:36px; --suggest:84px; grid-template-rows:var(--head) minmax(0,1fr) var(--suggest) var(--tools) }
+  header,#transport { grid-area:1/1 }
+  #transport { justify-self:center; padding:0; gap:6px; border:0 }
+  h1 { font-size:18px }
+  #drumEnabled span { display:none }
+  #meter { margin-left:0; font-size:17px; min-width:46px }
+  #arrange { --lane:36px }
+  #suggestions { grid-template-rows:38px minmax(0,1fr) }
+  .step-row button { min-height:40px }
+}
 </style>
 </head>
 <body>
-<main class="app">
-<header class="topbar">
-  <div class="brand"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> harmonic</div>
-  <span class="version">CHORD STUDIO · 2.1</span>
-</header>
-<aside class="preview-warning" id="previewWarning" role="note">
-  <strong>この画面はアプリのプレビューです</strong>
-  <p>ChatGPT内のHTMLプレビューでは、コードの生成や試聴に必要なJavaScriptが実行されない場合があります。故障ではなく閲覧方法による制限です。</p>
-  <p><b>iPhoneで使う方法：</b> このHTMLをGitHub Pagesなどに設置し、公開URLをSafariで開いてください。ファイルのプレビューではコード選択・再生・MIDI出力は動作しません。</p>
-</aside>
-<section class="hero">
-  <div class="eyebrow">MAKE SOMETHING BEAUTIFUL</div>
-  <h1>コードは、耳で選ぶ。</h1>
-  <p>ひとつの響きから、次の響きへ。<br>ドラムと一緒に、まだ知らないコード進行を見つけよう。</p>
-</section>
-<div class="settings" role="group" aria-label="楽曲の設定">
-  <div class="setting"><label for="key">KEY · キー</label><select id="key"></select></div>
-  <div class="setting"><label for="mode">SCALE · スケール</label><select id="mode"><option value="major">メジャー</option><option value="minor">マイナー</option></select></div>
-  <div class="setting"><label for="tempo">TEMPO</label><div class="tempo-wrap"><input type="number" min="40" max="220" step="1" id="tempo" value="92"><span class="unit">BPM</span></div></div>
-  <div class="setting"><label for="pattern">CHORD STYLE · 鳴らし方</label><select id="pattern"><option value="hold">伸ばす</option><option value="pulse">刻む</option><option value="arp">アルペジオ</option></select></div>
-  <div class="setting surprise"><label for="surprise">DISCOVERY · 意外度</label><div class="range-line"><input id="surprise" type="range" min="0" max="100" step="5" value="55"><span id="surpriseValue">55</span></div></div>
-</div>
-<section class="panel work" id="work">
-  <div class="panel-head"><div><div class="sectionno">YOUR PROGRESSION</div><h2 class="panel-title">あなたのコード進行</h2><p class="desc">小節を選んで差し替え。＋で新しいコードを追加できます。</p></div><div class="small-status" id="progressCount">0 小節</div></div>
-  <div class="timeline" id="timeline"><div class="preview-empty">コード進行エディターは、SafariでWebアプリを開くと操作できます。</div></div>
-  <div class="toolrow">
-    <button class="btn primary" id="playAll">▶　再生</button><button class="btn" id="stopAll">■　停止</button>
-    <button class="btn quiet" id="undo">↶ 元に戻す</button><button class="btn quiet" id="clear">消去</button>
-    <button class="btn export" id="exportMIDI">↓　MIDI 書き出し</button>
-    <span class="meta" id="editStatus">まずコードを選択</span>
-  </div>
-  <section class="rhythm" id="rhythm" aria-label="ドラムマシン">
-    <div class="rhythm-top">
-      <div class="rhythm-label"><div class="rhythm-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><div class="rhythm-title">Drum machine</div><div class="rhythm-caption">コードとテンポを合わせてリズムを重ねる</div></div></div>
-      <label class="switch" for="drumEnabled"><input type="checkbox" id="drumEnabled" checked><span class="switch-track"></span><span id="drumOnLabel">ON</span></label>
-    </div>
-    <div class="rhythm-body" id="drumBody">
-      <div class="drum-fields">
-        <div class="drum-field"><label for="drumGroove">GROOVE</label><select id="drumGroove"><option value="lofi">Lo-Fi</option><option value="pop">Pop</option><option value="house">Four on the floor</option><option value="half">Half time</option><option value="break">Breakbeat</option><option value="custom" hidden>Custom</option></select></div>
-        <div class="drum-field"><label for="drumVolume">VOLUME</label><div class="range-line"><input id="drumVolume" type="range" min="0" max="100" step="5" value="60"><span id="drumVolumeValue">60%</span></div></div>
-        <div class="drum-field"><label for="swing">SWING</label><div class="range-line"><input id="swing" type="range" min="0" max="75" step="5" value="20"><span id="swingValue">20%</span></div></div>
-      </div>
-      <div class="beat-visual"><div class="beat-caption"><span>16 STEPS / 1 BAR</span><span id="beatStatus">READY</span></div><div class="beat-strip" id="beatStrip" aria-hidden="true"></div></div>
-    </div>
-    <div class="rhythm-bottom">
-      <details class="drum-details" id="drumDetails"><summary>16ステップを編集</summary><div class="step-wrap"><p class="step-help">マスをタップすると、キック・スネア・ハイハットの位置を編集できます。</p><div class="step-grid" id="drumGrid"></div><button class="btn small quiet step-reset" id="resetDrums">↶ プリセットに戻す</button></div></details>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:none">
+  <symbol id="wave" viewBox="0 0 32 32"><path stroke-width="4" d="M4 13v6M10 6v20M16 11v10M22 4v24M28 13v6"/></symbol>
+  <symbol id="dots" viewBox="0 0 24 24"><path d="M5 12h.1m6.9 0h.1m6.9 0h.1" stroke-width="4"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" stroke-width="2.5"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.8Q6 2 8.5 3.5l13 7.3q2 1.2 0 2.4l-13 7.3Q6 22 6 19.2Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="5" stroke-linecap="square"/></symbol>
+  <symbol id="stop" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="repeat" viewBox="0 0 24 24"><path d="M3 11V9a4 4 0 0 1 4-4h12m-3-3 3 3-3 3m5 5v2a4 4 0 0 1-4 4H5m3-3-3 3 3 3"/></symbol>
+  <symbol id="drum" viewBox="0 0 24 24"><path d="M2 10h20v9a38 38 0 0 1-20 0Zm1 0 4.5 9.5L12 10l4.5 9.5L21 10M5 3l8 4m7-5-4 4"/></symbol>
+  <symbol id="keys" viewBox="0 0 24 24"><rect x="1.5" y="4" width="21" height="16" rx="2.5"/><path d="M8.5 5v14m7-14v14"/><path stroke-width="4" stroke-linecap="butt" d="M8.5 4v9m7-9v9"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke-width="2.2"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" stroke-width="2.2"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 14q0 1 2 1h8q2 0 2-1l1-14m-9 4v7m4-7v7"/></symbol>
+  <symbol id="swap" viewBox="0 0 24 24"><path d="M3 8h17l-4-4m5 12H4l4 4"/></symbol>
+  <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 10a8 8 0 0 0-14-4L3 9m0-5v5h5m-4 5a8 8 0 0 0 14 4l3-3m0 5v-5h-5"/></symbol>
+  <symbol id="magnifier" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.2"/><path d="m15.3 15.3 6 6" stroke-width="2.4"/></symbol>
+  <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 16.5c0-3.5-4-4-4-8a7 7 0 0 1 14 0c0 4-4 4.5-4 8Zm.5 3h5m-3.5 3h2"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="3"/><path d="M9 3v18m6-18v18M3 9h18M3 15h18"/><path d="M3 3h6v6H3zm12 6h6v6h-6zm-6 6h6v6H9z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M9 5 3 10l6 5M4 10h10c5 0 7 3 7 9"/></symbol>
+  <symbol id="save" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5q0 1 2 1h14q2 0 2-1v-5"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M2 6q0-2 2-2h5l2 2h9q2 0 2 2v10q0 2-2 2H4q-2 0-2-2ZM2 10h20"/></symbol>
+  <symbol id="music" viewBox="0 0 24 24"><path d="M9 18V6l12-3v12M9 10l12-3"/><g fill="currentColor"><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></g></symbol>
+</svg>
+<main id="app">
+  <header>
+    <h1><svg aria-hidden="true"><use href="#wave"/></svg>Harmonic</h1>
+    <button id="keyButton" data-sheet="keySheet" aria-label="キーとスケール">
+      <span id="keyLabel">C Major</span><svg class="chevron"><use href="#down"/></svg>
+    </button>
+    <label class="tempo"><input id="tempo" type="number" aria-label="テンポ BPM" min="40" max="220" step="1" inputmode="numeric" enterkeyhint="done" value="92">BPM</label>
+    <button class="icon" id="more" data-sheet="menuSheet" aria-label="その他"><svg><use href="#dots"/></svg></button>
+  </header>
+  <section id="transport" aria-label="再生コントロール">
+    <button id="playAll" aria-label="再生"><svg><use href="#play"/></svg></button>
+    <button class="icon" id="stopAll" aria-label="停止" title="停止"><svg><use href="#stop"/></svg></button>
+    <button class="toggle icon" id="loop" aria-pressed="true" aria-label="ループ" title="ループ"><svg><use href="#repeat"/></svg></button>
+    <button class="toggle" id="drumEnabled" aria-pressed="true" aria-label="ドラム" title="ドラムのオン・オフ"><svg><use href="#drum"/></svg><span>ドラム</span></button>
+    <div id="meter" aria-label="小節と拍">
+      <div id="previewLabel" hidden>試聴中</div>
+      <div id="counter"><span id="barNum">01</span><span class="colon">:</span><span id="beatNum">1</span></div>
+      <div id="beats" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     </div>
   </section>
-  <details class="details"><summary>プロジェクトの保存・読み込み</summary><div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:12px"><button class="btn small" id="saveProject">プロジェクトを保存 (.json)</button><label class="btn small file-label">プロジェクトを読み込む<input type="file" id="loadProject" accept="application/json,.json"></label></div><p>音声はブラウザー内で合成します。MIDIはコード・ベース・ドラムを独立したトラックで出力します。推薦は音楽理論に基づく候補です。</p></details>
-</section>
-<div class="workspace">
-<div class="column">
-<section class="panel" id="palette"><div class="panel-head"><div><div class="sectionno">CHORD LIBRARY</div><h2 class="panel-title">コードを見つける</h2><p class="desc">気になるコードをタップして、響きを聴き比べ。</p></div><div class="small-status" id="libraryCount"></div></div>
-<input class="search" type="search" id="search" placeholder="コード名を検索（例 Cmaj7 / F#m / Bb9）" autocomplete="off" aria-label="コード名で検索">
-<div class="filterrow" id="filters"><button class="chip active" data-filter="diatonic">キーに合う</button><button class="chip" data-filter="all">すべて</button><button class="chip" data-filter="borrowed">借用・意外</button><button class="chip" data-filter="color">7th / 9th</button></div>
-<div class="chordgrid" id="library"><div class="preview-empty">ここにコードの選択ボタンが表示されます。ChatGPTのファイルプレビューでは実行できないため、SafariでWebサイトとして開いてください。</div></div>
-<div class="gridfoot"><span class="peek" id="listLimit"></span><button class="btn small quiet" id="showMore" style="display:none">もっと表示 ↓</button></div>
-</section>
-<section class="panel" id="phrases"><div class="panel-head"><div><div class="sectionno">PROGRESSION IDEAS</div><h2 class="panel-title">4小節のアイデア</h2><p class="desc">選んだコードから、異なる表情の進行を提案します。</p></div></div><div id="phraseList" class="phrasegrid"></div></section>
-<section class="panel" id="variations"><div class="panel-head"><div><div class="sectionno">REHARMONIZE</div><h2 class="panel-title">コードを変える</h2><p class="desc">一部分だけ変えると、曲の印象が変わります。</p></div></div><div id="variationContent"></div></section>
-</div>
-<div class="column">
-<section class="panel" id="suggestions"><div class="panel-head"><div><div class="sectionno">NEXT CHORD</div><h2 class="panel-title">次につなげる</h2><p class="desc">この先の響きを聴き比べ。意外度で候補も変わります。</p></div></div><div id="anchor" class="anchorbox"><div class="preview-empty">コード候補を読み込むには、JavaScriptが動くブラウザーが必要です。</div></div><div class="candidategrid" id="nextList"><div class="preview-empty">次のコード候補はSafariで自動的に表示されます。</div></div><p class="notice">候補は音楽的な可能性の提示です。「正しい進行」の順位ではありません。</p></section>
-<section class="panel" id="develop"><div class="panel-head"><div><div class="sectionno">CONTINUE</div><h2 class="panel-title">続きをつくる</h2><p class="desc">今の進行から、次の4小節をつくります。</p></div></div><div id="developList" class="phrasegrid"></div></section>
-</div>
-</div>
-<footer class="footer">harmonic · Create freely, listen closely.</footer>
+
+  <section id="arrange" aria-label="タイムライン">
+    <div class="laneHead">
+      <h2><svg><use href="#keys"/></svg>CHORDS</h2>
+      <span id="count"></span>
+      <div id="edits" hidden>
+        <button id="insert" title="選択した小節の後に挿入"><svg><use href="#plus"/></svg>後に挿入</button>
+        <button id="deleteBar" class="icon" aria-label="選択した小節を削除" title="小節を削除"><svg><use href="#trash"/></svg></button>
+        <button id="deselect" class="icon" aria-label="選択解除" title="選択解除"><svg><use href="#close"/></svg></button>
+      </div>
+    </div>
+    <div id="timeline" tabindex="0" aria-label="小節">
+      <div id="tracks">
+        <div id="ruler" aria-hidden="true"></div>
+        <div id="slots"></div>
+        <div class="laneHead drumHead">
+          <h2><svg><use href="#drum"/></svg>DRUMS</h2>
+          <button data-sheet="drumSheet" aria-label="ドラムパターンを変更"><span id="grooveName"></span><svg class="chevron"><use href="#down"/></svg></button>
+        </div>
+        <button id="drumTrack" data-sheet="drumSheet" aria-label="ドラムのステップを編集"></button>
+        <div id="playhead" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="suggestions" aria-label="コード候補">
+    <div class="nextHead">
+      <h2 id="nextTitle">最初のコード</h2>
+      <button id="pair" aria-pressed="false" hidden>つなげて試聴<i></i></button>
+      <button id="refresh" class="icon" title="ほかの候補" aria-label="ほかの候補"><svg><use href="#refresh"/></svg></button>
+    </div>
+    <div id="nextList"></div>
+  </section>
+  <nav aria-label="制作ツール">
+    <button data-sheet="librarySheet"><svg><use href="#magnifier"/></svg>コードを探す</button>
+    <button data-sheet="ideasSheet"><svg><use href="#bulb"/></svg>進行アイデア</button>
+    <button data-sheet="drumSheet"><svg><use href="#grid"/></svg>ドラム編集</button>
+  </nav>
 </main>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <div id="handle"></div>
+  <div class="sheetHead">
+    <h2 id="sheetTitle"></h2>
+    <button id="testDrums" class="icon" hidden aria-label="再生"><svg><use href="#play"/></svg></button>
+    <button id="dismiss" class="icon" aria-label="閉じる" autofocus><svg><use href="#close"/></svg></button>
+  </div>
+  <div id="sheetBody">
+    <section id="keySheet" data-title="キーとスケール" hidden>
+      <div id="mode" class="segments"><button data-mode="major">メジャー</button><button data-mode="minor">マイナー</button></div>
+      <div id="key"></div>
+    </section>
+    <section id="librarySheet" data-title="コードを探す" hidden>
+      <input type="search" id="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="コード名を検索（Cmaj7、F#m など）" aria-label="コード名を検索">
+      <div class="segments" id="filters">
+        <button data-filter="diatonic">キー内</button><button data-filter="all">すべて</button>
+        <button data-filter="borrowed">借用</button><button data-filter="color">7th / 9th</button>
+      </div>
+      <div class="line">
+        <select id="quality" aria-label="コードの種類"><option value="any">すべての種類</option></select>
+        <span id="libraryCount"></span>
+      </div>
+      <div id="voicing">
+        <button id="auditionVoicing" aria-label="転回形を試聴"></button>
+        <select id="inversion" aria-label="転回形"></select>
+        <button id="adoptVoicing" class="primary"></button>
+      </div>
+      <div id="library"></div>
+      <button class="full" id="showMore">もっと表示</button>
+    </section>
+    <section id="ideasSheet" data-title="進行アイデア" hidden>
+      <div class="segments" id="ideaTabs"><button data-tab="phrase">4小節の進行</button><button data-tab="develop">続きを作る</button><button data-tab="variation">部分変更</button></div>
+      <label class="slider">次のコードの意外度<input id="surprise" type="range" min="0" max="100" step="5"><output id="surpriseValue" for="surprise"></output></label>
+      <div id="ideaList"></div>
+    </section>
+    <section id="drumSheet" data-title="ドラム編集" hidden>
+      <label class="line">パターン
+        <select id="drumGroove">
+          <option value="lofi">Lo-Fi</option><option value="pop">Pop</option><option value="house">Four on the floor</option>
+          <option value="half">Half time</option><option value="break">Breakbeat</option><option value="custom">Custom</option>
+        </select>
+      </label>
+      <div id="drumGrid"></div>
+      <button id="resetDrums"><svg><use href="#back"/></svg>プリセットに戻す</button>
+      <label class="slider">音量<input type="range" id="drumVolume" min="0" max="100" step="5"><output id="drumVolumeValue" for="drumVolume"></output></label>
+      <label class="slider">スウィング<input type="range" id="swing" min="0" max="75" step="5"><output id="swingValue" for="swing"></output></label>
+    </section>
+    <section id="menuSheet" data-title="その他" hidden>
+      <button id="undo"><svg><use href="#back"/></svg>元に戻す<kbd>⌘ Z</kbd></button>
+      <button id="saveProject"><svg><use href="#save"/></svg>プロジェクトを保存<small>JSON</small></button>
+      <button id="loadButton"><svg><use href="#folder"/></svg>プロジェクトを読み込む<small>JSON</small></button>
+      <input id="loadProject" type="file" accept="application/json,.json" hidden>
+      <button id="exportMIDI"><svg><use href="#music"/></svg>MIDIを書き出す<small>.mid</small></button>
+      <label class="line">コードの鳴らし方
+        <select id="pattern"><option value="hold">伸ばす</option><option value="pulse">刻む</option><option value="arp">アルペジオ</option></select>
+      </label>
+      <button id="clear"><svg><use href="#trash"/></svg>進行を全消去</button>
+      <p class="shortcuts">Space　再生 / 一時停止　　← →　小節選択　　Delete　削除</p>
+      <p class="version">Harmonic 3.0</p>
+    </section>
+  </div>
+</dialog>
+<div id="toast" role="status"></div>
+<noscript>Harmonicを使うにはJavaScriptを有効にしてください。</noscript>
+
 <script>
 'use strict';
 (() => {
-  document.documentElement.classList.add('js-active');
+
   const NAMES = ['C','Db','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
   const SHARPS = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
   const FLATS = ['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
@@ -350,26 +519,89 @@ input[type=range]{accent-color:var(--blue);width:100%;cursor:pointer;min-width:4
   const pc = n => ((n%12)+12)%12;
   const chord = (root,q, inv=0) => ({root:pc(root),q:QUAL[q]?q:'',inv:Math.max(0,Math.min(3,inv))});
   const clone = obj => JSON.parse(JSON.stringify(obj));
-  const escapeHTML = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const noteName = root => NAMES[pc(root)];
   const name = c => c ? noteName(c.root)+c.q+(c.inv?` / ${noteName(pc(c.root + QUAL[c.q].notes[c.inv % QUAL[c.q].notes.length]))}`:'') : '—';
   const compactName = c => c ? noteName(c.root)+c.q : '—';
   const pitches = c => new Set(QUAL[c.q].notes.map(p=>pc(c.root+p)));
   const rootDistance = (a,b) => Math.min(pc(a-b),pc(b-a));
   const ckey = c => `${c.root}:${c.q}:${c.inv||0}`;
-  let state = { key:0,mode:'major',tempo:92,pattern:'hold',surprise:55,filter:'diatonic',search:'',displayLimit:48,seed:chord(0,'maj7'),selectedLibrary:null,sequence:[],editing:-1,drumEnabled:true,drumGroove:'lofi',lastGroove:'lofi',drumVolume:60,swing:20,customDrums:null };
+  let state = { loop:true,key:0,mode:'major',tempo:92,pattern:'hold',surprise:55,filter:'diatonic',search:'',displayLimit:48,seed:chord(0,'maj7'),selectedLibrary:null,sequence:[],editing:-1,drumEnabled:true,drumGroove:'lofi',lastGroove:'lofi',drumVolume:60,swing:20,customDrums:null };
   let history=[];
-  let playSession=0, audio=null, currentOsc=[], currentTimers=[], isPlaying=false, toastTimer=null;
-  let musicBus=null,drumBus=null,noiseBuffer=null,drumTimer=null,activeStep=-1;
-  function notify(msg){const el=$('toast'); el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2500)}
-  function saveLocal(){try{const {key,mode,tempo,pattern,surprise,filter,seed,sequence,drumEnabled,drumGroove,lastGroove,drumVolume,swing,customDrums}=state;localStorage.setItem('chord-workshop-v1',JSON.stringify({key,mode,tempo,pattern,surprise,filter,seed,sequence,drumEnabled,drumGroove,lastGroove,drumVolume,swing,customDrums}));}catch(e){}}
-  function restoreLocal(){try{const s=JSON.parse(localStorage.getItem('chord-workshop-v1')||'null');if(s && Array.isArray(s.sequence)){
-    state.key=pc(Number(s.key)||0);state.mode=s.mode==='minor'?'minor':'major';state.tempo=lim(Number(s.tempo),40,220,92);
-    state.pattern=['hold','pulse','arp'].includes(s.pattern)?s.pattern:'hold';state.surprise=lim(Number(s.surprise),0,100,55);
-    state.filter=['diatonic','all','borrowed','color'].includes(s.filter)?s.filter:'diatonic';
-    state.seed=checkChord(s.seed)||chord(0,'maj7');state.sequence=s.sequence.slice(0,64).map(checkChord).filter(Boolean);
+
+  // Keep the 2.x project format and local storage key. Loop is optional on import.
+  const storageKey='chord-workshop-v1';
+  const projectFields=['key','mode','tempo','pattern','surprise','seed','sequence','drumEnabled',
+    'drumGroove','lastGroove','drumVolume','swing','customDrums','loop'];
+  const project=()=>Object.fromEntries(projectFields.map(k=>[k,state[k]]));
+  const filters=['diatonic','all','borrowed','color'];
+  let toastTimer;
+  function notify(msg){
+    const toast=$('toast');
+    ($('sheet').open ? $('sheet') : document.body).append(toast);
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>toast.classList.remove('show'),1750);
+  }
+  function saveLocal(){
+    try{localStorage.setItem(storageKey,JSON.stringify({...project(),filter:state.filter}));}
+    catch{notify('自動保存できません。JSONで保存してください');}
+  }
+  function applyProject(s){
+    const key=Number(s.key);
+    state.key=Number.isInteger(key)?pc(key):0;
+    state.mode=s.mode==='minor'?'minor':'major';
+    state.tempo=Math.round(lim(Number(s.tempo),40,220,92));
+    state.pattern=['hold','pulse','arp'].includes(s.pattern)?s.pattern:'hold';
+    state.surprise=lim(Number(s.surprise),0,100,55);
+    state.sequence=s.sequence.slice(0,64).map(checkChord).filter(Boolean);
+    state.seed=checkChord(s.seed)||state.sequence[0]||tonic();
+    state.editing=-1;
+    state.loop=s.loop!==false;
     restoreDrumFields(s);
-  }}catch(e){}}
+  }
+  function restoreLocal(){
+    try{
+      const s=JSON.parse(localStorage.getItem(storageKey));
+      if(!Array.isArray(s?.sequence))return;
+      applyProject(s);
+      if(filters.includes(s.filter))state.filter=s.filter;
+    }catch{notify('自動保存データを読み込めませんでした');}
+  }
+  function saveProject(){
+    download(JSON.stringify({version:2,...project()},null,2),'application/json','harmonic-project.json');
+  }
+  async function loadProject(e){
+    const file=e.target.files[0];
+    if(!file)return;
+    e.target.value='';
+    try{
+      const data=JSON.parse(await file.text());
+      if(!Array.isArray(data?.sequence)||data.sequence.length>64||!data.sequence.every(checkChord)){
+        notify('64小節以内のHarmonicプロジェクトを選んでください');
+        return;
+      }
+      saveHistory({...project(),editing:state.editing});
+      applyProject(data);
+      finishEdit(0);
+      notify('プロジェクトを読み込みました');
+    }catch{notify('プロジェクトを読み込めませんでした');}
+  }
+  function saveHistory(changes){
+    history.push(clone(changes));
+    if(history.length>50)history.shift();
+  }
+  function saveDrumHistory(){
+    const {drumGroove,lastGroove,customDrums}=state;
+    saveHistory({drumGroove,lastGroove,customDrums});
+  }
+  function undo(){
+    if(!history.length)return;
+    Object.assign(state,history.pop());
+    finishEdit(state.editing<0?state.sequence.length:state.editing);
+    notify('元に戻しました');
+  }
+
   function validCustom(x){if(!x || !['kick','snare','hat'].every(k=>Array.isArray(x[k]) && x[k].length===16))return null;
     return {kick:x.kick.map(Boolean),snare:x.snare.map(Boolean),hat:x.hat.map(Boolean)};
   }
@@ -382,14 +614,16 @@ input[type=range]{accent-color:var(--blue);width:100%;cursor:pointer;min-width:4
     state.swing=lim(Number(s.swing),0,75,20);
   }
   function lim(n,min,max,fallback){return Number.isFinite(n)?Math.min(max,Math.max(min,n)):fallback}
-  function checkChord(c){if(!c || !Number.isInteger(c.root) || c.root<0 || c.root>11 || !Object.hasOwn(QUAL,c.q))return null;return chord(c.root,c.q,Number.isInteger(c.inv)?c.inv:0)}
-  function saveHistory(){history.push(clone({sequence:state.sequence,seed:state.seed,editing:state.editing}));if(history.length>50)history.shift();}
-  function syncSettings(){ $('key').value=state.key; $('mode').value=state.mode; $('tempo').value=state.tempo; $('pattern').value=state.pattern; $('surprise').value=state.surprise; $('surpriseValue').textContent=state.surprise;document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('active',b.dataset.filter===state.filter));}
+  function checkChord(c){
+    if(!c || !Number.isInteger(c.root) || c.root<0 || c.root>11 || typeof c.q!=='string' || !Object.hasOwn(QUAL,c.q))return null;
+    return chord(c.root,c.q,Number.isInteger(c.inv)?c.inv:0);
+  }
+
   function diatonics(key=state.key,mode=state.mode){const roots=SCALE[mode].map(semi=>pc(key+semi));const q=mode==='major'?['','m','m','','','m','dim']:['m','dim','','m','m','',''];return roots.map((root,i)=>chord(root,q[i]));}
   function compatibleQ(root, color=false){const d=diatonics().find(c=>c.root===root);if(d){if(!color)return d.q;return ({'':'maj7','m':'m7','dim':'m7b5'})[d.q]||d.q;} const minorOffsets=[3,8,10];const diff=pc(root-state.key);return minorOffsets.includes(diff)?'':'m';}
   function borrowedRoots(){const d=diatonics();const opp=diatonics(state.key,state.mode==='major'?'minor':'major');return opp.filter(c=>!d.some(x=>x.root===c.root && x.q===c.q));}
   function allChords(){let arr=[];for(let root=0;root<12;root++)for(let q of QUALITY_ORDER)arr.push(chord(root,q));return arr}
-  function listChords(){let all=allChords();const d=diatonics();const dkeys=new Set(d.map(ckey));if(state.filter==='diatonic' && !state.search.trim()){
+  function listChords(){let all=allChords();const d=diatonics();if(state.filter==='diatonic' && !state.search.trim()){
     const x=[];for(const dc of d){const qs=dc.q==='dim'?['dim','m7b5','dim7']:dc.q==='m'?['m','m7','m9','madd9','m6']:['','maj7','add9','6','maj9','sus2','sus4'];for(let q of qs)x.push(chord(dc.root,q));}
     all=x;
   } else if(state.filter==='borrowed' && !state.search.trim()){
@@ -405,19 +639,7 @@ input[type=range]{accent-color:var(--blue);width:100%;cursor:pointer;min-width:4
     return a.root-b.root || QUALITY_ORDER.indexOf(a.q)-QUALITY_ORDER.indexOf(b.q);
   });
   }
-  function renderLibrary(){const all=listChords(), visible=all.slice(0,state.displayLimit);$('libraryCount').textContent=`${all.length} chords`;$('listLimit').textContent=all.length>visible.length?`${visible.length} / ${all.length} 件を表示`:`${all.length} 件を表示`;$('showMore').style.display=all.length>visible.length?'inline-flex':'none';const el=$('library');el.innerHTML=visible.length?visible.map((c,i)=>{
-   const chosen=state.selectedLibrary && ckey(state.selectedLibrary)===ckey(c);
-   return `<div class="chordtile ${chosen?'selected':''}" data-chord="${i}"><button class="tiletop" style="background:none;border:0;color:inherit;padding:0;width:100%;text-align:left" data-action="audition" data-chord="${i}" title="${escapeHTML(compactName(c))} を試聴"><span class="tile-name">${escapeHTML(compactName(c))}</span><span class="peek">♪</span></button><div class="tilenote">${escapeHTML(QUAL[c.q].kind)}</div><button class="inlineadopt" data-action="adopt" data-chord="${i}">${state.editing>=0?'差し替え':'＋ 採用'}</button></div>`;
-  }).join(''):'<div class="empty" style="grid-column:1/-1">一致するコードがありません。</div>';
-  el.onclick=e=>{const b=e.target.closest('button[data-chord]');if(!b)return;const c=visible[Number(b.dataset.chord)];if(!c)return;if(b.dataset.action==='adopt')adopt(c);else{state.selectedLibrary=c;if(!state.sequence.length)state.seed=c;playChords([c]);renderLibrary();renderIdeas();saveLocal();}};
-  }
-  function renderTimeline(){const seq=state.sequence;const e=$('timeline');e.innerHTML=seq.map((c,i)=>`<button class="slot ${state.editing===i?'active':''}" data-slot="${i}" title="${escapeHTML(name(c))} の小節を編集"><span class="num">${String(i+1).padStart(2,'0')} / BAR</span><span class="chord">${escapeHTML(compactName(c))}</span><span class="sub">${c.inv?`第${c.inv}転回形`:'基本形'} · タップで編集</span></button>`).join('')+`<button class="slot add ${state.editing===-1 && seq.length?'active':''}" data-slot="-1" title="末尾にコードを追加"><span class="plus">＋</span><span style="font-size:11px">${seq.length?'末尾に追加':'コードを追加'}</span></button>`;
-  e.onclick=ev=>{const b=ev.target.closest('button[data-slot]');if(!b)return;state.editing=Number(b.dataset.slot);renderTimeline();renderIdeas();renderLibrary();};
-  $('progressCount').textContent=`${seq.length} 小節`;
-  $('editStatus').textContent=state.editing>=0?`${state.editing+1}小節目を編集中`:seq.length?'末尾に追加するモード':'ライブラリから始める';
-  $('playAll').disabled=!seq.length;$('stopAll').disabled=!isPlaying;$('exportMIDI').disabled=!seq.length;$('undo').disabled=!history.length;$('clear').disabled=!seq.length;
-  }
-  function adopt(c){if(state.editing<0 && state.sequence.length>=64){notify('最大64小節までです');return;}stopAudio();saveHistory();if(state.editing>=0 && state.editing<state.sequence.length)state.sequence[state.editing]=clone(c);else state.sequence.push(clone(c));state.seed=clone(state.sequence[0]);state.editing=-1;renderAll();saveLocal();if(window.innerWidth<=820) $('suggestions').scrollIntoView({behavior:'smooth',block:'start'});}
+
   const nextMoves=[
     {shift:5,role:'sub',reason:'4度上へ。前に進む感覚',flavor:0},
     {shift:9,role:'soft',reason:'短3度下へ。柔らかな変化',flavor:0},
@@ -451,18 +673,7 @@ input[type=range]{accent-color:var(--blue);width:100%;cursor:pointer;min-width:4
    }
    return out.sort((a,b)=>b.score-a.score);
   }
-  function moveAt(i){return i<0?null:state.sequence[i]}
-  function renderNext(){const seq=state.sequence, isEdit=state.editing>=0;const source=isEdit?(moveAt(state.editing-1)||seq[state.editing]):(seq[seq.length-1]||state.seed);const after=isEdit?seq[state.editing+1]:null;
-    $('anchor').innerHTML=`<div><small>${isEdit?`${state.editing+1}小節目の差し替え候補 / 参考コード`:'今のコード'}</small><div><strong>${escapeHTML(compactName(source))}</strong> <span class="labelon">♪ 試聴可能</span></div></div><button class="btn small" id="previewAnchor" aria-label="${escapeHTML(compactName(source))} を試聴">▶ 試聴</button>`;
-    $('previewAnchor').onclick=()=>playChords([source]);
-    const list=moveCandidates(source,after).slice(0,8);
-    $('nextList').innerHTML=list.map((x,i)=>`<article class="candidate"><div class="rowtop"><div class="name">${escapeHTML(compactName(x.c))}</div><button class="outline" data-preview="${i}" aria-label="${escapeHTML(compactName(x.c))} を試聴">♪</button></div><div class="reason">${escapeHTML(x.reason)}<br><span class="highlight">共通音 ${x.common}音</span></div><div class="actions"><button class="btn small primary" data-use="${i}">${isEdit?'差し替える':'＋ 追加'}</button><button class="btn small quiet" data-pair="${i}">つなげて聴く</button></div></article>`).join('');
-    $('nextList').onclick=e=>{const btn=e.target.closest('button');if(!btn)return;
-      if(btn.dataset.preview!==undefined){playChords([list[Number(btn.dataset.preview)].c]);return;}
-      if(btn.dataset.pair!==undefined){playChords([source,list[Number(btn.dataset.pair)].c]);return;}
-      if(btn.dataset.use!==undefined){adopt(list[Number(btn.dataset.use)].c);return;}
-    };
-  }
+
   const templates=[
     {title:'柔らかな循環',desc:'安定と余白',changes:[{d:9},{d:5},{d:7,quality:'7'}]},
     {title:'メロウな遠回り',desc:'3度関係と陰影',changes:[{d:4,quality:'7'},{d:9,quality:'m7'},{d:5,quality:'maj7'}]},
@@ -487,14 +698,9 @@ input[type=range]{accent-color:var(--blue);width:100%;cursor:pointer;min-width:4
     });
   }
   function makePhrases(seed){return templates.map((t,i)=>({title:t.title,desc:t.desc,notes:[clone(seed),...((i===0?functionalPath(seed):null) || t.changes.map(x=>chord(seed.root+x.d,x.quality!==undefined?x.quality:compatibleQ(pc(seed.root+x.d)))))]}));}
-  function renderPhrases(){const seed=state.sequence[0]||state.seed;const paths=makePhrases(seed);$('phraseList').innerHTML=paths.map((p,i)=>makePhraseHTML(p,i,'phrase')).join('');$('phraseList').onclick=e=>{
-   const b=e.target.closest('button');if(!b)return;const i=Number(b.dataset.phrase);if(!Number.isInteger(i)||!paths[i])return;
-   if(b.dataset.action==='preview')playChords(paths[i].notes);
-   else if(b.dataset.action==='use'){stopAudio();saveHistory();state.sequence=clone(paths[i].notes);state.seed=clone(state.sequence[0]);state.editing=-1;renderAll();saveLocal();notify('4小節の進行に置き換えました');}
-  };}
-  function makePhraseHTML(p,i,type){const actionLabel=type==='phrase'?'この進行を使う':'4小節を追加';return `<article class="phrase"><div class="topline"><span class="title">${escapeHTML(p.title)}</span><span class="tag">${escapeHTML(p.desc)}</span></div><div class="notes">${p.notes.map(n=>`<span class="noteblock">${escapeHTML(compactName(n))}</span>`).join('')}</div><div class="buttons"><button class="btn small quiet" data-${type}="${i}" data-action="preview">▶ 試聴</button><button class="btn small primary" data-${type}="${i}" data-action="use">${actionLabel}</button></div></article>`;}
-  function renderVariations(){const seq=state.sequence;const i=state.editing>=0?state.editing:seq.length-1;const el=$('variationContent');if(i<0){el.innerHTML='<div class="empty">コードを1つ採用すると、転回形・テンション・代理コードの候補が表示されます。</div>';return;}
-   const target=seq[i],r=target.root, q=target.q;
+
+  function variations(target){
+    const {root:r,q}=target;
    let candidates=[];const add=(c,title)=>{if(ckey(c)!==ckey(target) && !candidates.some(x=>ckey(x.c)===ckey(c)))candidates.push({c,title})};
    let seven=q==='m'?'m7':q===''?'maj7':q==='7'?'9':q==='m7'?'m9':'maj9';
    add(chord(r,seven),'7th / 9th に広げる');
@@ -507,10 +713,10 @@ input[type=range]{accent-color:var(--blue);width:100%;cursor:pointer;min-width:4
    add(chord(r, q,1),'第1転回形');
    add(chord(r, q,2),'第2転回形');
    add(chord(r, q,0),'基本形に戻す');
-   el.innerHTML=`<div class="anchorbox"><div><small>${i+1}小節目を変える</small><div><strong>${escapeHTML(name(target))}</strong></div></div><button class="btn small" id="previewVariation">▶ 試聴</button></div><div class="variations">${candidates.map((o,j)=>`<button class="varbtn" data-variation="${j}" title="${escapeHTML(o.title)} に差し替える"><strong>${escapeHTML(compactName(o.c))}</strong><small>${escapeHTML(o.title)}</small></button>`).join('')}</div><p class="select-note">候補をタップすると試聴して差し替えます。転回形はMIDIのボイシングにも反映されます。</p>`;
-   $('previewVariation').onclick=()=>playChords([target]);
-   el.querySelectorAll('button[data-variation]').forEach(b=>b.onclick=()=>{const o=candidates[Number(b.dataset.variation)];if(!o)return;stopAudio();saveHistory();state.sequence[i]=clone(o.c);state.editing=i;renderAll();saveLocal();playChords([o.c]);notify(`${i+1}小節目を ${name(o.c)} に変更`);});
+   if(QUAL[q].notes.length>3)add(chord(r,q,3),'第3転回形');
+   return candidates;
   }
+
   const developmentTemplates=[
    {title:'自然にもうひと巡り',desc:'循環・回帰',steps:[[5,null],[9,null],[2,null],[7,'7']]},
    {title:'少し暗くなる',desc:'借用和音の展開',steps:[[8,'maj7'],[10,''],[5,'m7'],[7,'7']]},
@@ -518,14 +724,7 @@ input[type=range]{accent-color:var(--blue);width:100%;cursor:pointer;min-width:4
    {title:'思わぬ方向へ',desc:'半音と3度の変化',steps:[[1,'maj7'],[4,'7'],[9,'m9'],[5,'m']]}
   ];
   function makeDevelopments(){const seq=state.sequence;const base=(seq[seq.length-1]||state.seed);return developmentTemplates.map(t=>({title:t.title,desc:t.desc,notes:t.steps.map(([off,q])=>chord(base.root+off,q===null?compatibleQ(pc(base.root+off)):q))}));}
-  function renderDevelop(){const devs=makeDevelopments();const el=$('developList');el.innerHTML=devs.map((p,i)=>makePhraseHTML(p,i,'develop')).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=Number(b.dataset.develop);if(!Number.isInteger(i)||!devs[i])return;
-     if(b.dataset.action==='preview'){playChords(devs[i].notes);return;}
-     if(state.sequence.length+4>64){notify('最大64小節までです');return;}
-     stopAudio();saveHistory();state.sequence.push(...clone(devs[i].notes));state.seed=clone(state.sequence[0]);state.editing=-1;renderAll();saveLocal();notify('4小節を追加しました');
-   };
-  }
-  function renderIdeas(){renderNext();renderPhrases();renderVariations();renderDevelop()}
-  function renderAll(){syncSettings();renderTimeline();renderLibrary();renderIdeas();renderDrums();}
+
   function upperNotes(c,prev=null){const vals=QUAL[c.q].notes.slice(0,6);let base=60+c.root;if(base>=66)base-=12;let notes=vals.map(n=>base+n);
     for(let j=0;j<c.inv;j++)if(notes.length>1)notes.push(notes.shift()+12);
     const offsets=[-12,0,12];let best=null,bestScore=Infinity;
@@ -570,7 +769,7 @@ input[type=range]{accent-color:var(--blue);width:100%;cursor:pointer;min-width:4
         if(!pat[voice][step])continue;
         // Delay offbeat eighths, keeping each bar's downbeat fixed.
         const pushed=(step%4===2?state.swing/100*120:0);
-        const human=voice==='hat'?Math.sin((bar*16+step+3)*2.1)*3:0;
+        const human=voice==='hat' && step!==0?Math.sin((bar*16+step+3)*2.1)*3:0;
         const tick=Math.max(0,Math.round(bar*BAR+step*(TICK/4)+pushed+human));
         const vel=voice==='kick'?(step===0?105:85):voice==='snare'?(step===4||step===12?104:76):(step%4===2?68:52);
         events.push({t:tick,d:voice==='hat'?55:voice==='kick'?115:95,note:DRUM_NOTES[voice],vel,voice,step});
@@ -578,37 +777,38 @@ input[type=range]{accent-color:var(--blue);width:100%;cursor:pointer;min-width:4
     }
     return events.sort((a,b)=>a.t-b.t);
   }
-  function renderDrums(){
-    $('drumEnabled').checked=state.drumEnabled;
-    $('rhythm').classList.toggle('is-off',!state.drumEnabled);
-    $('drumOnLabel').textContent=state.drumEnabled?'ON':'OFF';
-    $('drumGroove').querySelector('option[value="custom"]').hidden=!state.customDrums;
-    $('drumGroove').value=state.drumGroove;
-    $('drumVolume').value=state.drumVolume;$('drumVolumeValue').textContent=state.drumVolume+'%';
-    $('swing').value=state.swing;$('swingValue').textContent=state.swing+'%';
-    const pat=drumPattern();
-    $('beatStrip').innerHTML=Array.from({length:16},(_,i)=>{
-      const cls=['beat-tick',...['kick','snare','hat'].filter(k=>pat[k][i])];
-      return `<span class="${cls.join(' ')}" data-beat-step="${i}"></span>`;
-    }).join('');
-    const titles={kick:'Kick',snare:'Snare',hat:'Hi-hat'};
-    $('drumGrid').innerHTML=['kick','snare','hat'].map(k=>`<div class="step-row"><span class="step-row-label">${titles[k]}</span>${pat[k].map((on,i)=>`<button class="step-cell ${k} ${on?'active':''} ${i%4===0?'beat-start':''}" type="button" data-instrument="${k}" data-step="${i}" aria-pressed="${on}" aria-label="${titles[k]} ${i+1} ステップ"></button>`).join('')}</div>`).join('');
-    if(!isPlaying){$('beatStatus').textContent='READY';activeStep=-1;}
+
+  let audio=null, compressor, musicBus, drumBus, noiseBuffer;
+  let playback=null, pausedTick=0, isPlaying=false, isPaused=false, isPreviewing=false;
+  const sources=new Map();
+  function trackSource(node,start){
+    sources.set(node,start);
+    node.onended=()=>sources.delete(node);
   }
-  function trackSource(node){currentOsc.push(node);node.onended=()=>{const i=currentOsc.indexOf(node);if(i>=0)currentOsc.splice(i,1);};}
+  function drumLevel(){return state.drumEnabled ? state.drumVolume/100*.95 : 0}
+  function updateDrumMix(){
+    if(playback)drumBus.gain.setTargetAtTime(drumLevel(),audio.currentTime,.004);
+  }
   function getAudio(){
-    if(!audio){const AC=window.AudioContext||window.webkitAudioContext;
-      if(!AC){notify('このブラウザーでは音声再生できません');return null;}
-      audio=new AC();const compressor=audio.createDynamicsCompressor();
+    if(!audio || audio.state==='closed'){
+      const AC=window.AudioContext||window.webkitAudioContext;
+      audio=new AC();
+      audio.onstatechange=()=>{
+        if(!playback)return;
+        if(audio.state==='interrupted' || (audio.state==='suspended' && playbackTick(playback)>playback.offset)){
+          if(isPlaying)pauseAudio();else endPreview();
+        }
+      };
+      compressor=audio.createDynamicsCompressor();
       compressor.threshold.value=-20;compressor.knee.value=25;compressor.ratio.value=3.2;compressor.attack.value=.008;compressor.release.value=.22;
       const output=audio.createGain();output.gain.value=.84;
-      musicBus=audio.createGain();musicBus.gain.value=.95;
-      drumBus=audio.createGain();drumBus.gain.value=state.drumVolume/100*.95;
-      musicBus.connect(compressor);drumBus.connect(compressor);compressor.connect(output);output.connect(audio.destination);
+      compressor.connect(output);output.connect(audio.destination);
       noiseBuffer=audio.createBuffer(1,Math.floor(audio.sampleRate),audio.sampleRate);
       const data=noiseBuffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
     }
-    if(audio.state!=='running')audio.resume().catch(()=>notify('再生するには画面をタップしてください'));
+    // Each pass has its own gains so a previous audition can fade out independently.
+    musicBus=audio.createGain();musicBus.gain.value=.95;musicBus.connect(compressor);
+    drumBus=audio.createGain();drumBus.gain.value=drumLevel();drumBus.connect(compressor);
     return audio;
   }
   function startVoice(midi,start,duration,volume,bass=false){
@@ -619,14 +819,14 @@ input[type=range]{accent-color:var(--blue);width:100%;cursor:pointer;min-width:4
     osc.frequency.setValueAtTime(f,start);overtone.frequency.setValueAtTime(f*2,start);
     mix.gain.value=bass?.12:.18;
     osc.connect(lowpass);overtone.connect(mix);mix.connect(lowpass);lowpass.connect(env);env.connect(musicBus);
-    const a=.014,d=.15,s=.62,r=.17;
+    const a=Math.min(.014,duration/2),d=Math.min(.15,duration/2),s=.62,r=.17;
     env.gain.setValueAtTime(.00001,start);
     env.gain.linearRampToValueAtTime(volume,start+a);
     env.gain.exponentialRampToValueAtTime(Math.max(.0001,volume*s),start+a+d);
     env.gain.setValueAtTime(Math.max(.0001,volume*s),Math.max(start+a+d,start+duration));
     env.gain.exponentialRampToValueAtTime(.0001,start+duration+r);
     osc.start(start);overtone.start(start);osc.stop(start+duration+r+.04);overtone.stop(start+duration+r+.04);
-    trackSource(osc);trackSource(overtone);
+    trackSource(osc,start);trackSource(overtone,start);
   }
   function startNoise(start,dur,vol,kind){
     const ctx=audio,src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),env=ctx.createGain();
@@ -636,7 +836,7 @@ input[type=range]{accent-color:var(--blue);width:100%;cursor:pointer;min-width:4
     env.gain.setValueAtTime(.00001,start);
     env.gain.linearRampToValueAtTime(vol,start+.003);
     env.gain.exponentialRampToValueAtTime(.0001,start+dur);
-    src.start(start);src.stop(start+dur+.02);trackSource(src);
+    src.start(start);src.stop(start+dur+.02);trackSource(src,start);
   }
   function startDrum(ev,start){
     if(!audio)return;const ctx=audio,volume=ev.vel/110;
@@ -647,65 +847,148 @@ input[type=range]{accent-color:var(--blue);width:100%;cursor:pointer;min-width:4
       osc.frequency.exponentialRampToValueAtTime(43,start+.27);
       env.gain.setValueAtTime(.0001,start);env.gain.linearRampToValueAtTime(.46*volume,start+.003);
       env.gain.exponentialRampToValueAtTime(.0001,start+.34);
-      osc.connect(env);env.connect(drumBus);osc.start(start);osc.stop(start+.36);trackSource(osc);
+      osc.connect(env);env.connect(drumBus);osc.start(start);osc.stop(start+.36);trackSource(osc,start);
     }else if(ev.voice==='snare'){
       startNoise(start,.16,.23*volume,'snare');
       const osc=ctx.createOscillator(),env=ctx.createGain();osc.type='triangle';
       osc.frequency.setValueAtTime(175,start);osc.frequency.exponentialRampToValueAtTime(118,start+.07);
       env.gain.setValueAtTime(.09*volume,start);env.gain.exponentialRampToValueAtTime(.0001,start+.11);
-      osc.connect(env);env.connect(drumBus);osc.start(start);osc.stop(start+.13);trackSource(osc);
+      osc.connect(env);env.connect(drumBus);osc.start(start);osc.stop(start+.13);trackSource(osc,start);
     }else{
       startNoise(start,.075,.16*volume,'hat');
     }
   }
-  function updateBeat(step=-1){
-    if(step===activeStep)return;activeStep=step;
-    document.querySelectorAll('.beat-tick.on').forEach(x=>x.classList.remove('on'));
-    if(step>=0){const el=document.querySelector(`.beat-tick[data-beat-step="${step}"]`);if(el)el.classList.add('on');}
+
+  // Absolute ticks continue through loop boundaries. Only the event lookup
+  // and playhead wrap around, so the timer never sets the musical tempo.
+  function playbackTick(p){
+    return Math.max(p.offset,(audio.currentTime-p.origin)/p.seconds);
+  }
+  function collectBars(p){
+    p.bars=Array.from({length:p.count},()=>[]);
+    for(const ev of p.notes)p.bars[Math.floor(ev.t/BAR)].push(ev);
+    if(p.withDrums)for(const ev of makeDrumEvents(p.count))p.bars[Math.floor(ev.t/BAR)].push(ev);
+  }
+  function schedule(p){
+    if(playback!==p)return;
+    const now=audio.currentTime, tick=playbackTick(p);
+    if(tick>=p.end){isPreviewing ? endPreview() : stopAudio();return;}
+    const until=Math.min(p.end,(now+.14-p.origin)/p.seconds);
+    const from=Math.max(p.next,tick-.02/p.seconds);
+    for(let b=Math.floor(from/BAR);b*BAR<until;b++){
+      const bar=b%p.count, base=(b-bar)*BAR;
+      for(const ev of p.bars[bar]){
+        const t=base+ev.t;
+        if(t>=until)continue;
+        // Re-attack sustained notes if resuming in the middle of a bar.
+        const held=!ev.voice && p.next===p.offset && t+ev.d>p.offset;
+        if(t<p.next && !held)continue;
+        if(ev.voice && t<from)continue;
+        const at=Math.max(now+.002,p.origin+Math.max(t,p.offset)*p.seconds);
+        if(ev.voice)startDrum(ev,at);
+        else {
+          const duration=(t+ev.d-Math.max(t,tick))*p.seconds;
+          if(duration>0)startVoice(ev.note,at,duration,ev.bass?.11:.07,ev.bass);
+        }
+      }
+    }
+    p.next=until;
+  }
+  function animatePlayback(p){
+    if(playback!==p)return;
+    const tick=playbackTick(p);
+    if(tick<p.end)drawPosition((tick%p.total)/BAR);
+    p.frame=requestAnimationFrame(()=>animatePlayback(p));
+  }
+  // Re-queue only unsounded events. Keep the clock and sounding notes intact.
+  function reschedule(p){
+    const cut=Math.min(audio.currentTime+.006,p.origin+p.end*p.seconds);
+    if(cut>=p.origin+p.next*p.seconds)return;
+    for(const [node,start] of sources){
+      if(start>=cut){node.stop();sources.delete(node);}
+    }
+    p.next=Math.max(p.offset,(cut-p.origin)/p.seconds);
+    schedule(p);
+  }
+  function refreshDrumEvents(){
+    if(playback?.withDrums){collectBars(playback);reschedule(playback);}
+  }
+  function toggleLoop(){
+    state.loop=!state.loop;
+    if(!isPlaying)return;
+    const p=playback;
+    p.end=state.loop ? Infinity : (Math.floor(playbackTick(p)/p.total)+1)*p.total;
+    if(p.next>p.end)reschedule(p);
+    else schedule(p);
+  }
+  function releaseAudio(){
+    const p=playback;
+    if(!p)return;
+    clearInterval(p.timer);cancelAnimationFrame(p.frame);clearTimeout(p.unlockTimer);
+    const now=audio.currentTime;
+    musicBus.gain.setTargetAtTime(0,now,.003);
+    drumBus.gain.setTargetAtTime(0,now,.003);
+    for(const [node,start] of sources)node.stop(start>now ? now : now+.016);
+    sources.clear();
+    p.button?.classList.remove('auditioning');
+    playback=null;isPlaying=isPreviewing=false;
+  }
+  function endPreview(){
+    releaseAudio();
+    transportChanged();
   }
   function stopAudio(){
-    playSession++;
-    for(const id of currentTimers)clearTimeout(id);currentTimers=[];
-    if(drumTimer!==null){clearInterval(drumTimer);drumTimer=null;}
-    if(audio){for(const node of currentOsc){try{node.stop(audio.currentTime+.005)}catch(e){}}}
-    currentOsc=[];isPlaying=false;
-    document.querySelectorAll('.slot.playing').forEach(el=>el.classList.remove('playing'));
-    updateBeat(-1);$('beatStatus').textContent='READY';$('stopAll').disabled=true;
+    releaseAudio();
+    pausedTick=0;isPaused=false;
+    drawPosition(-1);
+    transportChanged();
   }
-  function playChords(seq,animate=false){
-    if(!seq.length)return;stopAudio();const ctx=getAudio();if(!ctx)return;
-    const id=playSession,{chords,bass,total}=makeMusicEvents(seq);
-    const bpm=lim(Number(state.tempo),40,220,92),secondsPerTick=60/(bpm*TICK);
-    const withDrums=state.drumEnabled && (seq.length>1 || animate);
-    const drums=withDrums?makeDrumEvents(seq.length):[];
-    const events=[
-      ...chords.map(x=>({...x,type:'chord'})),
-      ...bass.map(x=>({...x,type:'bass'})),
-      ...drums.map(x=>({...x,type:'drum'}))
-    ].sort((a,b)=>a.t-b.t);
-    let index=0,shownBar=-1;const start=ctx.currentTime+.080,end=start+total*secondsPerTick;
-    isPlaying=true;$('stopAll').disabled=false;
-    if(withDrums)$('beatStatus').textContent='PLAYING';
-    const schedule=()=>{
-      if(id!==playSession)return;
-      const now=ctx.currentTime,horizon=now+.17;
-      while(index<events.length && start+events[index].t*secondsPerTick<horizon){
-        const ev=events[index++],at=Math.max(now+.002,start+ev.t*secondsPerTick);
-        if(ev.type==='drum')startDrum(ev,at);
-        else startVoice(ev.note,at,ev.d*secondsPerTick,ev.type==='bass'?.11:.07,ev.type==='bass');
-      }
-      const elapsed=Math.max(0,now-start),bar=Math.floor(elapsed/(BAR*secondsPerTick));
-      if(now>=start && animate && bar!==shownBar){
-        shownBar=bar;document.querySelectorAll('.slot.playing').forEach(x=>x.classList.remove('playing'));
-        const slot=document.querySelector(`.slot[data-slot="${bar}"]`);if(slot)slot.classList.add('playing');
-      }
-      if(withDrums && now>=start && now<=end){
-        updateBeat(Math.floor(elapsed/(TICK/4*secondsPerTick))%16);
-      }
-      if(now>=end+.28){stopAudio();}
+  function pauseAudio(){
+    pausedTick=playbackTick(playback)%playback.total;
+    releaseAudio();
+    isPaused=true;
+    drawPosition(pausedTick/BAR);
+    transportChanged();
+  }
+  function togglePlay(){
+    if(isPlaying)pauseAudio();
+    else if(state.sequence.length)playChords(state.sequence,true);
+    else notify('コードを追加してください');
+  }
+  function playChords(seq,animate=false,button=null){
+    if(!seq.length)return;
+    if(!animate && isPreviewing && button && playback.button===button){endPreview();return;}
+    if(!animate && isPlaying)pauseAudio();
+    else releaseAudio();
+    let ctx;
+    try{ctx=getAudio();}catch{notify('音声再生を開始できません');transportChanged();return;}
+    const {chords,bass,total}=makeMusicEvents(seq);
+    const seconds=60/(state.tempo*TICK), offset=animate && isPaused ? pausedTick : 0;
+    const p=playback={
+      button,count:seq.length,withDrums:animate||seq.length>1,
+      notes:chords.concat(bass.map(ev=>({...ev,bass:true}))),
+      seconds,total,offset,next:offset,end:animate && state.loop ? Infinity : total,
+      origin:ctx.currentTime+.035-offset*seconds
     };
-    drumTimer=setInterval(schedule,25);schedule();
+    isPlaying=animate;isPreviewing=!animate;
+    if(animate)isPaused=false;
+    else button?.classList.add('auditioning');
+    transportChanged();
+    if(ctx.state!=='running'){
+      // Call resume inside the tap handler, including after iOS interruptions.
+      const blocked=()=>{
+        if(playback!==p || ctx.state==='running')return;
+        stopAudio();notify('画面をタップして、もう一度再生してください');
+      };
+      ctx.resume().catch(blocked);
+      p.unlockTimer=setTimeout(blocked,2000);
+    }
+    collectBars(p);
+    p.timer=setInterval(()=>schedule(p),25);
+    schedule(p);
+    if(animate)animatePlayback(p);
   }
+
   function be(n,bytes){let arr=[];for(let i=bytes-1;i>=0;i--)arr.push((n>>>(i*8))&255);return arr;}
   function varlen(n){n=Math.max(0,Math.floor(n));let out=[n&127];while((n>>=7)>0)out.unshift((n&127)|128);return out;}
   function midiTrack(events,trackName,channel=0,program=0,total=0){let items=[{t:0,rank:0,data:[0xff,0x03,trackName.length,...Array.from(trackName).map(c=>c.charCodeAt(0))]},{t:0,rank:1,data:[0xc0+channel,program]}];
@@ -714,7 +997,15 @@ input[type=range]{accent-color:var(--blue);width:100%;cursor:pointer;min-width:4
   function chunk(type,data){return [...Array.from(type).map(c=>c.charCodeAt(0)),...be(data.length,4),...data];}
   function midiDrumTrack(events,total){
     const title='Drums';const items=[{t:0,rank:0,data:[0xff,0x03,title.length,...Array.from(title).map(c=>c.charCodeAt(0))]}];
-    for(const e of events){items.push({t:e.t,rank:3,data:[0x99,e.note,e.vel]});items.push({t:e.t+e.d,rank:2,data:[0x89,e.note,0]});}
+    // Swing can push a hit close to the next step. End it before retriggering the same pad.
+    const offs=new Map();
+    for(const e of events){
+      const prev=offs.get(e.note);
+      if(prev && prev.t>e.t)prev.t=e.t;
+      const off={t:Math.min(total,e.t+e.d),rank:2,data:[0x89,e.note,0]};
+      items.push({t:e.t,rank:3,data:[0x99,e.note,e.vel]},off);
+      offs.set(e.note,off);
+    }
     items.sort((a,b)=>a.t-b.t||a.rank-b.rank);let arr=[],prev=0;
     for(const item of items){arr.push(...varlen(item.t-prev),...item.data);prev=item.t;}
     arr.push(...varlen(Math.max(0,total-prev)),0xff,0x2f,0);return chunk('MTrk',arr);
@@ -730,54 +1021,594 @@ input[type=range]{accent-color:var(--blue);width:100%;cursor:pointer;min-width:4
   }
   function download(data,mime,filename){const blob=new Blob([data],{type:mime});const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),15000);}
   function exportMIDI(){if(!state.sequence.length){notify('先にコードを採用してください');return;}const bytes=midiBytes(state.sequence);const filename=`chord-workshop-${NAMES[state.key].replace('#','s')}-${state.tempo}bpm.mid`;download(bytes,'audio/midi',filename);notify(state.drumEnabled?'コード・ベース・ドラムのMIDIを書き出しました':'コード・ベースのMIDIを書き出しました');}
-  function saveProject(){const {key,mode,tempo,pattern,surprise,seed,sequence,drumEnabled,drumGroove,lastGroove,drumVolume,swing,customDrums}=state;download(JSON.stringify({version:2,key,mode,tempo,pattern,surprise,seed,sequence,drumEnabled,drumGroove,lastGroove,drumVolume,swing,customDrums},null,2),'application/json','harmonic-project.json');}
-  function init(){for(let i=0;i<12;i++){const opt=document.createElement('option');opt.value=i;opt.textContent=NAMES[i];$('key').append(opt);}restoreLocal();renderAll();
-    $('key').addEventListener('change',e=>{state.key=Number(e.target.value);renderAll();saveLocal()});
-    $('mode').addEventListener('change',e=>{state.mode=e.target.value;renderAll();saveLocal()});
-    $('tempo').addEventListener('change',e=>{stopAudio();state.tempo=lim(Number(e.target.value),40,220,92);syncSettings();saveLocal()});
-    $('pattern').addEventListener('change',e=>{stopAudio();state.pattern=e.target.value;saveLocal()});
-    $('drumEnabled').addEventListener('change',e=>{state.drumEnabled=e.target.checked;stopAudio();renderDrums();saveLocal();});
-    $('drumGroove').addEventListener('change',e=>{stopAudio();state.drumGroove=e.target.value;
-      if(state.drumGroove!=='custom')state.lastGroove=state.drumGroove;
-      renderDrums();saveLocal();});
-    $('drumVolume').addEventListener('input',e=>{
-      state.drumVolume=lim(Number(e.target.value),0,100,60);
-      $('drumVolumeValue').textContent=state.drumVolume+'%';
-      if(drumBus && audio)drumBus.gain.setTargetAtTime(state.drumVolume/100*.95,audio.currentTime,.02);
-      saveLocal();
-    });
-    $('swing').addEventListener('input',e=>{state.swing=lim(Number(e.target.value),0,75,20);$('swingValue').textContent=state.swing+'%';saveLocal();});
-    $('swing').addEventListener('change',()=>{if(isPlaying)stopAudio();});
-    $('drumGrid').addEventListener('click',e=>{
-      const b=e.target.closest('button[data-instrument][data-step]');if(!b)return;
-      const instrument=b.dataset.instrument,step=Number(b.dataset.step);
-      if(!['kick','snare','hat'].includes(instrument)||!Number.isInteger(step)||step<0||step>15)return;
-      stopAudio();if(state.drumGroove!=='custom'){state.customDrums=drumPattern();state.drumGroove='custom';}
-      state.customDrums[instrument][step]=!state.customDrums[instrument][step];
-      renderDrums();saveLocal();
-    });
-    $('resetDrums').addEventListener('click',()=>{
-      stopAudio();state.drumGroove=state.lastGroove;state.customDrums=null;renderDrums();saveLocal();notify('プリセットに戻しました');
-    });
 
-    $('surprise').addEventListener('input',e=>{state.surprise=Number(e.target.value);$('surpriseValue').textContent=state.surprise;renderNext();saveLocal()});
-    $('search').addEventListener('input',e=>{state.search=e.target.value;state.displayLimit=48;renderLibrary()});
-    $('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;state.filter=b.dataset.filter;state.displayLimit=48;syncSettings();renderLibrary();saveLocal();});
-    $('showMore').addEventListener('click',()=>{state.displayLimit+=48;renderLibrary()});
-    $('playAll').addEventListener('click',()=>playChords(state.sequence,true));$('stopAll').addEventListener('click',stopAudio);
-    $('exportMIDI').addEventListener('click',exportMIDI);
-    $('undo').addEventListener('click',()=>{if(!history.length)return;stopAudio();const old=history.pop();state.sequence=old.sequence;state.seed=old.seed;state.editing=old.editing;renderAll();saveLocal();notify('直前の編集に戻しました');});
-    $('clear').addEventListener('click',()=>{if(!state.sequence.length)return;stopAudio();saveHistory();state.sequence=[];state.editing=-1;renderAll();saveLocal();notify('進行を消去しました');});
-    $('saveProject').addEventListener('click',saveProject);
-    $('loadProject').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{const json=JSON.parse(await f.text());if(!Array.isArray(json.sequence)||!json.sequence.every(c=>!!checkChord(c)))throw new Error('invalid chords');if(json.sequence.length>64)throw new Error('too many bars');stopAudio();saveHistory();state.key=pc(Number(json.key)||0);state.mode=json.mode==='minor'?'minor':'major';state.tempo=lim(Number(json.tempo),40,220,92);state.pattern=['hold','pulse','arp'].includes(json.pattern)?json.pattern:'hold';state.surprise=lim(Number(json.surprise),0,100,55);state.sequence=json.sequence.map(checkChord);state.seed=checkChord(json.seed)||state.sequence[0]||chord(0,'maj7');state.editing=-1;restoreDrumFields(json);renderAll();saveLocal();notify('プロジェクトを読み込みました');}catch(err){notify('読み込めないプロジェクトです');}e.target.value='';});
-    document.addEventListener('visibilitychange',()=>{if(document.hidden && isPlaying)stopAudio()});
+  const icon=id=>`<svg aria-hidden="true"><use href="#${id}"/></svg>`;
+  const pressed=(el,on)=>el.setAttribute('aria-pressed',String(on));
+  const tonic=()=>chord(state.key,state.mode==='minor'?'m7':'maj7');
+  const selected=()=>state.sequence[state.editing];
+  const atEnd=()=>state.editing<0;
+  const wide=matchMedia('(min-width:700px)');
+  let inserting=false, paired=false, page=0;
+  let width=0, capacity=4, barWidth=0, drawn=-1, currentStep=-1;
+  const timeline=$('timeline'), sheet=$('sheet');
+  const labelForAction=()=>atEnd()?'追加':inserting?'挿入':'差し替え';
+
+  function finishEdit(reveal){
+    stopAudio();
+    inserting=false;
+    page=0;
+    closeSheet();
+    renderAll();
+    saveLocal();
+    showBar(reveal);
+  }
+  function setSequence(seq,edit=-1,reveal=seq.length){
+    if(seq.length>64){notify('最大64小節までです');return;}
+    const {sequence,seed,editing}=state;
+    saveHistory({sequence,seed,editing});
+    state.sequence=seq;
+    state.seed=seq[0]||tonic();
+    state.editing=edit;
+    finishEdit(reveal);
+  }
+  function adopt(c){
+    const seq=state.sequence.slice();
+    if(atEnd())seq.push(clone(c));
+    else if(inserting)seq.splice(state.editing+1,0,clone(c));
+    else seq[state.editing]=clone(c);
+    const changed=atEnd()?seq.length:state.editing+Number(inserting);
+    setSequence(seq,-1,changed);
+  }
+  function deleteBar(){
+    if(atEnd())return;
+    const seq=state.sequence.slice();
+    seq.splice(state.editing,1);
+    setSequence(seq,-1,Math.min(state.editing,seq.length));
+  }
+  function selectBar(index,audition=false){
+    if(index < -1 || index>=state.sequence.length)return;
+    const reselect=index===state.editing;
+    state.editing=index;
+    inserting=false;
+    page=0;
+    renderSelection();
+    renderNext();
+    showBar(atEnd()?state.sequence.length:index);
+    if(audition && selected() && (!isPlaying||reselect))playChords([selected()],false,$('slots').children[index]);
+  }
+  function renderSelection(){
+    $('count').hidden=!atEnd();
+    $('count').textContent=`${state.sequence.length} 小節`;
+    $('edits').hidden=atEnd();
+    $('insert').disabled=state.sequence.length===64;
+    $('insert').innerHTML=inserting?'差し替えに戻る':icon('plus')+'後に挿入';
+    $('slots').querySelectorAll('[data-slot]').forEach(b=>{
+      const chosen=!atEnd() && Number(b.dataset.slot)===state.editing;
+      b.classList.toggle('selected',chosen);
+      if(!b.classList.contains('add'))pressed(b,chosen);
+    });
+  }
+  function showBar(index){
+    const start=index*barWidth, end=Math.min(timeline.scrollWidth,start+barWidth);
+    if(start<timeline.scrollLeft)timeline.scrollLeft=start;
+    else if(end>timeline.scrollLeft+width)timeline.scrollLeft=end-width;
+  }
+  function resizeTracks(){
+    const old=barWidth, left=timeline.scrollLeft;
+    width=timeline.clientWidth;
+    capacity=wide.matches?Math.max(5,Math.floor((width-48)/124)):4;
+    barWidth=(width-(state.sequence.length>=capacity?48:0))/capacity;
+    $('arrange').style.setProperty('--view',width+'px');
+    $('arrange').style.setProperty('--bar',barWidth+'px');
+    renderTimeline();
+    if(old)timeline.scrollLeft=left/old*barWidth;
+    if(!atEnd())showBar(state.editing);
+    if(drawn>=0)drawPosition(drawn);
+  }
+  function noteMarks(seq){
+    const {chords}=makeMusicEvents(seq);
+    const clips=seq.map(()=>[]);
+    const pitch=chords.map(e=>e.note);
+    const low=Math.min(...pitch,58)-1, high=Math.max(...pitch,74)+1;
+    for(const {t,d,note} of chords){
+      const y=(note-low)/(high-low)*94;
+      clips[Math.floor(t/BAR)].push(`<i style="bottom:${y.toFixed(2)}%;left:${t%BAR/BAR*100}%;width:${(d/BAR*100).toFixed(2)}%"></i>`);
+    }
+    return clips;
+  }
+  function renderTimeline(){
+    const seq=state.sequence, n=seq.length, count=Math.max(n,capacity);
+    const addWidth=n<capacity?barWidth-4:48;
+    $('arrange').style.setProperty('--add',addWidth+'px');
+    $('ruler').innerHTML=Array.from({length:count},(_,i)=>
+      `<span><b>${i+1}</b><i></i><i></i><i></i></span>`).join('');
+    const marks=noteMarks(seq);
+    const blocks=seq.map((c,i)=>{
+      const bass=c.inv?`<small>/ ${noteName(bassNote(c))}</small>`:'';
+      const label=compactName(c);
+      return `<button class="slot" data-slot="${i}" aria-label="${i+1}小節目 ${name(c)}" title="${name(c)}">
+        <span class="chord ${label.length>=7?'extra':label.length>=6?'long':''}">${label}${bass}</span>
+        <span class="voices" aria-hidden="true">${marks[i].join('')}</span></button>`;
+    }).join('');
+    const add=`<button class="slot add ${n?'':'first'}" data-slot="-1" aria-label="末尾にコードを追加">
+      ${icon('plus')}${n?'':'最初のコードを追加'}</button>`;
+    const blanks=n?Math.max(0,capacity-n-1):0;
+    $('slots').innerHTML=blocks+(n===64?'':add)+'<span class="blank"></span>'.repeat(blanks);
+    renderSelection();
+    renderDrumTrack();
+    if(drawn>=0)drawPosition(drawn);
+  }
+  function renderDrumTrack(){
+    const pat=drumPattern(), n=state.sequence.length;
+    const marks=['hat','snare','kick'].flatMap(k=>pat[k].map(on=>on?'<i class="hit"></i>':'<i></i>')).join('');
+    $('drumTrack').innerHTML=Array.from({length:Math.max(n,capacity)},(_,i)=>
+      `<span class="clip ${n && i>=n?'rest':''}">${marks}</span>`).join('');
+    $('drumTrack').classList.toggle('muted',!state.drumEnabled);
+    $('grooveName').textContent=$('drumGroove').selectedOptions[0].textContent;
+  }
+
+  // The audio clock drives the playhead, measure highlight, beats and step editor.
+  function drawPosition(position){
+    const bar=Math.floor(position), step=position<0?-1:Math.floor(position*16)%16;
+    const moved=bar!==Math.floor(drawn);
+    const cursor=$('playhead');
+    cursor.hidden=position<0;
+    if(position>=0){
+      cursor.style.transform=`translateX(${position*barWidth}px)`;
+      if(moved || position*barWidth<timeline.scrollLeft || position*barWidth>timeline.scrollLeft+width-2)showBar(bar);
+    }
+    if(moved || position<0 || !$('slots').children[bar]?.classList.contains('playing')){
+      $('slots').querySelector('.playing')?.classList.remove('playing');
+      $('ruler').querySelector('.now')?.classList.remove('now');
+      $('slots').children[bar]?.classList.add('playing');
+      $('ruler').children[bar]?.classList.add('now');
+    }
+    if(step!==currentStep || moved || position<0){
+      $('barNum').textContent=String(Math.max(1,bar+1)).padStart(2,'0');
+      $('beatNum').textContent=Math.floor(Math.max(step,0)/4)+1;
+      [...$('beats').children].forEach((b,i)=>b.classList.toggle('on',i===Math.floor(step/4)));
+      currentStep=step;
+      if(!$('drumSheet').hidden)markStep();
+    }
+    drawn=position;
+  }
+  function transportChanged(){
+    for(const id of ['playAll','testDrums']){
+      const b=$(id);
+      b.innerHTML=icon(isPlaying?'pause':'play');
+      b.title=isPlaying?'一時停止':isPaused?'再開':'再生';
+      b.setAttribute('aria-label',b.title);
+    }
+    $('stopAll').disabled=!(isPlaying||isPaused||isPreviewing);
+    $('meter').classList.toggle('preview',isPreviewing);
+    $('previewLabel').hidden=!isPreviewing;
+    $('counter').hidden=isPreviewing;
+    pressed($('drumEnabled'),state.drumEnabled);
+    pressed($('loop'),state.loop);
+  }
+
+  function startChoices(){
+    const scale=diatonics();
+    const order=state.mode==='major'?[0,5,3,4,1,2]:[0,2,5,4,3,6];
+    return [true,false].flatMap(color=>order.map(i=>{
+      const c=scale[i];
+      return !color?c:chord(c.root,i===4?'7':compatibleQ(c.root,true));
+    }));
+  }
+  function renderNext(){
+    const seq=state.sequence, edit=state.editing, empty=!seq.length;
+    const target=atEnd()?seq.length:edit+Number(inserting);
+    const before=seq[target-1], after=seq[target+(inserting?0:1)];
+    const options=empty?startChoices():moveCandidates(before||selected(),after).map(x=>x.c)
+      .filter(c=>atEnd()||inserting||ckey(c)!==ckey(selected()));
+    const count=wide.matches?6:4;
+    const offset=(page*count%options.length+options.length)%options.length;
+    const list=Array.from({length:count},(_,i)=>options[(offset+i)%options.length]);
+    $('nextTitle').textContent=empty?'最初のコード':atEnd()?'次のコード':inserting?'挿入するコード':'差し替え候補';
+    $('pair').hidden=!before;
+    pressed($('pair'),paired);
+    $('nextList').innerHTML=list.map((c,i)=>`<div class="choice">
+      <button class="listen ${compactName(c).length>=6?'long':''}" data-preview="${i}" aria-label="${name(c)} を試聴">${compactName(c)}${icon('play')}</button>
+      <button class="take" data-use="${i}" aria-label="${name(c)} を${labelForAction()}">${icon(atEnd()||inserting?'plus':'swap')}</button>
+    </div>`).join('');
+    $('nextList').onclick=e=>{
+      const b=e.target.closest('button');
+      if(!b)return;
+      if(b.hasAttribute('data-use'))adopt(list[Number(b.dataset.use)]);
+      else {
+        const c=list[Number(b.dataset.preview)];
+        if(empty){state.seed=clone(c);saveLocal();}
+        playChords(paired && before?[before,c]:[c],false,b);
+      }
+    };
+  }
+
+  let activeSheet='', ideaTab='phrase';
+  function openSheet(id){
+    activeSheet=id;
+    const section=$(id);
+    $('sheetTitle').textContent=section.dataset.title;
+    $('testDrums').hidden=id!=='drumSheet';
+    for(const s of $('sheetBody').children)s.hidden=s!==section;
+    if(id==='librarySheet'){
+      state.selectedLibrary=clone(selected()||state.seed);
+      renderLibrary();
+    }
+    if(id==='ideasSheet'){
+      ideaTab=atEnd()?(state.sequence.length?'develop':'phrase'):'variation';
+      renderIdeas();
+    }
+    if(id==='drumSheet')renderGrid();
+    if(id==='menuSheet'){
+      $('undo').disabled=!history.length;
+      $('clear').disabled=$('exportMIDI').disabled=!state.sequence.length;
+    }
+    sheet.showModal();
+    sheet.focus({preventScroll:true});
+    $('sheetBody').scrollTop=0;
+  }
+  function closeSheet(){
+    if(!sheet.open)return;
+    if(isPreviewing)endPreview();
+    sheet.close();
+    if(sheet.contains($('toast')))document.body.append($('toast'));
+    activeSheet='';
+    $('drumSheet').hidden=true;
+  }
+
+  function renderVoicing(){
+    const c=state.selectedLibrary;
+    $('auditionVoicing').innerHTML=icon('play')+name(c);
+    $('inversion').innerHTML=QUAL[c.q].notes.slice(0,4).map((_,i)=>
+      `<option value="${i}">${i?'第'+i+'転回形':'基本形'}</option>`).join('');
+    $('inversion').value=c.inv;
+    $('adoptVoicing').textContent=labelForAction();
+    for(const el of $('library').children){
+      el.classList.toggle('chosen',el.dataset.chord===ckey(chord(c.root,c.q)));
+    }
+  }
+  function renderLibrary(){
+    const quality=$('quality').value;
+    const all=listChords().filter(c=>quality==='any'||c.q===quality);
+    const visible=all.slice(0,state.displayLimit);
+    $('libraryCount').textContent=`${all.length} 件`;
+    $('showMore').hidden=visible.length===all.length;
+    for(const b of $('filters').children)pressed(b,!state.search&&b.dataset.filter===state.filter);
+    $('library').innerHTML=visible.map((c,i)=>`<div class="choice" data-chord="${ckey(c)}">
+      <button class="listen" data-hear="${i}" aria-label="${name(c)} を試聴">${compactName(c)}<small>${QUAL[c.q].kind}</small></button>
+      <button class="take" data-pick="${i}" aria-label="${name(c)} を${labelForAction()}">${labelForAction()}</button>
+    </div>`).join('')||'<p class="empty">一致するコードがありません</p>';
+    renderVoicing();
+    $('library').onclick=e=>{
+      const b=e.target.closest('button');
+      if(!b)return;
+      if(b.hasAttribute('data-pick')){
+        const c=visible[Number(b.dataset.pick)], chosen=state.selectedLibrary;
+        adopt(c.root===chosen.root && c.q===chosen.q?chosen:c);
+        return;
+      }
+      state.selectedLibrary=clone(visible[Number(b.dataset.hear)]);
+      if(!state.sequence.length){state.seed=clone(state.selectedLibrary);saveLocal();}
+      renderVoicing();
+      playChords([state.selectedLibrary],false,b);
+    };
+  }
+  function previewVoicing(){
+    const c=state.selectedLibrary;
+    c.inv=Number($('inversion').value);
+    renderVoicing();
+    // Changing inversion should retrigger the same audition control.
+    if(isPreviewing)endPreview();
+    playChords([c],false,$('auditionVoicing'));
+  }
+
+  function renderIdeas(){
+    for(const b of $('ideaTabs').children)pressed(b,b.dataset.tab===ideaTab);
+    const seq=state.sequence, el=$('ideaList');
+    const i=atEnd()?seq.length-1:state.editing;
+    el.onclick=null;
+    if(ideaTab==='variation'){
+      if(!seq.length){el.innerHTML='<p class="empty">進行にコードを追加すると部分変更ができます。</p>';return;}
+      const target=seq[i], options=variations(target);
+      el.innerHTML=`<div class="line">${i+1}小節目の ${name(target)} を変更
+        <button id="previewTarget">${icon('play')}試聴</button></div>
+        <div class="variations">${options.map(({c,title},j)=>`<button data-variation="${j}">${name(c)}<small>${title}</small></button>`).join('')}</div>`;
+      $('previewTarget').onclick=e=>playChords([target],false,e.currentTarget);
+      el.onclick=e=>{
+        const b=e.target.closest('[data-variation]');
+        if(!b)return;
+        const updated=seq.slice();
+        updated[i]=options[Number(b.dataset.variation)].c;
+        setSequence(updated,i,i);
+        playChords([updated[i]],false,$('slots').children[i]);
+      };
+      return;
+    }
+    const extend=ideaTab==='develop';
+    const paths=extend?makeDevelopments():makePhrases(seq[0]||state.seed);
+    el.innerHTML=paths.map((p,j)=>`<article class="phrase">
+      <h3>${p.title}</h3>
+      <div class="buttons"><button data-hear="${j}" aria-label="${p.title}を試聴">${icon('play')}試聴</button>
+      <button data-adopt="${j}" class="primary">${extend?'4小節追加':seq.length?'全体を置換':'採用'}</button></div>
+      <div class="notes">${p.notes.map(c=>`<span>${compactName(c)}</span>`).join('')}</div>
+    </article>`).join('');
+    el.onclick=e=>{
+      const b=e.target.closest('button');
+      if(!b)return;
+      if(b.hasAttribute('data-hear'))playChords(paths[Number(b.dataset.hear)].notes,false,b);
+      else {
+        const notes=paths[Number(b.dataset.adopt)].notes;
+        setSequence(extend?seq.concat(notes):notes);
+      }
+    };
+  }
+
+  function markStep(){
+    $('drumGrid').querySelectorAll('.current').forEach(b=>b.classList.remove('current'));
+    if(currentStep>=0)$('drumGrid').querySelectorAll(`[data-step="${currentStep}"]`).forEach(b=>b.classList.add('current'));
+  }
+  function renderGrid(){
+    const labels={kick:'Kick',snare:'Snare',hat:'Hi-hat'};
+    const pat=drumPattern();
+    const size=wide.matches?16:8;
+    $('drumGrid').innerHTML=Array.from({length:16/size},(_,group)=>{
+      const steps=Array.from({length:size},(_,i)=>i+group*size);
+      const header=`<div class="step-row indexes"><span></span>${steps.map(i=>`<span>${i+1}</span>`).join('')}</div>`;
+      return header+Object.entries(labels).map(([k,label])=>`<div class="step-row"><span>${label}</span>${
+        steps.map(i=>`<button data-instrument="${k}" data-step="${i}" aria-pressed="${pat[k][i]}" aria-label="${label} ${i+1}"></button>`).join('')
+      }</div>`).join('');
+    }).join('');
+    markStep();
+  }
+  function syncGroove(){
+    const select=$('drumGroove');
+    select.querySelector('[value="custom"]').hidden=!state.customDrums;
+    select.value=state.drumGroove;
+    $('resetDrums').disabled=!state.customDrums;
+  }
+  function changeGroove(rebuild=true){
+    syncGroove();
+    if(rebuild)renderGrid();
+    renderDrumTrack();
+    refreshDrumEvents();
+    saveLocal();
+  }
+  function syncKey(){
+    const label=NAMES[state.key]+(state.mode==='major'?' Major':' Minor');
+    $('keyLabel').textContent=label;
+    $('keyButton').setAttribute('aria-label',`キーとスケール ${label}`);
+    for(const b of $('key').children)pressed(b,Number(b.dataset.key)===state.key);
+    for(const b of $('mode').children)pressed(b,b.dataset.mode===state.mode);
+  }
+  function changeKey(){
+    if(!state.sequence.length)state.seed=tonic();
+    page=0;
+    syncKey();
+    renderNext();
+    saveLocal();
+  }
+  function renderAll(){
+    syncKey();
+    $('tempo').value=state.tempo;
+    $('pattern').value=state.pattern;
+    for(const id of ['drumVolume','swing','surprise']){
+      $(id).value=state[id];
+      $(id+'Value').textContent=state[id]+'%';
+    }
+    syncGroove();
+    resizeTracks();
+    transportChanged();
+    renderNext();
+  }
+
+  function shortcuts(e){
+    if(e.metaKey||e.ctrlKey){
+      if(!sheet.open && e.key.toLowerCase()==='z' && !e.shiftKey && e.target!==$('tempo')){
+        e.preventDefault();undo();
+      }
+      return;
+    }
+    if(e.altKey||e.isComposing || /INPUT|SELECT/.test(e.target.tagName))return;
+    if(e.code==='Space' && (!sheet.open || activeSheet==='drumSheet')){
+      e.preventDefault();
+      if(!e.repeat)togglePlay();
+      return;
+    }
+    if(sheet.open)return;
+    const n=state.sequence.length;
+    if(e.key==='Escape'){if(!atEnd())selectBar(-1);else stopAudio();}
+    if(!n)return;
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+      e.preventDefault();
+      const goRight=e.key==='ArrowRight';
+      const i=atEnd()?(goRight?0:n-1):lim(state.editing+(goRight?1:-1),0,n-1,0);
+      selectBar(i,true);
+      $('slots').children[i].focus({preventScroll:true});
+    }
+    if(!atEnd() && ['Backspace','Delete'].includes(e.key)){e.preventDefault();deleteBar();}
+  }
+  function init(){
+    restoreLocal();
+    $('key').innerHTML=NAMES.map((n,i)=>`<button data-key="${i}">${n}</button>`).join('');
+    for(const q of QUALITY_ORDER)$('quality').add(new Option(QUAL[q].label,q));
+    renderAll();
+
+    document.querySelectorAll('[data-sheet]').forEach(b=>b.onclick=()=>openSheet(b.dataset.sheet));
+    $('dismiss').onclick=closeSheet;
+    sheet.oncancel=e=>{e.preventDefault();closeSheet();};
+    sheet.onclick=e=>{
+      if(e.target!==sheet)return;
+      const box=sheet.getBoundingClientRect();
+      if(e.clientY<box.top||e.clientX<box.left||e.clientX>box.right)closeSheet();
+    };
+    for(const handle of [$('handle'),sheet.querySelector('.sheetHead')]){
+      handle.onpointerdown=e=>{
+        if(e.target.closest('button'))return;
+        const y=e.clientY;
+        handle.setPointerCapture(e.pointerId);
+        handle.onpointerup=ev=>{if(ev.clientY-y>48)closeSheet();};
+      };
+    }
+    $('key').onclick=e=>{
+      const b=e.target.closest('button');
+      if(!b)return;
+      state.key=Number(b.dataset.key);
+      changeKey();
+      closeSheet();
+    };
+    $('mode').onclick=e=>{
+      const b=e.target.closest('button');
+      if(!b)return;
+      state.mode=b.dataset.mode;
+      changeKey();
+    };
+    $('tempo').onfocus=e=>e.target.select();
+    $('tempo').onkeydown=e=>{if(e.key==='Enter')e.target.blur();};
+    $('tempo').onchange=e=>{
+      const tempo=Math.round(lim(e.target.valueAsNumber,40,220,state.tempo));
+      if(tempo!==state.tempo)stopAudio();
+      e.target.value=state.tempo=tempo;
+      saveLocal();
+    };
+    $('pattern').onchange=e=>{stopAudio();state.pattern=e.target.value;renderTimeline();saveLocal();};
+    $('playAll').onclick=$('testDrums').onclick=togglePlay;
+    $('stopAll').onclick=()=>{stopAudio();showBar(0);};
+    $('loop').onclick=()=>{toggleLoop();transportChanged();saveLocal();};
+    $('drumEnabled').onclick=()=>{
+      state.drumEnabled=!state.drumEnabled;
+      updateDrumMix();
+      transportChanged();
+      $('drumTrack').classList.toggle('muted',!state.drumEnabled);
+      saveLocal();
+    };
+
+    $('slots').onclick=e=>{
+      const b=e.target.closest('[data-slot]');
+      if(!b)return;
+      const i=Number(b.dataset.slot);
+      selectBar(i,true);
+      if(i<0)openSheet('librarySheet');
+    };
+    timeline.addEventListener('wheel',e=>{
+      if(e.ctrlKey || e.deltaX || timeline.scrollWidth<=timeline.clientWidth)return;
+      e.preventDefault();
+      timeline.scrollLeft+=e.deltaY*(e.deltaMode===1?16:1);
+    },{passive:false});
+    $('insert').onclick=()=>{
+      inserting=!inserting;
+      page=0;
+      renderSelection();
+      renderNext();
+    };
+    $('deleteBar').onclick=deleteBar;
+    $('deselect').onclick=()=>selectBar(-1);
+    $('refresh').onclick=()=>{page++;renderNext();};
+    // Swipe swaps the fixed set of candidates without moving the editor.
+    let swipe=null;
+    $('nextList').addEventListener('touchstart',e=>{
+      swipe=e.touches.length===1?e.touches[0]:null;
+    },{passive:true});
+    $('nextList').addEventListener('touchend',e=>{
+      if(!swipe)return;
+      const dx=e.changedTouches[0].clientX-swipe.clientX, dy=e.changedTouches[0].clientY-swipe.clientY;
+      swipe=null;
+      if(Math.abs(dx)<40 || Math.abs(dx)<Math.abs(dy)*2)return;
+      if(e.cancelable)e.preventDefault();
+      page+=dx<0?1:-1;
+      renderNext();
+    },{passive:false});
+    $('pair').onclick=()=>{paired=!paired;pressed($('pair'),paired);};
+
+    $('search').oninput=e=>{
+      state.search=e.target.value;
+      state.displayLimit=48;
+      $('quality').value='any';
+      renderLibrary();
+    };
+    $('quality').onchange=()=>{
+      state.filter='all';
+      state.displayLimit=48;
+      renderLibrary();
+    };
+    $('filters').onclick=e=>{
+      const b=e.target.closest('[data-filter]');
+      if(!b)return;
+      state.filter=b.dataset.filter;
+      state.displayLimit=48;
+      $('search').value=state.search='';
+      $('quality').value='any';
+      renderLibrary();
+      saveLocal();
+    };
+    $('showMore').onclick=()=>{state.displayLimit+=48;renderLibrary();};
+    $('auditionVoicing').onclick=e=>playChords([state.selectedLibrary],false,e.currentTarget);
+    $('inversion').onchange=previewVoicing;
+    $('adoptVoicing').onclick=()=>adopt(state.selectedLibrary);
+    $('ideaTabs').onclick=e=>{
+      const b=e.target.closest('[data-tab]');
+      if(!b)return;
+      if(isPreviewing)endPreview();
+      ideaTab=b.dataset.tab;
+      renderIdeas();
+    };
+    for(const id of ['drumVolume','swing','surprise']){
+      $(id).oninput=e=>{
+        state[id]=Number(e.target.value);
+        $(id+'Value').textContent=state[id]+'%';
+        if(id==='drumVolume')updateDrumMix();
+        else if(id==='swing')refreshDrumEvents();
+        else {page=0;renderNext();}
+        saveLocal();
+      };
+    }
+    $('drumGroove').onchange=e=>{
+      saveDrumHistory();
+      state.drumGroove=e.target.value;
+      if(state.drumGroove!=='custom')state.lastGroove=state.drumGroove;
+      changeGroove();
+    };
+    $('drumGrid').onclick=e=>{
+      const b=e.target.closest('button[data-instrument]');
+      if(!b)return;
+      saveDrumHistory();
+      if(state.drumGroove!=='custom'){
+        state.customDrums=drumPattern();
+        state.drumGroove='custom';
+      }
+      const row=state.customDrums[b.dataset.instrument], step=Number(b.dataset.step);
+      row[step]=!row[step];
+      pressed(b,row[step]);
+      changeGroove(false);
+    };
+    $('resetDrums').onclick=()=>{
+      saveDrumHistory();
+      state.drumGroove=state.lastGroove;
+      state.customDrums=null;
+      changeGroove();
+    };
+    $('exportMIDI').onclick=exportMIDI;
+    $('saveProject').onclick=saveProject;
+    $('loadButton').onclick=()=>$('loadProject').click();
+    $('loadProject').onchange=loadProject;
+    $('undo').onclick=undo;
+    $('clear').onclick=()=>{setSequence([]);notify('進行を消去しました');};
+    document.addEventListener('keydown',shortcuts);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAudio();});
+    window.addEventListener('pagehide',stopAudio);
+    new ResizeObserver(()=>{
+      if(width!==timeline.clientWidth)resizeTracks();
+    }).observe(timeline);
+    wide.addEventListener('change',()=>{
+      resizeTracks();
+      renderNext();
+      if(activeSheet==='drumSheet')renderGrid();
+    });
     window.__chordWorkshopTest={getState:()=>clone(state),makeMusicEvents,makeDrumEvents,drumPattern,midiBytes,makePhrases,moveCandidates,adopt,upperNotes,saveProject,playChords,stopAudio};
   }
-  try { init(); } catch(error) {
-    document.documentElement.classList.remove('js-active');
-    console.error('Harmonic initialization failed:', error);
-    const warning=document.getElementById('previewWarning');
-    if(warning){warning.querySelector('strong').textContent='アプリの初期化に失敗しました';warning.querySelector('p').textContent='Safariで開き直してください。改善しない場合はエラー内容をお知らせください。';}
+  try{init();}
+  catch(error){
+    console.error('Harmonic initialization failed:',error);
+    notify('起動できませんでした。ページを開き直してください');
   }
 })();
 </script>
