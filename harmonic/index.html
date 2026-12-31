@@ -4,16 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<title>Harmonic 3.1 — コード進行スタジオ</title>
+<title>Harmonic 3.2 — コード進行スタジオ</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='none' stroke='%232968d8' stroke-width='4' stroke-linecap='round' d='M4 13v6M10 6v20M16 11v10M22 4v24M28 13v6'/%3E%3C/svg%3E">
 <style>
 :root {
   color-scheme:light;
-  --ink:#17171b; --secondary:#65656e; --blue:#0968d9; --soft:#e8f2ff;
-  --paper:#fff; --canvas:#f3f4f7; --line:#dcdde3; --red:#ef4b42;
+  --paper:#fff; --red:#ef4b42;
   --pad:clamp(16px,4.2vw,60px);
   --top:env(safe-area-inset-top,0px); --bottom:env(safe-area-inset-bottom,0px);
-  font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Sans","Noto Sans JP",sans-serif;
   color:var(--ink); background:var(--paper);
   -webkit-text-size-adjust:100%; -webkit-tap-highlight-color:transparent;
 }
@@ -36,115 +34,64 @@ svg { width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.9;
 .chevron { height:15px; width:15px }
 #app {
   --usable:calc(100dvh - var(--top) - var(--bottom));
-  --head:clamp(44px,var(--usable) * .074,60px);
-  --transport:clamp(54px,var(--usable) * .094,76px);
-  --tools:clamp(48px,var(--usable) * .087,72px);
-  --suggest:clamp(146px,var(--usable) * .22,178px);
   height:100vh; height:100dvh; padding:var(--top) env(safe-area-inset-right) var(--bottom) env(safe-area-inset-left);
   display:grid; grid-template-rows:var(--head) var(--transport) minmax(0,1fr) var(--suggest) var(--tools);
   grid-template-columns:minmax(0,1fr); user-select:none; -webkit-user-select:none; container-type:size;
 }
 header,#transport,nav,.laneHead,.monitorHead,.nextHead,.sheetHead,.line,.slider,h1,h2,#edits,#toneSettings,.settings,.tempo { display:flex; align-items:center }
 header,#transport,#arrange,#suggestions { padding-inline:var(--pad) }
-header { gap:8px }
-h1 { font-size:clamp(18px,5.3vw,23px); letter-spacing:-.055em; gap:7px; margin-right:auto; font-weight:730 }
-h1 svg { color:white; background:var(--blue); padding:3.5px; border-radius:8px; width:27px; height:27px }
-.settings { border-radius:11px; position:relative; height:36px; background:var(--canvas) }
-#keyButton { font-size:14px; gap:2px; white-space:nowrap; padding:0 9px 0 12px }
-#keyButton svg { width:13px; color:var(--secondary) }
-.tempo { height:44px; gap:3px; padding-right:11px; font-size:10px; color:var(--secondary); font-weight:600; cursor:text }
-.tempo:before { content:""; height:17px; width:1px; background:#d2d2d7; margin-right:2px }
-#tempo { appearance:textfield; color:var(--ink); text-align:right; width:3.3ch; height:44px; font-weight:610; font-size:16px; border-radius:6px; font-variant-numeric:tabular-nums }
+h1 { margin-right:auto }
+#keyButton { white-space:nowrap }
+#keyButton svg { color:var(--secondary) }
+.tempo { height:44px; gap:3px; font-size:10px; color:var(--secondary); cursor:text }
+.tempo:before { content:""; width:1px }
+#tempo { appearance:textfield; color:var(--ink); text-align:right; height:44px; font-size:16px; border-radius:6px; font-variant-numeric:tabular-nums }
 #tempo::-webkit-inner-spin-button,#tempo::-webkit-outer-spin-button { -webkit-appearance:none; margin:0 }
 #more,#refresh,#deselect { margin-right:-10px }
-#more svg { width:28px; height:28px; padding:3px; background:var(--canvas); border-radius:50% }
-#transport { gap:clamp(6px,2vw,14px); border-bottom:1px solid var(--line) }
-#playAll { border-radius:50%; background:var(--blue); color:white; width:clamp(44px,var(--usable) * .066,52px); aspect-ratio:1; min-height:0 }
-#playAll svg { width:50%; height:50% }
-#stopAll svg { width:26px; height:26px }
-.toggle { color:var(--secondary); padding:0 10px; border-radius:13px; background:var(--canvas) }
+#more svg { border-radius:50% }
+#playAll { border-radius:50%; background:var(--blue); color:white; aspect-ratio:1; min-height:0 }
 .toggle[aria-pressed=true],.segments button[aria-pressed=true],#pair[aria-pressed=true] { color:var(--blue) }
-.toggle[aria-pressed=true] { background:var(--soft) }
-.toggle svg { stroke-width:2 }
-#drumEnabled { font-size:13px; gap:6px }
-#meter { margin:0 auto; font-variant-numeric:tabular-nums; font-size:21px; font-weight:630; text-align:center; width:66px }
-#counter { line-height:1.1; letter-spacing:-.035em }
-.colon { color:#94949b; margin:0 5px; font-weight:400 }
-#beats { display:grid; grid-template-columns:repeat(4,1fr); gap:3px; margin-top:6px }
-#beats i { height:4px; background:#dddde3; border-radius:2px }
-#beats i.on { background:var(--blue) }
+#meter { font-variant-numeric:tabular-nums; text-align:center }
+#counter { line-height:1.1 }
+#beats { display:grid; grid-template-columns:repeat(4,1fr) }
+#beats i { border-radius:2px }
 #previewLabel { color:var(--blue); font-size:12px; line-height:23px; white-space:nowrap }
 
 /* The lane names stay pinned while both tracks share the same time ruler. */
-#arrange {
-  --lane:clamp(44px,var(--usable) * .058,54px); --ruler:clamp(17px,var(--usable) * .022,21px);
-  display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:var(--lane) minmax(0,1fr) auto;
-  background:var(--canvas); padding-bottom:clamp(8px,var(--usable) * .018,16px); border-bottom:1px solid var(--line)
-}
-.laneHead { justify-content:space-between; color:var(--secondary) }
-.laneHead h2,.laneHead button { font-size:14px; letter-spacing:-.015em; font-weight:610; gap:6px; color:var(--ink) }
-.laneHead svg:not(.chevron) { width:20px; height:20px }
-.laneHead .chevron { color:var(--secondary) }
-#toneSettings { gap:22px }
-#count { display:none; font-size:13px; font-variant-numeric:tabular-nums }
-#patternButton,.drumHead button { font-size:13px; font-weight:520; gap:4px }
-#patternButton svg:first-child { width:18px; margin-right:2px; color:var(--blue) }
+#arrange { display:grid; grid-template-columns:minmax(0,1fr) }
+.laneHead button { color:var(--ink) }
+#patternButton { font-size:13px }
+#patternButton svg:first-child { width:18px }
 #edits button { color:var(--blue); font-size:13px; gap:1px }
 #edits svg { width:18px; height:18px }
 #edits #deleteBar { color:var(--red) }
 #edits #deselect { color:var(--secondary) }
 #timeline { min-width:0; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scrollbar-width:none; touch-action:pan-x pinch-zoom }
 #timeline::-webkit-scrollbar { display:none }
-#tracks {
-  position:relative; height:100%; display:grid; width:max-content; min-width:100%;
-  grid-template-rows:var(--ruler) minmax(0,1.42fr) var(--lane) minmax(44px,1fr);
-}
+#tracks { position:relative; height:100%; display:grid; width:max-content; min-width:100% }
 #ruler,#slots,#drumTrack { display:flex; width:max-content; min-width:100% }
-#ruler { color:var(--secondary); font-size:11px; font-weight:570; font-variant-numeric:tabular-nums }
+#ruler { font-variant-numeric:tabular-nums }
 #ruler>span,.slot,.blank,.clip { width:var(--bar); flex:none; position:relative }
-#ruler>span { border-left:1px solid #bfc2ca; display:flex; align-items:end }
-#ruler b { position:absolute; top:-1px; left:6px; font-weight:inherit }
-#ruler i { width:25%; border-right:1px solid #c7c8ce; height:28% }
-#ruler i:nth-of-type(2) { height:46% }
-#ruler .now { color:var(--red); font-weight:750 }
-#slots { gap:0; padding-top:3px }
-.slot,.blank { width:calc(var(--bar) - 3px); margin-right:3px; border-radius:7px; min-height:0 }
-.slot {
-  flex-direction:column; align-items:center; justify-content:space-between;
-  padding:clamp(6px,var(--usable) * .014,14px) 6px; background:#d3e6ff; color:#074e9e;
-  gap:4px; overflow:hidden; text-align:left; outline-offset:-3px;
-}
-.slot .chord { line-height:1.15; font-weight:650; letter-spacing:-.04em; white-space:nowrap; font-size:clamp(17px,5vw,22px) }
+#ruler>span { display:flex }
+#ruler b { position:absolute; font-weight:inherit }
+#ruler i { width:25%; border-right:1px solid #cdd4df }
+#ruler .now { font-weight:750 }
+.slot { min-height:0; flex-direction:column; justify-content:space-between; overflow:hidden; text-align:left; outline-offset:-3px }
+.slot .chord { white-space:nowrap }
 .slot .chord.long { font-size:clamp(14px,4.1vw,19px) }
 .slot .chord.extra { font-size:clamp(13px,3.7vw,18px) }
 .slot .chord.extended { font-size:13px; overflow-wrap:anywhere; white-space:normal; max-width:100%; line-height:1.08 }
-.chord small { display:block; font-size:.72em; letter-spacing:0; margin-top:1px }
-.voices { display:block; width:100%; height:63%; position:relative; color:#548de3; pointer-events:none }
-.voices i { display:block; position:absolute; height:clamp(1.5px,.38dvh,3px); border-radius:2px; background:currentColor }
-.slot.selected { background:var(--blue); color:white }
-.slot.selected .voices { color:#d0e8ff }
-.slot.playing { box-shadow:inset 0 3px var(--red) }
-.slot.auditioning .voices { color:currentColor }
-.slot.add,.blank { border:1.5px dashed #c5cad5; background:transparent }
+.voices { display:block; width:100%; position:relative; pointer-events:none }
+.voices i { display:block; position:absolute; background:currentColor }
 .slot.add { color:var(--blue); justify-content:center; padding:0; margin:0; width:var(--add); gap:8px }
-.slot.add svg { width:23px; height:23px }
-.slot.first { width:var(--view); flex-direction:row; background:#eaf2ff; border-color:#a7c8ef }
-.blank { border:1px solid #dedfe6 }
 .slot.add:not(:last-child) { margin-right:4px }
-.drumHead { position:sticky; left:0; width:var(--view); background:var(--canvas); z-index:2 }
+.slot.add svg { width:23px; height:23px }
 #drumTrack { min-height:0; justify-content:flex-start; gap:0; outline-offset:-3px }
-.clip {
-  height:100%; display:grid; grid-template-columns:repeat(16,minmax(0,1fr)); gap:1px;
-  align-items:center; padding:clamp(4px,.87dvh,10px) 3px; border-right:1px solid #a6d4d9; background:#dbeef1;
-}
-.clip:first-child { border-radius:7px 0 0 7px }
-.clip:last-child { border-radius:0 7px 7px 0; border:0 }
-.clip i { height:58%; min-height:2px; border-radius:1.5px; background:#c9e3e7 }
-.clip i.hit { background:#32838e }
-.clip.rest { opacity:.35 }
+.clip { height:100%; display:grid; grid-template-columns:repeat(16,minmax(0,1fr)); align-items:center }
+.clip i { min-height:2px }
 #drumTrack.muted { opacity:.32 }
-#playhead { position:absolute; z-index:1; left:0; top:0; bottom:0; width:2px; background:var(--red); pointer-events:none; will-change:transform }
-#playhead::before { content:""; position:absolute; top:0; left:-5px; border-top:9px solid var(--red); border-inline:6px solid transparent }
+#playhead { position:absolute; left:0; top:0; bottom:0; width:2px; pointer-events:none; will-change:transform }
+#playhead::before { content:""; position:absolute; top:0; left:-5px }
 
 /* Voicing display and playable keyboard. */
 .monitorHead { gap:10px; height:clamp(44px,var(--usable) * .067,58px) }
@@ -157,62 +104,29 @@ h1 svg { color:white; background:var(--blue); padding:3.5px; border-radius:8px; 
   font-size:13px; background-color:transparent; color:var(--secondary); font-weight:500;
   padding:0 19px 0 4px; background-position:right center; max-width:39%; background-size:14px;
 }
-.keyboard {
-  height:clamp(66px,var(--usable) * .119,112px); overflow:hidden; position:relative;
-  background:#c9cbd2; border:1px solid #c4c7ce; border-radius:9px; isolation:isolate;
-}
+.keyboard { overflow:hidden; position:relative; border:1px solid #b9c1cd; isolation:isolate }
 .keyboard button {
   position:absolute; top:0; min-height:0; font-size:10px; display:flex; align-items:flex-end;
   font-weight:560; padding-bottom:6px; letter-spacing:-.036em; font-variant-numeric:tabular-nums;
 }
-.keyboard .natural { width:var(--white); height:100%; background:white; color:#9a9ca4; border-radius:0 0 3px 3px; box-shadow:inset 0 -2px #e6e7eb,inset -1px 0 #bbbdc7 }
-.keyboard .accidental {
-  height:60%; width:calc(var(--white) * .62); transform:translateX(-50%); z-index:1;
-  background:#25252a; color:white; border-radius:0 0 4px 4px; box-shadow:inset 0 -3px #111116,0 2px 3px #1010202b;
-}
-.keyboard .held { font-size:12px; color:white; font-weight:650; background:#337be3; box-shadow:inset 0 -3px #1763ce,inset -1px 0 #1763ce }
-.keyboard .accidental.held { background:#165ac1; font-size:10px; box-shadow:inset 0 -3px #07429e,0 2px 4px #06205633 }
-.keyboard button.sounding { background:#ccdef9; color:#084788 }
-.keyboard button.held.sounding { background:#1558b4 }
-.keyboard button.sounding:after { content:""; position:absolute; bottom:1px; width:88%; height:3px; border-radius:2px; background:var(--blue) }
-.keyboard button.held.sounding { color:white }
+.keyboard .natural { width:var(--white); height:100%; background:white; border-radius:0 0 3px 3px }
+.keyboard .accidental { width:calc(var(--white) * .62); transform:translateX(-50%); z-index:1; color:white }
+.keyboard .held { font-size:12px; font-weight:650 }
+.keyboard .accidental.held { font-size:10px }
 .keyboard button.auditioning,.keyboard button:active { color:white!important; background:#1266d9!important; opacity:1 }
-@container (max-height:720px) {
-  .voices i { height:1.5px }
-  .slot { padding-block:6px }
-  #keyboard { height:clamp(74px,11cqh,80px) }
-  #keyboard .accidental { height:62% }
-}
-@container (max-height:640px) {
-  #keyboard { display:none }
-  #arrange { padding-bottom:0; --ruler:16px; --lane:44px }
-  .slot { padding-block:5px }
-  .voices i { height:1.5px }
-}
-@container (max-height:545px) {
-  #arrange { --lane:40px }
-  .monitorHead { height:42px }
-  .slot { justify-content:center }
-  .slot .voices { display:none }
-}
 #miniEdit { display:none }
 @container (max-height:535px) {
   #monitor, #arrange:has(#edits:not([hidden])) #instrumentButton { display:none }
   #arrange:has(#edits:not([hidden])) #miniEdit { display:inline-flex; color:var(--blue) }
-  #arrange { padding-bottom:6px }
 }
 
 /* One row of audition / adopt controls, anchored above the tool bar. */
-#suggestions {
-  display:grid; grid-template-rows:clamp(44px,var(--usable) * .062,54px) minmax(0,1fr);
-  padding-bottom:clamp(8px,var(--usable) * .018,18px); grid-template-columns:minmax(0,1fr)
-}
-.nextHead h2 { font-size:16px; line-height:1.3; font-weight:660; margin-right:auto }
+#suggestions { display:grid; grid-template-columns:minmax(0,1fr) }
+.nextHead h2 { line-height:1.3; margin-right:auto }
 #pair { font-size:12px; color:var(--secondary); gap:7px; margin-right:10px }
 #pair i { display:flex; background:#c8d0dc; padding:2px; height:20px; width:34px; border-radius:12px }
 #pair i:after { content:""; background:white; border-radius:50%; width:16px }
 #pair[aria-pressed=true] i { background:var(--blue); justify-content:end }
-#refresh { color:var(--blue) }
 #refresh svg { width:19px; height:19px }
 #nextList { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(7px,2.2vw,16px); touch-action:pan-y pinch-zoom }
 .choice { display:grid; grid-template-rows:minmax(0,1fr) clamp(44px,5.6dvh,48px); background:var(--canvas); border-radius:10px }
@@ -316,17 +230,7 @@ select {
   .choice button:not(:disabled):hover { background:var(--soft) }
 }
 @media (min-width:700px) {
-  #app { --suggest:clamp(152px,20dvh,178px); --tools:clamp(56px,8dvh,72px) }
   #nextList { grid-template-columns:repeat(6,minmax(0,1fr)) }
-  #transport { justify-content:center; gap:22px }
-  #meter { margin-inline:14px }
-  #arrange { --lane:clamp(44px,6dvh,56px) }
-  .laneHead h2 { font-size:14px }
-  .laneHead h2 svg { width:22px; height:22px }
-  .clip { gap:2px; padding-inline:5px }
-  .slot { padding-inline:12px }
-  .slot .chord { font-size:22px; align-self:flex-start }
-  .slot .chord.long { font-size:19px }
   .choice .listen { gap:10px; font-size:23px }
   .choice .listen svg { width:15px; height:15px }
   nav { justify-content:center; gap:clamp(24px,6vw,100px) }
@@ -341,10 +245,6 @@ select {
   #app { --head:clamp(64px,9dvh,86px); grid-template-rows:var(--head) minmax(0,1fr) var(--suggest) var(--tools); --pad:max(4.5vw,(100vw - 1440px)/2) }
   header,#transport { grid-area:1/1 }
   #transport { justify-self:center; border:0; padding:0; gap:16px }
-  header { gap:20px }
-  h1 { font-size:24px; gap:9px }
-  h1 svg { width:32px; height:32px }
-  #arrange { --lane:clamp(44px,6dvh,60px); padding-bottom:clamp(12px,1.8dvh,22px) }
   #keyButton,#tempo { font-size:17px }
   .nextHead h2 { font-size:17px }
 }
@@ -360,11 +260,6 @@ select {
   #pair { margin-right:2px; gap:3px }
 }
 @media (max-height:640px) {
-  #app { --suggest:144px }
-  #arrange { --lane:44px; padding-bottom:0 }
-  #suggestions { padding-bottom:10px; grid-template-rows:44px minmax(0,1fr) }
-  .slot { padding-block:7px }
-  .voices i { height:1.5px }
   nav button { gap:4px }
 }
 @media (max-height:500px) {
@@ -380,7 +275,6 @@ select {
   .slot .voices { display:none }
   .slot { justify-content:center }
   .clip { padding-block:2px }
-  #tracks { grid-template-rows:var(--ruler) minmax(0,1.36fr) var(--lane) minmax(0,1fr) }
 }
 @media (max-height:500px) and (min-width:650px) {
   #app { --head:52px; --lane:36px; --suggest:84px; grid-template-rows:var(--head) minmax(0,1fr) var(--suggest) var(--tools) }
@@ -405,7 +299,6 @@ select {
 }
 #instruments button { align-items:flex-start; text-align:left }
 #instruments strong { font-weight:640; font-size:15px; letter-spacing:-.02em }
-#instruments small { color:var(--secondary); font-size:10px; font-weight:450 }
 #instruments svg { position:absolute; right:8px; top:10px; width:18px; height:18px; display:none }
 #instruments [aria-pressed=true] svg { display:block }
 #patterns button { padding-inline:4px; font-size:13px }
@@ -435,7 +328,6 @@ select {
 @media (min-width:700px) {
   #instruments { grid-template-columns:repeat(3,1fr) }
   #patterns { grid-template-columns:repeat(4,1fr) }
-  #count { display:block }
   #previous { font-size:14px; margin-right:18px }
   #monitor .keyboard { height:clamp(74px,var(--usable) * .145,158px) }
   .keyboard button { font-size:12px; padding-bottom:9px }
@@ -456,16 +348,371 @@ select {
   #sheetBody:has(#soundSheet:not([hidden])) { padding-top:3px }
   #draftKeyboard { height:75px }
 }
+/* The transport, score and keys share a baseline grid. */
+:root {
+  --ink:#181a20; --secondary:#606a7a; --blue:#1262dd; --soft:#eaf2ff;
+  --canvas:#f1f3f7; --line:#e2e5eb; --cyan:#177d78; --region:#3473dc;
+  font-family:-apple-system,BlinkMacSystemFont,system-ui,"Helvetica Neue","Hiragino Sans",sans-serif;
+}
+#app { --head:clamp(48px,var(--usable)*.072,66px); --transport:clamp(62px,var(--usable)*.098,84px);
+  --tools:clamp(54px,var(--usable)*.08,74px); --suggest:clamp(144px,var(--usable)*.207,172px) }
+header { gap:10px }
+h1 { font-weight:660; letter-spacing:-.04em; gap:6px; font-size:clamp(18px,5.25vw,24px) }
+h1 svg { padding:0; background:none; color:var(--blue); width:26px; height:26px; border-radius:0 }
+.settings { height:32px; background:none }
+#keyButton { padding:0 11px 0 2px; gap:4px; font-weight:570 }
+#keyButton svg { width:12px }
+.tempo { font-weight:590; padding-right:0 }
+.tempo:before { height:14px; margin-right:4px; background:#cacdd5 }
+#tempo { font-weight:600; width:3.15ch }
+#more svg { width:25px; height:25px; background:none; padding:2px; border:1.5px solid currentColor }
+#transport { display:grid; grid-template-columns:1fr 1fr auto 1fr 1fr; align-items:center; justify-items:center;
+  gap:4px; border:0; padding-bottom:8px }
+#meter { grid-area:1/1; width:61px; margin:0; justify-self:start; font-size:23px; font-weight:550 }
+#beats { margin-top:5px; gap:4px }
+#beats i { height:3px; background:#d8dde6 }
+#beats i.on { background:var(--blue) }
+.colon { margin:0 3px; font-weight:640; color:var(--ink) }
+#counter { letter-spacing:.005em }
+#stopAll { grid-area:1/2; justify-self:end; margin-right:12px }
+#stopAll:disabled { opacity:.46 }
+#stopAll svg { width:25px; height:25px }
+#playAll { grid-area:1/3; width:clamp(48px,var(--usable)*.066,56px); box-shadow:0 3px 7px #105cca22 }
+#playAll svg { width:53%; height:53% }
+#loop { grid-area:1/4; justify-self:start; margin-left:12px }
+#drumEnabled { grid-area:1/5; justify-self:end }
+#drumEnabled span { display:none }
+.toggle { position:relative; isolation:isolate; color:#697382; background:none; padding:0 }
+.toggle[aria-pressed=true]:before { content:""; z-index:-1; position:absolute; inset:4px 1px; border-radius:11px; background:var(--soft) }
+.toggle svg { width:22px; height:22px; stroke-width:1.85 }
+#app[aria-busy=true] #playAll { opacity:.55 }
+
+#arrange { --lane:clamp(44px,var(--usable)*.059,55px); --ruler:clamp(18px,var(--usable)*.025,25px);
+  padding-bottom:0; background:#f5f7fa; border-block:1px solid var(--line) }
+.laneHead { justify-content:flex-start; gap:9px }
+.laneHead button { gap:7px; font-size:15px; font-weight:600; letter-spacing:-.012em }
+.laneHead svg:not(.chevron) { color:var(--blue); width:21px; height:21px }
+.laneHead .chevron { color:#737c8a; width:13px }
+#toneSettings,#edits { margin-left:auto }
+#trialLabel { color:var(--blue); font-size:11px; font-weight:590; padding:2px 6px; border:1px solid #b6ccee; border-radius:5px }
+#patternButton { font-weight:510; gap:6px }
+#patternButton svg:first-child { margin:0 }
+#insert svg { width:16px }
+#deleteBar svg,#deselect svg { color:inherit; width:18px; height:18px }
+#ruler { color:#657080; font-weight:590; font-size:11px }
+#ruler>span { border:0; padding-right:1px; align-items:end }
+#ruler>span:before { content:""; height:75%; position:absolute; left:0; width:1px; background:#b4bdc9 }
+#ruler b { top:auto; bottom:1px; left:6px; line-height:1.24 }
+#ruler i { border-color:#cdd4df; height:24% }
+#ruler i:nth-of-type(2) { height:40% }
+#ruler .now { color:#bd4619 }
+.slot,.blank { width:calc(var(--bar) - 2px); margin-right:2px; border-radius:6px }
+.slot { background:var(--region); color:white; align-items:flex-start; padding:clamp(6px,1.2dvh,13px) 8px; gap:3px;
+  border:0; position:relative }
+.slot .chord { font-size:clamp(20px,5.8vw,24px); letter-spacing:-.035em; line-height:1.14; font-weight:650 }
+.quality { font-size:.77em; letter-spacing:-.028em; font-weight:550; margin-left:.035em }
+.chord small { display:inline; font-weight:530; font-size:.65em; margin-left:1px }
+.chord:has(small) { white-space:normal; max-width:100%; line-height:1.04 }
+.chord:has(small) small { display:inline-block }
+.voices { color:#cce3ff; height:58%; opacity:.96 }
+.voices i { border-radius:1px; height:clamp(2px,.36dvh,4px) }
+.slot.selected { color:#103d86; background:#d5e7ff; box-shadow:inset 0 0 0 2px #145ac5 }
+.slot.selected .voices { color:#3573ce }
+.slot.playing:not(.selected),.slot.auditioning:not(.selected) { background:#1554c9; box-shadow:none }
+.slot.playing.selected { box-shadow:inset 0 0 0 2px #145ac5 }
+.slot.playing:not(.selected) .voices,.slot.auditioning:not(.selected) .voices { color:white }
+.slot.add { align-items:center; background:#e8edf5; border:0; border-radius:6px }
+.blank { border:0; background:#eceff4 }
+.drumHead { background:#f5f7fa }
+#drumButton { font-size:15px; font-weight:600; gap:7px }
+#drumButton svg:first-child { color:var(--cyan) }
+#grooveName { font-size:13px; font-weight:480; color:var(--secondary); padding-left:10px; margin-left:3px; border-left:1px solid #c9d0da; line-height:1.05 }
+#keepTrial { margin-left:auto; color:var(--blue); font-size:13px; gap:3px }
+#keepTrial svg { width:16px }
+#drumLength { margin-left:auto; font-variant-numeric:tabular-nums; color:var(--secondary) }
+#drumLength:empty { display:none }
+.clip { background:#d9efe9; border:0; gap:1px; padding:clamp(5px,1.1dvh,11px) 3px; border-radius:6px;
+  width:calc(var(--bar) - 2px); margin-right:2px }
+.clip:first-child,.clip:last-child { border-radius:6px }
+.clip i { height:48%; border-radius:1px; background:#c1e2dc }
+.clip i:nth-child(4n+1):not(.hit) { background:#b2d9d1 }
+.clip i.hit { background:#22847e; height:68% }
+.clip i.hit:nth-child(-n+16) { background:#43a49b; height:53% }
+.clip i.hit:nth-child(n+33) { background:#137570 }
+.clip.rest { background:#e8edf2; opacity:.56 }
+.clip.rest i { visibility:hidden }
+#playhead { z-index:3; background:#fa6636; box-shadow:0 0 0 1px #ffffff87 }
+#playhead:before { border:0; width:12px; height:11px; background:inherit; clip-path:polygon(0 0,100% 0,100% 56%,50% 100%,0 56%) }
+
+#monitor { margin:clamp(10px,1.85dvh,18px) calc(-1 * var(--pad)) 0; padding:0 var(--pad) clamp(12px,1.85dvh,18px);
+  background:white; border-top:1px solid var(--line) }
+.monitorHead { height:clamp(46px,var(--usable)*.07,63px) }
+#hearBar { font-size:22px; gap:8px; font-weight:625 }
+#hearBar svg { width:19px }
+#editTones { font-size:13px; font-weight:540 }
+#quickInversion { margin-right:4px }
+.keyboard { border-radius:8px; background:#ced3dc; border-color:#b9c1cd; height:clamp(72px,var(--usable)*.125,117px) }
+.keyboard .natural { box-shadow:inset 0 1px 4px #0a12220b,inset -1px 0 #c4cbd6,inset 0 -3px #e2e6eb; color:#8893a5 }
+.keyboard .accidental { height:59%; border-radius:0 0 3px 3px; background:#242935; box-shadow:inset 0 -4px #0f131b,inset 0 0 0 1px #0c14214f,0 2px 2px #1d253536 }
+.keyboard .natural.held { color:#1250b6; background:#d6e7ff; box-shadow:inset 0 -3px #77a9f7,inset -1px 0 #aac5ed }
+.keyboard .accidental.held { background:#346fd8; box-shadow:inset 0 -3px #194aa0,0 2px 3px #082c6e39 }
+.keyboard .natural.sounding,.keyboard .accidental.sounding { color:white; background:var(--blue); box-shadow:inset 0 -3px #154b96,inset -1px 0 #144998 }
+#suggestions { grid-template-rows:clamp(44px,var(--usable)*.065,56px) minmax(0,1fr); padding-bottom:clamp(10px,var(--usable)*.017,16px); background:white }
+.nextHead h2 { font-size:16px; font-weight:620; letter-spacing:-.02em }
+#nextList { gap:8px }
+#nextList .choice { background:#f1f4f8; border-radius:12px; grid-template-rows:minmax(44px,1fr) clamp(44px,5.7dvh,48px); overflow:hidden }
+#nextList .listen { font-size:clamp(20px,5.7vw,24px); font-weight:630; gap:3px; padding-top:5px; border-radius:0 }
+#nextList .listen.long { font-size:clamp(15px,4.3vw,21px) }
+#nextList .listen svg { width:10px; height:11px; color:#757f91 }
+#nextList .take { border-radius:0; padding-bottom:7px }
+#nextList .take:before { display:none }
+#nextList .take svg { color:#1c64ce; height:29px; width:29px; padding:5px; border-radius:50%; background:#dde9fc }
+#nextList .choice:has(.auditioning) { box-shadow:inset 0 0 0 2px var(--blue); background:var(--soft) }
+#nextList .auditioning { background:none }
+#pair i { height:21px; width:35px }
+#pair i:after { height:17px; width:17px; box-shadow:0 1px 3px #15233929 }
+#previous,#pair { font-weight:520 }
+#refresh { color:var(--secondary) }
+nav button { font-weight:510; color:#323c4e; gap:5px; font-size:11px }
+nav svg { width:23px; height:23px; stroke-width:1.75; color:#263247 }
+#credits { text-align:center; color:var(--secondary); font-size:12px; line-height:1.5; margin:8px auto; max-width:500px }
+#credits summary { cursor:pointer; padding:8px }
+#credits p { margin-block:6px }
+#credits a { color:var(--blue) }
+@media(hover:hover){
+  .slot:not(.add):not(.selected):hover { color:white; filter:brightness(.92) }
+  .slot.selected:not(:disabled):hover { color:#113d77 }
+}
+@media(min-width:700px) {
+  #transport { grid-template-columns:82px 52px auto 52px 52px; justify-content:center; gap:9px }
+  #stopAll,#loop { margin-inline:0; justify-self:center }
+  #meter { font-size:24px }
+  #nextList { gap:12px }
+  .slot { padding-inline:11px }
+  .slot .chord { font-size:25px }
+  .clip { gap:2px; padding-inline:6px }
+  #nextList .choice { grid-template-columns:1fr 48px; grid-template-rows:auto; align-items:stretch; background:#f0f4fa }
+  #nextList .listen,#nextList .take { padding:0 }
+  #nextList .listen { gap:6px }
+  #nextList .take { border-left:1px solid #e2e6ec }
+  #nextList .take svg { background:none; width:33px; height:33px }
+  #app { --suggest:clamp(123px,var(--usable)*.16,143px) }
+  nav button { font-size:14px; gap:10px }
+  #monitor .keyboard { height:clamp(78px,var(--usable)*.144,150px) }
+}
+@media(min-width:960px) {
+  #app { --head:clamp(72px,9dvh,86px); --pad:max(3.8vw,(100vw - 1440px)/2) }
+  #transport { padding:0 }
+  #playAll { width:46px }
+  h1 svg { height:32px; width:32px }
+  #keyButton { padding-right:16px }
+  .tempo { padding-right:4px }
+  .tempo:before { margin-right:10px }
+}
+@container (max-height:730px) {
+  .voices i { height:1.7px }
+  #monitor { margin-top:9px; padding-bottom:10px }
+  #keyboard { height:clamp(74px,11.6cqh,82px) }
+  #monitor .monitorHead { height:44px }
+  .slot { padding:6px }
+}
+@container (max-height:665px) {
+  #app #transport { padding-bottom:4px }
+  #monitor { margin-top:7px; padding-bottom:7px }
+  #arrange { --lane:44px; --ruler:16px }
+  #keyboard { height:74px }
+}
+@container (max-height:640px) {
+  #monitor { margin-top:6px; padding-bottom:0 }
+  #keyboard { display:none }
+}
+@container (max-height:570px){
+  .slot { justify-content:center }
+  .slot .voices { display:none }
+}
+@media(max-width:365px){
+  header { gap:1px }
+  .laneHead button { font-size:13px }
+  #edits button { font-size:12px }
+  #nextList { gap:5px }
+  #trialLabel { display:none }
+  .slot { padding-inline:4px }
+  #nextList .listen { font-size:17px }
+  #previous { margin-right:0 }
+}
+@media(max-height:500px){
+  #app { --head:44px; --transport:48px; --tools:44px; --suggest:98px }
+  #app #transport { padding-bottom:0 }
+  #playAll { width:44px }
+  #suggestions { padding-bottom:6px }
+  #nextList .choice { grid-template-columns:minmax(0,1fr) 40%; grid-template-rows:auto }
+  #nextList .listen,#nextList .take { font-size:14px; padding:0 }
+}
+@media(max-height:500px) and (min-width:650px) {
+  #app { --head:50px; --suggest:90px }
+  #transport { grid-template-columns:54px repeat(4,44px); gap:2px }
+  #arrange { --lane:36px }
+  #meter { font-size:16px; width:50px }
+  #stopAll,#loop { margin:0 }
+  #trialLabel { display:none }
+  #suggestions { grid-template-rows:38px minmax(0,1fr) }
+}
+#arrange { grid-template-rows:var(--lane) minmax(0,1fr) var(--lane) auto }
+#arrange #tracks { grid-template-rows:var(--ruler) minmax(48px,1.52fr) minmax(48px,1fr) }
+#slots { padding-top:3px }
+#drumTrack { padding-top:5px }
+.drumHead { position:static; width:100%; z-index:auto }
+#monitor { margin-top:0 }
+#meter { font-family:ui-rounded,system-ui,sans-serif }
+#meter .colon { margin-inline:2px }
+#drumLength { font-size:12px; font-weight:500; letter-spacing:0 }
+#keyboard .held.sounding { background:#266fde }
+#heard { display:flex; align-items:center; height:clamp(46px,var(--usable)*.07,63px); gap:12px }
+#monitor:has(#heard:not([hidden])) .monitorHead { display:none }
+#heardName { font-weight:640; font-size:22px; letter-spacing:-.025em; overflow-wrap:anywhere; line-height:1.04 }
+#heardNotes { color:#54647a; font-size:13px; white-space:pre; font-weight:500 }
+#heardBar { margin-left:auto; font-size:13px; color:var(--blue); font-weight:550; white-space:nowrap }
+.slot .chord,#nextList .listen { letter-spacing:-.018em }
+.slot .quality,#nextList .quality { letter-spacing:-.015em; font-weight:530; font-size:.74em }
+#nextList .listen svg { margin-left:2px }
+#app h1 { letter-spacing:-.032em }
+@container (max-height:730px){
+  #heard { height:44px }
+}
+@container (max-height:565px){
+  #arrange { --lane:44px }
+  #arrange #tracks { grid-template-rows:16px minmax(47px,1.4fr) minmax(44px,1fr) }
+  #drumTrack { padding-top:3px }
+}
+@container (max-height:535px){
+  #arrange { padding-bottom:0 }
+}
+@media (min-width:960px) and (min-height:680px){
+  #arrange { grid-template-columns:188px minmax(0,1fr); column-gap:18px; grid-template-rows:var(--ruler) minmax(97px,1.52fr) minmax(90px,1fr) auto;
+    padding-top:22px; --ruler:25px; }
+  #arrange>.laneHead { grid-area:2/1; flex-flow:column; justify-content:center; align-items:start; gap:0 }
+  #arrange>.drumHead { grid-area:3/1; border-top:1px solid var(--line) }
+  #timeline { grid-area:1/2/4/3 }
+  #monitor { grid-area:4/1/5/-1; margin-top:22px }
+  #toneSettings,#edits,#keepTrial { margin:0 }
+  #instrumentButton,#drumButton { font-size:17px }
+  #instrumentButton svg:first-child,#drumButton svg:first-child { width:25px; height:25px }
+  #toneSettings { gap:0 }
+  #patternButton { font-size:14px; color:var(--secondary); margin-left:32px }
+  #patternButton svg:first-child { display:none }
+  #trialLabel { display:none }
+  #keepTrial { margin-left:30px }
+  #drumLength { margin:0 0 0 32px; line-height:2; font-size:13px }
+  #drumLength:empty { display:none }
+  #tracks { min-height:0 }
+  #arrange #tracks { grid-template-rows:var(--ruler) minmax(97px,1.52fr) minmax(90px,1fr) }
+  .slot,.blank,.clip { width:calc(var(--bar) - 4px); margin-right:4px; padding-inline:10px }
+  .trial .slot { padding:15px }
+  .trial .slot .chord { font-size:29px }
+  .trial .clip { gap:4px; padding-inline:12px }
+  .trial .clip i { border-radius:2px }
+  #drumTrack { padding-top:7px }
+  .slot .chord { font-size:23px }
+  #drumButton { gap:7px }
+  #drumButton #grooveName { font-size:14px }
+  #patternButton,#drumLength { font-size:14px }
+}
+#sheet .sheetHead { min-height:54px; padding-bottom:4px }
+#sheet .sheetHead h2 { letter-spacing:-.025em; font-weight:620 }
+#dismiss svg { width:27px; height:27px; background:#eef0f4; color:#575f6e; padding:5px; border-radius:50% }
+#sheetBody:has(#soundSheet:not([hidden])) { padding-top:4px }
+#soundSheet h3 { font-size:15px; font-weight:600 }
+#instruments { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+#instruments button { padding:10px 0; align-items:center; gap:4px; background:#f4f6f9 }
+#instruments strong { font-weight:560; font-size:clamp(11px,3.1vw,14px); white-space:nowrap }
+#instruments button svg:first-child { display:block; position:static; stroke:none; width:64px; height:45px }
+#instruments button svg:last-child { top:6px; right:6px; width:14px; height:14px; background:var(--blue); padding:2px; border-radius:50%; color:white }
+#instruments button[aria-pressed=true],#patterns button[aria-pressed=true] { background:var(--soft); color:#1053be }
+#patterns button { min-height:64px; border-radius:8px; background:#f5f7fa; font-weight:520; font-size:12px }
+#patterns button svg { color:#60728b; width:84px }
+#patterns button[aria-pressed=true] svg { color:var(--blue) }
+#soundSheet .line { min-height:50px }
+#soundSheet #soundPreview { padding:0 6px; font-size:14px }
+#soundSheet .line:not(:first-child) { margin-top:8px }
+@media(min-width:700px){
+  #instruments button { padding:13px; min-height:102px }
+  #instruments button svg:first-child { width:84px; height:56px }
+  #patterns button { min-height:78px }
+}
+@media(max-height:730px){
+  #instruments button svg:first-child { width:52px; height:35px }
+  #patterns button { min-height:53px }
+  #instruments button { padding-block:7px }
+  #soundSheet .line { min-height:42px }
+}
+
 </style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:none">
+  <symbol id="art-piano" viewBox="0 0 72 48">
+    <path d="M10 24 24 5c16-7 23 4 33 6q10 2 5 12l-4 5z" fill="#303c51"/>
+    <path d="m15 23 12-15c12-4 18 3 28 6l-1 10Z" fill="#b6c9e2"/>
+    <path d="M27 8v15m5-16v16m6-15v15m6-13v13m6-10v10" stroke="#7289a5"/>
+    <path d="M10 31h49v5H10zm2 6v7h3l1-7m38 0v7h3l1-7" fill="#1e2738"/>
+    <path d="M7 22h55v12H7z" fill="#273145"/>
+    <path d="M10 25h49v7H10z" fill="white"/><path d="M13 25v4m4-4v4m7-4v4m4-4v4m4-4v4m7-4v4m4-4v4m7-4v4m4-4v4" stroke="#192639" stroke-width="2.3"/>
+  </symbol>
+  <symbol id="art-ep" viewBox="0 0 72 48">
+    <path d="m15 30-5 14m47-14 5 14M21 30l2 9m28-9-2 9" stroke="#555f73" stroke-width="2"/>
+    <path d="M6 16q0-9 8-9h44q8 0 8 9v14H6z" fill="#38475f"/>
+    <path d="M7 15h58v6H7z" fill="#a5b1c3"/><circle cx="12" cy="18" r="1.6" fill="#18283f"/><circle cx="17" cy="18" r="1.6" fill="#18283f"/>
+    <path d="M10 22h52v6H10z" fill="white"/>
+    <path d="M13 22v4m4-4v4m7-4v4m4-4v4m4-4v4m7-4v4m4-4v4m7-4v4m4-4v4m4-4v4" stroke="#172332" stroke-width="2"/>
+    <path d="M9 31h54" stroke="#18283f" stroke-width="2"/>
+  </symbol>
+  <symbol id="art-nylon" viewBox="0 0 72 48">
+    <g transform="rotate(-33 36 24)">
+      <path d="M6 24c0-10 9-16 19-11 6 3 14-7 18 5q3 6 0 12c-4 12-12 2-18 5-10 5-19-1-19-11" fill="#d29857" stroke="#794122" stroke-width="1.3"/>
+      <path d="M16 18v12" stroke="#663724" stroke-width="3"/>
+      <circle cx="30" cy="24" r="5.6" fill="#3e2b29" stroke="#f5d196" stroke-width="1.5"/>
+      <path d="M37 21h24v6H37z" fill="#422e2a"/><path d="M60 20h10v8H60z" fill="#8d532d"/>
+      <path d="M16 23h51M16 25h51" stroke="#fff3de" stroke-width=".6"/>
+      <path d="M62 19h6m-6 10h6" stroke="#756558" stroke-width="1.6" stroke-dasharray="1 2"/>
+    </g>
+  </symbol>
+  <symbol id="art-vibes" viewBox="0 0 72 48">
+    <path d="M12 22v20m47-20v20M12 38h47" stroke="#2f4355" stroke-width="2.5"/>
+    <path d="M16 24v11m5-11v10m5-10v10m5-10v8m5-8v7m5-7v6m5-6v6m5-6v5m5-5v5" stroke="#b58449" stroke-width="3"/>
+    <path d="M7 18h58v6H7z" fill="#364459"/><path d="M9 17h54" stroke="#879bb6" stroke-width="6" stroke-dasharray="4 2"/>
+    <path d="m20 13 20-9m-8-1 23 10" stroke="#8c6441" stroke-width="2"/><circle cx="20" cy="12" r="4" fill="#546c91"/><circle cx="55" cy="12" r="4" fill="#546c91"/>
+  </symbol>
+  <symbol id="art-pad" viewBox="0 0 72 48">
+    <rect x="6" y="7" width="60" height="34" rx="3" fill="#344261"/>
+    <path d="M7 9v30m58-30v30" stroke="#986849" stroke-width="3.2"/>
+    <rect x="12" y="11" width="14" height="9" rx="1.5" fill="#93dfd9"/>
+    <path d="m14 16 3-2 3 4 4-3" stroke="#1a555e" stroke-width="1.3"/>
+    <path d="M31 13h29M31 19h29" stroke="#b5c3d8" stroke-width="3.5" stroke-dasharray=".1 6.6"/>
+    <path d="M12 24h48v13H12z" fill="#f9fafc"/>
+    <path d="M16 24v8m5-8v8m8-8v8m5-8v8m5-8v8m9-8v8m5-8v8" stroke="#182433" stroke-width="3" stroke-linecap="butt"/>
+  </symbol>
+  <symbol id="art-strings" viewBox="0 0 72 48">
+    <g transform="rotate(-35 36 24)">
+      <path d="M7 24Q8 12 21 12l4 3q3 6 8 0l3-1q10 1 10 10t-10 10l-3-1q-5-6-8 0l-4 3Q8 36 7 24" fill="#b76333" stroke="#783f25" stroke-width="1.3"/>
+      <path d="M10 21h9l4 3-4 3h-9zM35 22h27v4H35z" fill="#422e28"/>
+      <path d="M57 20h8m-8 8h8" stroke="#713f23" stroke-width="3" stroke-dasharray="1 4"/>
+      <path d="M14 24h49" stroke="#f7d597" stroke-width="1.3"/>
+      <path d="m25 19 7 1m-7 9 7-1" stroke="#6c3925" stroke-width="1.6"/>
+    </g>
+    <path d="M17 4 55 44" stroke="#7d513e" stroke-width="2"/><path d="M16 7 51 44" stroke="#cfb699" stroke-width="1"/>
+  </symbol>
   <symbol id="pencil" viewBox="0 0 24 24"><path d="m4 15 12-12q1-1 2 0l3 3q1 1 0 2L9 20l-6 1zM13 6l5 5"/></symbol>
   <symbol id="speaker" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 8h4l5-4q2-2 2 1v14q0 3-2 1l-5-4H2z"/><path d="M16 8q3 4 0 8m3-11q6 7 0 14"/></symbol>
   <symbol id="notes" viewBox="0 0 24 24"><path stroke-width="2.6" d="M3 17h5m-5-5h5m-5-5h5m4 10h2m-2-5h2m-2-5h2m4 10h3m-3-5h3m-3-5h3"/></symbol>
   <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 5 5L20 6" stroke-width="2.5"/></symbol>
   <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14" stroke-width="2.2"/></symbol>
-  <symbol id="wave" viewBox="0 0 32 32"><path stroke-width="4" d="M4 13v6M10 6v20M16 11v10M22 4v24M28 13v6"/></symbol>
+  <symbol id="wave" viewBox="0 0 32 32">
+    <g stroke="currentColor" stroke-width="4.1" stroke-linecap="round">
+      <path d="M4 14v9M10 6v20M16 11v10M22 6v20M28 9v9"/>
+    </g>
+  </symbol>
+  <symbol id="ideas" viewBox="0 0 24 24"><path d="M3 12h3l3-7 4 14 2.5-7H21"/><path d="M18 2v6m-3-3h6"/></symbol>
+  <symbol id="cycle" viewBox="0 0 24 24"><path d="M19.6 9A8.4 8.4 0 0 0 5.3 6.5L3 9m1.4 6a8.4 8.4 0 0 0 14.3 2.5L21 15M3 4v5h5m8 6h5v5"/></symbol>
   <symbol id="dots" viewBox="0 0 24 24"><path d="M5 12h.1m6.9 0h.1m6.9 0h.1" stroke-width="4"/></symbol>
   <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" stroke-width="2.5"/></symbol>
   <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.8Q6 2 8.5 3.5l13 7.3q2 1.2 0 2.4l-13 7.3Q6 22 6 19.2Z" fill="currentColor" stroke="none"/></symbol>
@@ -503,19 +750,19 @@ select {
     <button class="icon" id="stopAll" aria-label="停止" title="停止"><svg><use href="#stop"/></svg></button>
     <div id="meter" aria-label="小節と拍">
       <div id="previewLabel" hidden>試聴中</div>
-      <div id="counter"><span id="barNum">01</span><span class="colon">:</span><span id="beatNum">1</span></div>
+      <div id="counter"><span id="barNum">01</span><span class="colon">.</span><span id="beatNum">1</span></div>
       <div id="beats" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     </div>
     <button class="toggle icon" id="loop" aria-pressed="true" aria-label="ループ" title="ループ"><svg><use href="#repeat"/></svg></button>
-    <button class="toggle" id="drumEnabled" aria-pressed="true" aria-label="ドラム" title="ドラムのオン・オフ"><svg><use href="#drum"/></svg><span>ドラム</span></button>
+    <button class="toggle icon" id="drumEnabled" aria-pressed="true" aria-label="ドラム" title="ドラムのオン・オフ"><svg><use href="#drum"/></svg><span>ドラム</span></button>
   </section>
 
   <section id="arrange" aria-label="タイムライン">
     <div class="laneHead">
       <button class="trackTitle" data-sheet="soundSheet" id="instrumentButton" aria-label="コードの音色"><svg><use href="#keys"/></svg><span id="instrumentName"></span><svg class="chevron"><use href="#down"/></svg></button>
       <button id="miniEdit" data-sheet="toneSheet"><svg><use href="#pencil"/></svg>音を編集</button>
+      <span id="trialLabel" hidden>提案</span>
       <div id="toneSettings">
-        <span id="count"></span>
         <button id="patternButton" data-sheet="soundSheet" aria-label="演奏パターン"><svg><use href="#notes"/></svg><span id="patternName"></span><svg class="chevron"><use href="#down"/></svg></button>
       </div>
       <div id="edits" hidden>
@@ -528,19 +775,23 @@ select {
       <div id="tracks">
         <div id="ruler" aria-hidden="true"></div>
         <div id="slots"></div>
-        <div class="laneHead drumHead">
-          <h2><svg><use href="#drum"/></svg>Drums</h2>
-          <button data-sheet="drumSheet" aria-label="ドラムパターンを変更"><span id="grooveName"></span><svg class="chevron"><use href="#down"/></svg></button>
-        </div>
         <button id="drumTrack" data-sheet="drumSheet" aria-label="ドラムのステップを編集"></button>
         <div id="playhead" hidden></div>
       </div>
+    </div>
+    <div class="laneHead drumHead">
+      <button id="drumButton" data-sheet="drumSheet" aria-label="ドラムパターンを変更"><svg><use href="#drum"/></svg>Drums<span id="grooveName"></span><svg class="chevron"><use href="#down"/></svg></button>
+      <button id="keepTrial" hidden><svg><use href="#plus"/></svg>4小節を使う</button>
+      <span id="drumLength"></span>
     </div>
     <div id="monitor">
       <div class="monitorHead">
         <button id="hearBar" aria-label="コードを試聴"><svg><use href="#speaker"/></svg><span id="currentName"></span></button>
         <select id="quickInversion" aria-label="転回形を変更"></select>
         <button id="editTones" data-sheet="toneSheet"><svg><use href="#pencil"/></svg>音を編集</button>
+      </div>
+      <div id="heard" hidden>
+        <span id="heardName"></span><span id="heardNotes"></span><span id="heardBar"></span>
       </div>
       <div id="keyboard" class="keyboard" role="group" aria-label="鍵盤で単音を試聴"></div>
     </div>
@@ -551,13 +802,13 @@ select {
       <h2 id="nextTitle">最初のコード</h2>
       <button id="previous" hidden><svg><use href="#play"/></svg>前のコード</button>
       <button id="pair" aria-pressed="true" aria-label="前のコードとつなげて試聴" hidden>連続<i></i></button>
-      <button id="refresh" class="icon" title="ほかの候補" aria-label="ほかの候補"><svg><use href="#refresh"/></svg></button>
+      <button id="refresh" class="icon" title="ほかの候補" aria-label="ほかの候補"><svg><use href="#cycle"/></svg></button>
     </div>
     <div id="nextList"></div>
   </section>
   <nav aria-label="制作ツール">
     <button data-sheet="librarySheet"><svg><use href="#magnifier"/></svg>コードを探す</button>
-    <button data-sheet="ideasSheet"><svg><use href="#bulb"/></svg>進行アイデア</button>
+    <button data-sheet="ideasSheet"><svg><use href="#ideas"/></svg>進行アイデア</button>
     <button data-sheet="drumSheet"><svg><use href="#grid"/></svg>ドラム編集</button>
   </nav>
 </main>
@@ -636,7 +887,14 @@ select {
       <button id="exportMIDI"><svg><use href="#music"/></svg>MIDIを書き出す<small>.mid</small></button>
       <button id="clear"><svg><use href="#trash"/></svg>進行を全消去</button>
       <p class="shortcuts">Space　再生 / 一時停止　　← →　小節選択　　Delete　削除</p>
-      <p class="version">Harmonic 3.1</p>
+      <p class="version">Harmonic 3.2</p>
+      <details id="credits"><summary>音源クレジット</summary>
+        <p>Tine EP samples adapted from <a href="https://github.com/sfzinstruments/jlearman.jRhodes3d">jRhodes3d</a> by Jeff Learman (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Trimmed, retuned, level-matched and re-encoded.</p>
+        <p>Grand Piano &amp; Vibraphone · <a href="https://github.com/sgossner/VCSL">VCSL</a> / Strings · <a href="https://versilian-studios.com/vsco-community/">VSCO 2 CE</a> by Versilian Studios</p>
+        <p><a href="https://freepats.zenvoid.org/Guitar/acoustic-guitar.html">Spanish classical guitar</a> by Roberto / <a href="https://freepats.zenvoid.org/ElectricGuitar/clean-electric-bass.html">Finger Bass YR</a> by Andrea Biasior · FreePats</p>
+        <p><a href="https://audizer.com/free-drum-kits/gogodze-seventies/">Gogodze Seventies</a> · Gogodze Phu Vol II by Karoryfer Samples, mixed by Intuzu</p>
+        <p>Tine EP 以外の録音素材は <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>。Analog Pad は合成音です。</p>
+      </details>
     </section>
   </div>
 </dialog>
@@ -697,7 +955,7 @@ select {
   const pitches = c => new Set(c.notes?c.notes.map(pc):QUAL[c.q].notes.map(p=>pc(c.root+p)));
   const rootDistance = (a,b) => Math.min(pc(a-b),pc(b-a));
   const ckey = c => `${compactName(c)}:${c.inv||0}`;
-  let state = { loop:true,key:0,mode:'major',tempo:92,instrument:'piano',pattern:'hold',style:'resolve',surprise:45,filter:'diatonic',search:'',displayLimit:48,seed:chord(0,'maj7'),selectedLibrary:null,sequence:[],editing:-1,drumEnabled:true,drumGroove:'lofi',lastGroove:'lofi',drumVolume:60,swing:20,customDrums:null };
+  let state = { loop:true,key:0,mode:'major',tempo:92,instrument:'piano',pattern:'pulse',style:'resolve',surprise:45,filter:'diatonic',search:'',displayLimit:48,seed:chord(0,'maj7'),selectedLibrary:null,sequence:[],editing:-1,drumEnabled:true,drumGroove:'lofi',lastGroove:'lofi',drumVolume:60,swing:20,customDrums:null };
   let history=[];
 
   // Keep the 2.x project format and local storage key. Loop is optional on import.
@@ -1182,12 +1440,15 @@ select {
         tones.forEach((note,i)=>{
           const start=offset+i*strum;
           const d=Math.max(1,end-start);
-          if(start<BAR)chords.push({note,t:base+start,d:Math.min(BAR-start,d),vel:velocity-(strum?i*2:0)});
+          // Bring out the top line, soften inner voices. Keep accents reproducible in MIDI.
+          const weight=tones.length===1?0:note===notes[hi]?5:note===notes[0]?-1:-7;
+          const touch=Math.round(2*Math.sin(note*3.1+bar*1.37+step*.95));
+          if(start<BAR)chords.push({note,t:base+start,d:Math.min(BAR-start,d),vel:velocity+weight+touch-(strum?i*2:0)});
         });
       };
       switch(pattern){
         case 'pulse':
-          for(const step of [0,3,6,10,13])hit(step,.52,step?70:83);
+          for(const [step,len,vel] of [[0,.64,79],[3,.41,61],[6,.87,73],[10,.5,71],[13,.55,65]])hit(step,len,vel);
           break;
         case 'arp':{
           const order=hi>=4?[0,1,2,3,hi,hi-1,2,1]:[0,1,2,1,3,2,1,2];
@@ -1220,9 +1481,9 @@ select {
             hit(step,.237,[82,62,72,66][step%4],[notes[n]]);
           }
           break;
-        default:hit(0,3.72,76);
+        default:hit(0,3.87,76);
       }
-      bass.push({t:base,d:Math.round(BAR*.85),note:bassNote(c),vel:72});
+      bass.push({t:base,d:Math.round(BAR*.85),note:bassNote(c),vel:bar%2?69:73});
     }
     // Avoid overlapping repetitions even in edited voicings with few distinct notes.
     const last=new Map();
@@ -1258,7 +1519,9 @@ select {
         const pushed=(step%4===2?state.swing/100*120:0);
         const human=voice==='hat' && step!==0?Math.sin((bar*16+step+3)*2.1)*3:0;
         const tick=Math.max(0,Math.round(bar*BAR+step*(TICK/4)+pushed+human));
-        const vel=voice==='kick'?(step===0?105:85):voice==='snare'?(step===4||step===12?104:76):(step%4===2?68:52);
+        const backbeat=step===4||step===12||(step===8&&state.drumGroove==='half');
+        const vel=voice==='kick'?(step===0?105:step%4?81:94):voice==='snare'?(backbeat?(step===12?100:105):76):
+          (step%4===2?68:52)+Math.round(4*Math.sin(bar*1.7+step));
         events.push({t:tick,d:voice==='hat'?55:voice==='kick'?115:95,note:DRUM_NOTES[voice],vel,voice,step});
       }
     }
@@ -1287,9 +1550,16 @@ select {
         }
       };
       compressor=audio.createDynamicsCompressor();
-      compressor.threshold.value=-20;compressor.knee.value=25;compressor.ratio.value=3.2;compressor.attack.value=.008;compressor.release.value=.22;
-      const output=audio.createGain();output.gain.value=.84;
-      compressor.connect(output);output.connect(audio.destination);
+      compressor.threshold.value=-15;compressor.knee.value=12;compressor.ratio.value=3.4;
+      compressor.attack.value=.004;compressor.release.value=.17;
+      const output=audio.createGain();output.gain.value=.96;
+      // Gentle soft knee for worst-case stacked transients. Unity up to -4 dB.
+      const limiter=audio.createWaveShaper();
+      limiter.curve=Float32Array.from({length:2049},(_,i)=>{
+        const x=i/1024-1, over=Math.max(0,Math.abs(x)-.63);
+        return over===0?x:Math.sign(x)*(.63+.33*Math.tanh(over/.33));
+      });
+      compressor.connect(limiter);limiter.connect(output);output.connect(audio.destination);
       noiseBuffer=audio.createBuffer(1,Math.floor(audio.sampleRate),audio.sampleRate);
       const data=noiseBuffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
     }
@@ -1307,6 +1577,168 @@ select {
     pad:    {name:'Analog Pad',  label:'左右に広がる緩やかなうねり',program:89},
     strings:{name:'Strings',     label:'弓の立ち上がりとビブラート',program:48}
   };
+  // Each MP3 is a bank of isolated notes. Equal length slots, with a 40 ms
+  // guard either side, allow one request/decoder per instrument on iPhone.
+  const banks={
+    piano:  {slot:5,keys:[40,44,48,52,54,56,58,60,62,64,66,68,70,72,74,76,80,84,88],gain:4.1,tail:.52},
+    felt:   {slot:4,keys:[48,52,56,60,64,68,72,76,80,84],gain:4.0,tail:.48},
+    ep:     {slot:4,keys:[50,55,59,62,65,71,76,81,86],gain:3.25,tail:.46},
+    nylon:  {slot:4,keys:[50,54,58,62,66,69,73,77,81,84],gain:3.95,tail:.39},
+    vibes:  {slot:4,keys:[60,64,67,71,74,77,81,84,88],gain:2.95,tail:.71},
+    strings:{slot:5,keys:[48,52,55,59,62,66,69,72,76,79,83,86],gain:2.9,tail:.55},
+    bass:   {slot:4,keys:[29,32,36,39],gain:2.9,tail:.17},
+    kit:    {slot:1,keys:['kick','kick2','snare','snare2','hat','hat2','tight','tight2','loose','stick']}
+  };
+  const files=new Map(), loading=new Map(), decoded=new Map();
+  let decoder;
+  function fetchBank(id){
+    if(!files.has(id)){
+      const file=fetch('sounds/'+id+'.mp3').then(response=>{
+        if(!response.ok)throw Error('Sound bank '+id);
+        return response.arrayBuffer();
+      }).catch(()=>{files.delete(id);return null;});
+      files.set(id,file);
+    }
+    return files.get(id);
+  }
+  function prepareBank(id){
+    if(decoded.has(id))return Promise.resolve(decoded.get(id));
+    if(!loading.has(id)){
+      const job=fetchBank(id).then(async bytes=>{
+        if(!bytes)return;
+        // Offline decoding doesn't need to start an audio output or consume the tap.
+        decoder??=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(2,1,44100);
+        const buffer=await decoder.decodeAudioData(bytes.slice(0));
+        const {slot,keys}=banks[id];
+        if(Math.abs(buffer.duration-slot*keys.length)>.1)return;
+        // Some WebKit MP3 decoders retain the encoder's leading padding.
+        const offset=buffer.duration>slot*keys.length+.018?1105/44100:0;
+        const sample={buffer,offset};
+        decoded.set(id,sample);
+        // Keep the rhythm section and current instrument, discard old PCM.
+        for(const key of decoded.keys()){
+          if(![state.instrument,'bass','kit'].includes(key) && !(key==='felt'&&state.instrument==='piano'))decoded.delete(key);
+        }
+        return sample;
+      }).catch(()=>null).finally(()=>loading.delete(id));
+      loading.set(id,job);
+    }
+    return loading.get(id);
+  }
+  function prepareSounds(){
+    if(location.protocol==='file:')return;
+    const key=state.instrument;
+    if(key!=='pad')prepareBank(key).then(()=>{
+      if(key==='piano'&&state.instrument===key)prepareBank('felt');
+    });
+    prepareBank('bass');
+    prepareBank('kit');
+  }
+  function beginWhenReady(p){
+    // Tap still resumes AudioContext synchronously. Never start half a chord,
+    // or resume a stale audition if the user changes their mind during a fetch.
+    const key=state.instrument;
+    const required=[key!=='pad'&&key,p.notes.some(ev=>ev.bass)&&'bass',p.withDrums&&state.drumEnabled&&'kit'].filter(Boolean);
+    const start=()=>{
+      if(playback!==p || !p.waiting)return;
+      clearTimeout(p.waitTimer);
+      p.waiting=false;
+      p.origin=audio.currentTime+.022-p.offset*p.seconds;
+      const fallback=required.some(id=>!decoded.has(id));
+      $('transport').dataset.sound=fallback?'fallback':key==='pad'?'synth':'samples';
+      $('app').removeAttribute('aria-busy');
+      if(fallback)notify('音源の準備ができるまで内蔵シンセで再生します');
+      p.timer=setInterval(()=>schedule(p),25);
+      schedule(p);
+    };
+    p.waiting=true;
+    if(location.protocol==='file:'||required.every(id=>decoded.has(id))){start();return;}
+    $('app').setAttribute('aria-busy','true');
+    p.waitTimer=setTimeout(start,1200);
+    Promise.all(required.map(prepareBank)).then(start);
+  }
+
+  function sampleVoice(ctx,key,midi,start,duration,level,velocity,pan,bus){
+    if(key==='piano'&&velocity<=67&&decoded.has('felt'))key='felt';
+    const file=decoded.get(key);
+    if(!file)return false;
+    const {slot,keys,gain,tail}=banks[key];
+    const root=keys.reduce((near,n)=>Math.abs(n-midi)<Math.abs(near-midi)?n:near);
+    const rate=2**((midi-root)/12);
+    const src=ctx.createBufferSource(),env=ctx.createGain();
+    src.buffer=file.buffer;
+    src.playbackRate.value=rate;
+    // Stop before the next sample even for octave-shifted, very long notes.
+    const offset=slot*keys.indexOf(root)+file.offset+.039;
+    const length=(slot-.081)/rate;
+    const gate=Math.min(duration,length-.01);
+    const release=Math.min(length-gate,tail,Math.max(.125,gate*1.28));
+    const end=start+gate+release;
+    const peak=level*gain;
+    const attack=Math.min(gate*.31,key==='strings'?.075:key==='bass'?.003:.0016);
+    env.gain.setValueAtTime(0,start);
+    env.gain.linearRampToValueAtTime(peak,start+attack);
+    env.gain.setValueAtTime(peak,start+gate);
+    env.gain.exponentialRampToValueAtTime(peak*.002,end);
+    env.gain.linearRampToValueAtTime(0,end+.003);
+    let out=src;
+    if(key!=='strings'&&key!=='vibes'){
+      // Softer keystrokes have fewer high partials. Brighten the leading
+      // edge of plucked notes, letting the natural body ring afterwards.
+      const tone=ctx.createBiquadFilter();
+      const cutoff=key==='bass'?2200:key==='ep'?6300:Math.min(14200,7100*2**((velocity-69)/24));
+      tone.Q.value=-4;
+      tone.frequency.setValueAtTime(cutoff,start);
+      tone.frequency.setTargetAtTime(cutoff*.62,start+.02,.15);
+      src.connect(tone);out=tone;
+    }
+    out.connect(env);
+    if(key==='bass')env.connect(bus);
+    else routeVoice(ctx,env,pan,bus);
+    src.start(start,offset);
+    src.stop(end+.004);
+    trackSource(src,start);
+    return true;
+  }
+  function sampleDrum(ctx,ev,start){
+    const file=decoded.get('kit');
+    if(!file)return false;
+    const style=state.drumGroove==='custom'?state.lastGroove:state.drumGroove;
+    const {step,voice,vel}=ev;
+    const accent=step%4===2;
+    let key,level,rate=1;
+    if(voice==='kick'){
+      key=vel>90?'kick':'kick2';level=.8*vel/105;
+      rate=style==='house'?1.07:style==='lofi'?.94:1;
+    }else if(voice==='snare'){
+      key=style==='lofi'?'stick':vel>88?'snare':'snare2';
+      level=(key==='stick'?.59:.65)*vel/104;
+      rate=style==='half'?.86:style==='break'?1.06:1;
+    }else{
+      const open=accent && (style==='house'||(step===14&&style==='pop'));
+      key=open?'loose':accent?(style==='break'?'hat2':'hat'):(step%8?'tight2':'tight');
+      level=(open?.246:accent?.18:.24)*vel/68;
+      rate=(style==='lofi'?.91:1)+.012*Math.sin(ev.t);
+    }
+    const src=ctx.createBufferSource(),env=ctx.createGain();
+    src.buffer=file.buffer;
+    src.playbackRate.value=rate;
+    const length=Math.min(.91/rate,voice==='hat'?Math.min(.49,30/state.tempo):voice==='kick'?.61:.79);
+    env.gain.setValueAtTime(level,start);
+    env.gain.setValueAtTime(level,start+length*.64);
+    env.gain.exponentialRampToValueAtTime(.00001,start+length);
+    if(style==='lofi'&&voice!=='kick'){
+      const filter=ctx.createBiquadFilter();
+      filter.frequency.value=voice==='hat'?8200:5800;
+      filter.Q.value=-5;
+      src.connect(filter);filter.connect(env);
+    }else src.connect(env);
+    env.connect(drumBus);
+    src.start(start,banks.kit.keys.indexOf(key)+file.offset+.039);
+    src.stop(start+length);trackSource(src,start);
+    return true;
+  }
+
   // Separate the short-lived upper partials from the sustained body. Native
   // PeriodicWave handles band-limiting, with just one wavetable per spectrum.
   const spectra={
@@ -1340,6 +1772,19 @@ select {
     // Short, filtered early reflections. No feedback and no residual signal
     // after the transport fades its bus when stopping or changing auditions.
     const dry=ctx.createGain(), walls=ctx.createBiquadFilter();
+    if(state.instrument==='ep'||state.instrument==='pad'){
+      // A quiet stereo chorus return around the original, in-tune attack.
+      const lfo=ctx.createOscillator();
+      lfo.frequency.value=state.instrument==='pad'?.29:.74;
+      for(const side of [-1,1]){
+        const tap=ctx.createDelay(.04),width=ctx.createGain(),mix=ctx.createGain();
+        tap.delayTime.value=.017+side*.004;
+        width.gain.value=side*.0013;mix.gain.value=.19;
+        lfo.connect(width);width.connect(tap.delayTime);
+        dry.connect(tap);tap.connect(mix);routeVoice(ctx,mix,side,bus);
+      }
+      lfo.start();trackSource(lfo,ctx.currentTime);
+    }
     walls.frequency.value=3800;walls.Q.value=-3;
     dry.connect(bus);dry.connect(walls);
     for(const [time,side,level] of [[.017,-.6,.12],[.029,.65,.1],[.047,-.24,.063]]){
@@ -1350,13 +1795,13 @@ select {
     // A damped stereo room, synthesized once per context. Keep the return upstream
     // of the session fader so stopping also mutes the reverberation immediately.
     if(!spaces.has(ctx)){
-      const rate=ctx.sampleRate, impulse=ctx.createBuffer(2,Math.floor(rate*.64),rate);
+      const rate=ctx.sampleRate, impulse=ctx.createBuffer(2,Math.floor(rate*1.08),rate);
       for(let ch=0;ch<2;ch++){
         const samples=impulse.getChannelData(ch);
         let seed=7543+ch*3241;
         for(let i=Math.floor(.021*rate);i<samples.length;i++){
           seed=(Math.imul(seed,1664525)+1013904223)>>>0;
-          samples[i]=((seed/2147483648)-1)*.009*Math.exp(-10*i/rate);
+          samples[i]=((seed/2147483648)-1)*.0065*Math.exp(-6.7*i/rate);
         }
       }
       spaces.set(ctx,impulse);
@@ -1377,6 +1822,7 @@ select {
     const damping=2**((62-midi)/34);
     const spread=Math.max(-.28,Math.min(.28,(midi-64)*.014));
     const bus=bass?musicBus:instrumentRoom(ctx,musicBus);
+    if(sampleVoice(ctx,key,midi,start,duration,level,velocity,spread,bus))return;
     function sound(osc,end){
       osc.start(start);osc.stop(end+.005);trackSource(osc,start);
     }
@@ -1439,9 +1885,11 @@ select {
         if(4*hz<ctx.sampleRate*.46)layer('sine',4.012,.36*force,.195*damping,{attack:.002});
         break;
       case 'pad':{
-        const left=layer('warm',.996,.63,14,{attack:.19,release:.49,pan:-.67});
-        const right=layer('warm',1.003,.62,14,{attack:.23,release:.49,pan:.67});
-        layer('sine',1,.38,14,{attack:.07,release:.48});
+        const left=layer('warm',.996,.47,14,{attack:.19,release:.72,pan:-.67});
+        const right=layer('warm',1.003,.47,14,{attack:.23,release:.74,pan:.67});
+        layer('sine',1,.4,14,{attack:.07,release:.48});
+        layer('warm',1.001,.14,1.3,{attack:.32,release:.5,pan:.28});
+        layer('sine',2.002,.17,1.8,{attack:.48,release:.6,pan:-.48});
         vibrato([left,right],.62,2.8);
         break;
       }
@@ -1470,7 +1918,9 @@ select {
     src.start(start);src.stop(start+dur+.02);trackSource(src,start);
   }
   function startDrum(ev,start){
-    if(!audio)return;const ctx=audio,volume=ev.vel/110;
+    if(!audio)return;
+    if(sampleDrum(audio,ev,start))return;
+    const ctx=audio,volume=ev.vel/110;
     if(ev.voice==='kick'){
       const osc=ctx.createOscillator(),env=ctx.createGain();osc.type='sine';
       osc.frequency.setValueAtTime(142,start);
@@ -1493,6 +1943,7 @@ select {
   // Absolute ticks continue through loop boundaries. Only the event lookup
   // and playhead wrap around, so the timer never sets the musical tempo.
   function playbackTick(p){
+    if(p.waiting)return p.offset;
     return Math.max(p.offset,(audio.currentTime-p.origin)/p.seconds);
   }
   function collectBars(p){
@@ -1501,7 +1952,7 @@ select {
     if(p.withDrums)for(const ev of makeDrumEvents(p.count))p.bars[Math.floor(ev.t/BAR)].push(ev);
   }
   function schedule(p){
-    if(playback!==p)return;
+    if(playback!==p||p.waiting)return;
     const now=audio.currentTime, tick=playbackTick(p);
     if(tick>=p.end){isPreviewing ? endPreview() : stopAudio();return;}
     const until=Math.min(p.end,(now+.14-p.origin)/p.seconds);
@@ -1556,13 +2007,15 @@ select {
     const p=playback;
     if(!p)return;
     clearInterval(p.timer);cancelAnimationFrame(p.frame);clearTimeout(p.unlockTimer);
+    clearTimeout(p.waitTimer);
+    $('app').removeAttribute('aria-busy');
     const now=audio.currentTime;
     musicBus.gain.setTargetAtTime(0,now,.003);
     drumBus.gain.setTargetAtTime(0,now,.003);
     for(const [node,start] of sources)node.stop(start>now ? now : now+.016);
     sources.clear();
     p.button?.classList.remove('auditioning');
-    if(p.lead){
+    if(p.lead || p.monitored || !$('heard').hidden){
       $('previous').classList.remove('reference');
       renderMonitor();
     }
@@ -1585,10 +2038,14 @@ select {
     drawPosition(pausedTick/BAR);
     transportChanged();
   }
+  function starter(){
+    const seed=state.seed;
+    const path=makePhrases(seed)[0].notes;
+    return path.map((c,i)=>i && !c.q?chord(c.root,'maj7'):i && c.q==='m'?chord(c.root,'m7'):c);
+  }
   function togglePlay(){
     if(isPlaying)pauseAudio();
-    else if(state.sequence.length)playChords(state.sequence,true);
-    else notify('コードを追加してください');
+    else playChords(state.sequence.length?state.sequence:starter(),true);
   }
   function playChords(seq,animate=false,button=null,options={}){
     if(!seq.length)return;
@@ -1632,9 +2089,13 @@ select {
       p.unlockTimer=setTimeout(blocked,2000);
     }
     collectBars(p);
-    p.timer=setInterval(()=>schedule(p),25);
-    schedule(p);
-    if(animate)animatePlayback(p);
+    beginWhenReady(p);
+    if(animate){currentStep=-1;animatePlayback(p);}
+    else if(!lead && !options.note && seq.length===1 && !sheet.open){
+      p.monitored=true;
+      if(name(seq[0])!==name(focusChord()))showHeard(seq[0],upperNotes(seq[0]),'試聴中');
+      else renderMonitor();
+    }
     else if(lead){
       const listen=()=>{
         if(playback!==p)return;
@@ -1643,7 +2104,7 @@ select {
           p.heard=index;
           $('previewLabel').textContent=index?'候補':'前のコード';
           $('previous').classList.toggle('reference',index===0);
-          drawKeys($('keyboard'),upperNotes(seq[index],index?upperNotes(seq[0]):null),seq[index]);
+          showHeard(seq[index],upperNotes(seq[index],index?upperNotes(seq[0]):null),index?'候補':'前のコード');
         }
         p.frame=requestAnimationFrame(listen);
       };
@@ -1740,7 +2201,7 @@ select {
   }
   function renderSelection(){
     $('toneSettings').hidden=!atEnd();
-    $('count').textContent=`${state.sequence.length} 小節`;
+    $('drumLength').textContent=state.sequence.length?state.sequence.length+' 小節':'';
     $('edits').hidden=atEnd();
     $('insert').disabled=state.sequence.length===64;
     $('insert').innerHTML=inserting?icon('swap')+'差し替え':icon('plus')+'後に挿入';
@@ -1759,9 +2220,8 @@ select {
   function resizeTracks(){
     const old=barWidth, left=timeline.scrollLeft;
     width=timeline.clientWidth;
-    capacity=wide.matches?Math.max(5,Math.floor((width-48)/124)):4;
-    barWidth=(width-(state.sequence.length>=capacity?48:0))/capacity;
-    $('arrange').style.setProperty('--view',width+'px');
+    capacity=wide.matches&&state.sequence.length?Math.max(5,Math.floor((width-48)/128)):4;
+    barWidth=(width-(state.sequence.length>=capacity&&state.sequence.length!==64?48:0))/capacity;
     $('arrange').style.setProperty('--bar',barWidth+'px');
     renderTimeline();
     if(old)timeline.scrollLeft=left/old*barWidth;
@@ -1779,8 +2239,16 @@ select {
     }
     return clips;
   }
+  function typeChord(label){
+    const parts=label.match(/^([A-G][b#]?)([^/ ]{1,7})$/);
+    return parts?`${parts[1]}<span class="quality">${parts[2]}</span>`:label;
+  }
   function renderTimeline(){
-    const seq=state.sequence, n=seq.length, count=Math.max(n,capacity);
+    const trial=!state.sequence.length, seq=trial?starter():state.sequence;
+    const n=seq.length, count=Math.max(n,capacity);
+    $('arrange').classList.toggle('trial',trial);
+    $('keepTrial').hidden=!trial;
+    $('trialLabel').hidden=!trial;
     const addWidth=n<capacity?barWidth-4:48;
     $('arrange').style.setProperty('--add',addWidth+'px');
     $('ruler').innerHTML=Array.from({length:count},(_,i)=>
@@ -1789,20 +2257,19 @@ select {
     const blocks=seq.map((c,i)=>{
       const bass=slash(c)?`<small>${slash(c)}</small>`:'';
       const label=compactName(c);
-      return `<button class="slot" data-slot="${i}" aria-label="${i+1}小節目 ${name(c)}" title="${name(c)}">
-        <span class="chord ${label.length>=9?'extended':label.length>=7?'extra':label.length>=6?'long':''}">${label}${bass}</span>
+      return `<button class="slot" ${trial?'data-trial':'data-slot'}="${i}" aria-label="${trial?'提案を試聴 ':''}${i+1}小節目 ${name(c)}" title="${name(c)}">
+        <span class="chord ${label.length>=9?'extended':label.length>=7?'extra':label.length>=6?'long':''}">${typeChord(label)}${bass}</span>
         <span class="voices" aria-hidden="true">${marks[i].join('')}</span></button>`;
     }).join('');
-    const add=`<button class="slot add ${n?'':'first'}" data-slot="-1" aria-label="末尾にコードを追加">
-      ${icon('plus')}${n?'':'最初のコードを追加'}</button>`;
-    const blanks=n?Math.max(0,capacity-n-1):0;
-    $('slots').innerHTML=blocks+(n===64?'':add)+'<span class="blank"></span>'.repeat(blanks);
+    const add=`<button class="slot add" data-slot="-1" aria-label="末尾にコードを追加">${icon('plus')}</button>`;
+    const blanks=Math.max(0,capacity-n-Number(!trial));
+    $('slots').innerHTML=blocks+(trial||n===64?'':add)+'<span class="blank"></span>'.repeat(blanks);
     renderSelection();
     renderDrumTrack();
     if(drawn>=0)drawPosition(drawn);
   }
   function renderDrumTrack(){
-    const pat=drumPattern(), n=state.sequence.length;
+    const pat=drumPattern(), n=state.sequence.length||4;
     const marks=['hat','snare','kick'].flatMap(k=>pat[k].map(on=>on?'<i class="hit"></i>':'<i></i>')).join('');
     $('drumTrack').innerHTML=Array.from({length:Math.max(n,capacity)},(_,i)=>
       `<span class="clip ${n && i>=n?'rest':''}">${marks}</span>`).join('');
@@ -1829,8 +2296,20 @@ select {
     if(moved || step!==currentStep){
       const events=bar>=0 && playback?playback.bars[bar]||[]:[];
       const tick=(bar*16+step+.5)*TICK/4;
+      if(bar>=0 && playback?.seq[bar] && atEnd()){
+        const region=playback.seq[bar];
+        const notes=events.filter(e=>!e.voice&&!e.bass);
+        const pitches=[...new Set(notes.map(e=>e.note))].sort((a,b)=>a-b);
+        const signature=pitches.join(',');
+        if(moved||$('keyboard').dataset.playing!==signature){
+          showHeard(region,pitches,`${bar+1} 小節目`);
+          $('keyboard').dataset.playing=signature;
+        }
+      }else if($('keyboard').dataset.playing){
+        renderMonitor();
+      }
       const sounding=new Set(events.filter(e=>!e.voice&&!e.bass&&e.t<=tick&&e.t+e.d>tick).map(e=>e.note));
-      for(const key of $('keyboard').children)key.classList.toggle('sounding',sounding.has(Number(key.dataset.midi)));
+      for(const key of $('keyboard').children)key.classList.toggle('sounding',(atEnd()||bar===state.editing)&&sounding.has(Number(key.dataset.midi)));
     }
     if(step!==currentStep || moved || position<0){
       $('barNum').textContent=String(Math.max(1,bar+1)).padStart(2,'0');
@@ -1884,7 +2363,7 @@ select {
     };
     pressed($('pair'),paired);
     $('nextList').innerHTML=list.map((c,i)=>`<div class="choice">
-      <button class="listen ${compactName(c).length>=6?'long':''}" data-preview="${i}" aria-label="${name(c)} を試聴">${compactName(c)}${icon('play')}</button>
+      <button class="listen ${compactName(c).length>=6?'long':''}" data-preview="${i}" aria-label="${name(c)} を試聴"><span>${typeChord(compactName(c))}</span>${icon('play')}</button>
       <button class="take" data-use="${i}" aria-label="${name(c)} を${labelForAction()}">${icon(atEnd()||inserting?'plus':'swap')}</button>
     </div>`).join('');
     $('nextList').onclick=e=>{
@@ -1897,7 +2376,7 @@ select {
       else {
         let c=list[Number(b.dataset.preview)];
         if(empty && compactName(state.seed)===compactName(c))c=state.seed;
-        if(empty){state.seed=clone(c);renderMonitor();saveLocal();}
+        if(empty){if(isPlaying||isPaused)stopAudio();state.seed=clone(c);renderTimeline();saveLocal();}
         previewCandidate(c,b);
       }
     };
@@ -1927,6 +2406,9 @@ select {
     if(id==='ideasSheet'){
       ideaTab=atEnd()?(state.sequence.length?'develop':'phrase'):'variation';
       renderIdeas();
+    }
+    if(id==='soundSheet'&&location.protocol!=='file:'){
+      for(const key of Object.keys(INSTRUMENTS))if(banks[key])fetchBank(key);
     }
     if(id==='drumSheet')renderGrid();
     if(id==='menuSheet'){
@@ -2023,11 +2505,13 @@ select {
     el.disabled=choices.length<2;
   }
   function drawKeys(el,notes,c){
+    delete el.dataset.playing;
     const white=n=>![1,3,6,8,10].includes(pc(n));
     const min=Math.min(...notes),max=Math.max(...notes);
     let count=Math.max(14,Math.round((el===$('keyboard')?width:Math.min(width,684))/35));
     count=Math.max(count,Math.ceil((max-min+3)*7/12));
-    const center=notes.length?(min+max)/2:66;
+    // Keep the keyboard stationary across chord changes within the usual playing range.
+    const center=count>=14&&min>=55&&max<=76?66:(min+max)/2;
     let low=Math.max(24,Math.min(Math.round(center-count*6/7),min-1));
     while(!white(low))low--;
     const keys=[];
@@ -2047,12 +2531,21 @@ select {
     }
     for(const key of el.children){
       const n=Number(key.dataset.midi),on=notes.includes(n);
+      key.classList.remove('sounding');
       key.classList.toggle('held',on);
       key.textContent=on?spellTone(c,n):pc(n)===0?midiName(n):'';
       key.setAttribute('aria-label',midiName(n,on?c:null));
     }
   }
+  function showHeard(c,notes,label){
+    $('heardName').textContent=name(c);
+    $('heardNotes').textContent=notes.map(n=>spellTone(c,n)).join('  ');
+    $('heardBar').textContent=label;
+    $('heard').hidden=false;
+    drawKeys($('keyboard'),notes,c);
+  }
   function renderMonitor(){
+    $('heard').hidden=true;
     const c=voicedBar(focusIndex());
     const notes=upperNotes(c);
     $('currentName').textContent=name(c);
@@ -2095,8 +2588,9 @@ select {
     $('quickInversion').onchange=e=>{
       const c=quickChoices[e.target.selectedIndex].c;
       if(focusIndex()<0){
+        if(isPlaying||isPaused)stopAudio();
         state.seed=c;
-        renderMonitor();
+        renderTimeline();
         saveLocal();
         playChords([c],false,$('hearBar'),{block:true});
       }else editBar(c);
@@ -2139,6 +2633,7 @@ select {
     playChords([voicedBar(focusIndex())],false,b,{drums:true});
   }
   function renderSound(){
+    prepareSounds();
     $('instrumentName').textContent=INSTRUMENTS[state.instrument].name;
     $('patternName').textContent=PATTERNS[state.pattern];
     $('instrumentButton').setAttribute('aria-label','音色を変更　'+INSTRUMENTS[state.instrument].name);
@@ -2148,7 +2643,7 @@ select {
   }
   function initSound(){
     $('instruments').innerHTML=Object.entries(INSTRUMENTS).map(([key,o])=>
-      `<button data-instrument-id="${key}"><strong>${o.name}</strong><small>${o.label}</small>${icon('tick')}</button>`).join('');
+      `<button data-instrument-id="${key}" aria-description="${o.label}">${icon('art-'+key)}<strong>${o.name}</strong>${icon('tick')}</button>`).join('');
     $('patterns').innerHTML=Object.entries(PATTERNS).map(([key,label])=>{
       const {chords}=makeMusicEvents([chord(0,'maj7')],key);
       const roll=chords.map(ev=>`<rect x="${ev.t/BAR*90}" width="${Math.max(1,ev.d/BAR*90)}" y="${(71-ev.note)*1.3}" height="2.3" rx=".7"/>`).join('');
@@ -2267,7 +2762,7 @@ select {
     for(const b of $('mode').children)pressed(b,b.dataset.mode===state.mode);
   }
   function changeKey(){
-    if(!state.sequence.length)state.seed=tonic();
+    if(!state.sequence.length){stopAudio();state.seed=tonic();renderTimeline();}
     page=0;
     syncKey();
     renderMonitor();
@@ -2378,7 +2873,23 @@ select {
       saveLocal();
     };
 
+    $('keepTrial').onclick=()=>{
+      if(state.sequence.length)return;
+      saveHistory({sequence:[],seed:state.seed,editing:-1});
+      state.sequence=starter();
+      if(isPreviewing)endPreview();
+      page=0;
+      renderAll();
+      saveLocal();
+    };
     $('slots').onclick=e=>{
+      const proposal=e.target.closest('[data-trial]');
+      if(proposal){
+        const path=starter().slice(0,Number(proposal.dataset.trial)+1);
+        const notes=path.reduce((prev,c)=>upperNotes(c,prev),null);
+        playChords([{...path.at(-1),notes}],false,proposal,{block:true});
+        return;
+      }
       const b=e.target.closest('[data-slot]');
       if(!b)return;
       const i=Number(b.dataset.slot);
