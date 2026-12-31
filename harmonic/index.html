@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<title>Harmonic 4.1 — コード進行スタジオ</title>
+<title>Harmonic 5.0 — コード進行スタジオ</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20fill%3D%22%231463de%22%20stroke%3D%22none%22%20transform%3D%22skewX%28-10%29%20translate%283%200%29%22%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%225.5%22%20height%3D%2221%22%20rx%3D%222.75%22/%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%229.5%22%20y%3D%222%22%20width%3D%225.5%22%20height%3D%2227%22%20rx%3D%222.75%22/%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2217%22%20y%3D%2211%22%20width%3D%225.5%22%20height%3D%2210%22%20rx%3D%222.75%22/%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2224.5%22%20y%3D%224%22%20width%3D%225.5%22%20height%3D%2223%22%20rx%3D%222.75%22/%3E%0A%20%20%20%20%3C/g%3E%3C/svg%3E">
 <style>
 :root {
   color-scheme:light;
-  --ink:#14161c; --muted:#646d7a; --blue:#1463de; --pale:#e8f1ff; --line:#e0e4eb;
+  --ink:#14161c; --muted:#646d7a; --blue:#3856d3; --pale:#ebefff; --line:#e0e4eb;
   --paper:#fff; --wash:#f3f5f8; --red:#cd3937; --edge:clamp(16px,4.6vw,28px);
   --top:env(safe-area-inset-top,0px); --bottom:env(safe-area-inset-bottom,0px);
-  --panel:#181d26; --score:#11161e; --rule:#343c49; --note:#6fbaff; --mint:#60d8c4; --cursor:#ffab65;
+  --panel:#181d26; --score:#11161e; --rule:#343c49; --note:#6fbaff; --mint:#60d8c4; --cursor:#ff6e5b;
   color:var(--ink); background:var(--paper);
   font-family:-apple-system,BlinkMacSystemFont,system-ui,"Helvetica Neue","Hiragino Sans","Noto Sans JP",sans-serif;
   font-variant-numeric:tabular-nums; -webkit-text-size-adjust:100%; -webkit-tap-highlight-color:transparent;
@@ -35,86 +35,6 @@ svg { pointer-events:none; flex:none; width:22px; height:22px; stroke:currentCol
 .chevron { width:13px; height:13px }
 .icon { height:44px; width:44px }
 header,h1,.settings,.tempo,.trackTools,.nextHead,nav,.line,.sheetHead,.slider { display:flex; align-items:center }
-header { padding-inline:var(--edge); gap:14px }
-h1 { margin-right:auto; gap:7px; font-size:clamp(19px,5.2vw,24px); letter-spacing:-.048em; font-weight:660 }
-h1 svg { width:27px; height:27px; color:var(--blue) }
-#keyButton { font-size:14px; font-weight:580; gap:4px; white-space:nowrap }
-#keyButton svg { color:var(--muted) }
-.tempo { height:44px; gap:4px; font-size:10px; font-weight:570; color:var(--muted) }
-.tempo:before { content:""; height:15px; width:1px; background:#cdd2da; margin:0 3px 0 11px }
-#tempo { font-size:16px; color:var(--ink); font-weight:590; width:3.2ch; appearance:textfield; height:100%; text-align:right; font-variant-numeric:tabular-nums }
-#tempo::-webkit-inner-spin-button,#tempo::-webkit-outer-spin-button { -webkit-appearance:none; margin:0 }
-#more { margin-right:-10px }
-#more svg { border-radius:50%; background:#eef0f4; width:30px; height:30px; padding:4px }
-
-#edits { justify-content:flex-start; gap:14px }
-#edits button { font-size:13px; font-weight:540 }
-#editTones svg,#insert svg { color:var(--note); width:18px }
-#deleteBar { margin-left:auto; color:#ff9189 }
-#deselect { margin-right:-10px }
-#deselect svg { color:#e0e4eb; width:26px; height:26px; background:#343d4b; border-radius:50%; padding:4px }
-#tracks { display:grid; grid-template-rows:var(--ruler) minmax(0,1fr) var(--kit); min-height:0 }
-#timeline { min-width:0; overflow:auto hidden; overscroll-behavior-x:contain; scrollbar-width:none; touch-action:pan-x pinch-zoom }
-#timeline::-webkit-scrollbar { display:none }
-#tracks { position:relative; height:100%; width:max-content; min-width:100%; grid-template-columns:minmax(0,1fr) }
-#ruler,#slots,#drumTrack { width:max-content; min-width:100%; display:flex; justify-content:start; gap:0; min-height:0 }
-#ruler { position:relative; background:#202734; color:#b8c3d3; font-size:11px; font-weight:550 }
-#ruler>*,.slot,.blank,.clip { position:relative; flex:none; width:var(--bar); border-right:1px solid var(--rule) }
-#ruler>* { display:flex; align-items:end; border-color:#465061 }
-#ruler button { padding:0; min-height:0; height:100%; border-radius:0; color:inherit; font:inherit; gap:0; justify-content:start }
-#ruler>span { color:#758193 }
-#ruler b { font-size:12px; position:absolute; top:50%; left:7px; transform:translateY(-54%); font-weight:inherit }
-.slot,.blank { padding:0; min-height:0; border-radius:0; overflow:hidden; display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:var(--titles) minmax(0,1fr); gap:0; align-items:stretch; text-align:left }
-.slot .chord { display:block; padding-left:7px; align-self:center; font-size:clamp(24px,6.8vw,31px);
-  letter-spacing:-.034em; font-weight:570; line-height:1.06; color:#f2f6ff; white-space:nowrap }
-.quality { font-size:.68em; letter-spacing:-.022em; font-weight:480; margin-left:1px }
-.chord small { font-size:.57em; font-weight:480; letter-spacing:0; opacity:.86; display:inline-block }
-.slot .chord:has(small) { white-space:normal; font-size:21px }
-.slot .chord.long,.slot .chord.extra { font-size:clamp(17px,4.9vw,22px); padding-left:4px }
-.slot .chord.extended { font-size:13px; overflow-wrap:anywhere; white-space:normal; padding:0 3px }
-.voices { display:block; position:relative; width:100%; pointer-events:none; overflow:hidden }
-.voices .beat,.voices i { position:absolute; display:block }
-.clip.rest i { opacity:.28 }
-#drumTrack.muted .hit { opacity:.28 }
-#playhead { width:1.5px; position:absolute; inset:0 auto 0 0; background:var(--cursor); will-change:transform; z-index:2; pointer-events:none }
-#playhead:before { content:""; position:absolute; width:11px; height:11px; left:-4.75px; background:inherit; clip-path:polygon(0 0,100% 0,100% 56%,50% 100%,0 56%) }
-#drumLength:empty { display:none }
-.nextHead { gap:10px }
-.nextHead h2 { margin-right:auto; font-weight:630; letter-spacing:-.025em; font-size:16px; white-space:nowrap }
-#previous,#pair { color:var(--muted); font-size:12px; font-weight:490; white-space:nowrap; gap:5px }
-#previous svg { color:var(--blue); width:15px }
-@media(max-width:979px),(max-height:629px){ #previous span { display:none } }
-#previous.auditioning,#previous.reference,#pair[aria-pressed=true] { color:var(--blue) }
-#pair i { height:20px; width:33px; border-radius:10px; background:#cbd1d9; display:flex; padding:2px }
-#pair i:before { content:""; height:16px; width:16px; background:white; border-radius:50%; box-shadow:0 1px 2px #11182b22 }
-#pair[aria-pressed=true] i { background:var(--blue); justify-content:end }
-#refresh { margin-right:-10px; color:#626c79 }
-#refresh svg { width:20px }
-/* Transport stays within thumb reach on a phone. */
-#transport { padding-inline:var(--edge); display:grid; grid-template-columns:minmax(0,1fr) 1fr auto 1fr minmax(0,1fr); align-items:center; justify-items:center; gap:5px; background:var(--wash); border-block:1px solid var(--line) }
-#meter { width:62px; justify-self:start; text-align:center; font-variant-numeric:tabular-nums; font-size:24px; line-height:1.04; font-weight:560 }
-.colon { color:#7a8390; margin-inline:3px }
-#beats { display:grid; grid-template-columns:repeat(4,1fr); gap:3px; margin-top:7px }
-#beats i { height:3px; border-radius:2px; background:#c9cfd9 }
-#beats i.on { background:var(--blue) }
-#previewLabel { color:var(--blue); font-size:12px; white-space:nowrap; line-height:23px }
-#playAll { width:clamp(60px,var(--height)*.09,78px); height:clamp(48px,var(--height)*.074,62px); border-radius:18px; background:var(--blue); color:white }
-#playAll svg,#stopAll svg { height:28px; width:28px }
-#stopAll { justify-self:end; margin-right:8px }
-#loop { justify-self:start; margin-left:8px }
-.toggle svg { height:24px; width:24px; stroke-width:2 }
-.toggle { color:#6f7a88; border-radius:12px }
-.toggle[aria-pressed=true] { color:var(--blue) }
-#drumEnabled { justify-self:end; margin-right:-4px }
-#drumEnabled[aria-pressed=true] { background:#dfebff }
-#signal { display:none }
-#app[aria-busy=true] #playAll { opacity:.55 }
-nav { justify-content:space-between; background:white }
-nav button { color:#363e49; flex:1; height:100%; flex-flow:column; font-size:11px; font-weight:530; gap:5px }
-nav svg { width:24px; height:24px; stroke-width:1.8; color:#202936 }
-#toast,noscript { display:none; position:fixed; bottom:calc(16px + var(--bottom)); left:50%; transform:translateX(-50%); color:white; background:#1f2633; font-size:13px; line-height:1.5; border-radius:10px; padding:11px 15px; width:max-content; max-width:92vw; pointer-events:none; z-index:10 }
-#toast.show,noscript { display:block }
-
 /* Detail sheets */
 #sheet { max-width:none; width:min(100%,730px); padding:0; background:white; color:var(--ink); overflow:hidden;
   margin:auto auto 0; border:0; border-radius:22px 22px 0 0; font-size:14px; max-height:calc(100dvh - var(--top) - 9px) }
@@ -162,7 +82,7 @@ select { appearance:none; -webkit-appearance:none; font-size:14px; color:var(--b
 .phrase { display:grid; grid-template-columns:1fr auto; align-items:center; gap:7px; border-top:1px solid var(--line); padding:12px 0 }
 .phrase h3 { font-size:14px; font-weight:590 }
 .phrase .notes { grid-column:1/3; display:grid; grid-template-columns:repeat(4,1fr); background:var(--panel); color:white; border-radius:7px; overflow:hidden }
-.phrase .notes span { padding:12px 2px; font-weight:550; border-right:1px solid #3d4756; font-size:15px; text-align:center; overflow-wrap:anywhere }
+.phrase .notes>button { padding:12px 2px; font-weight:550; border-right:1px solid #3d4756; font-size:15px; text-align:center; overflow-wrap:anywhere }
 .phrase:has(.auditioning) .notes { background:#174581 }
 .phrase .buttons { display:flex; gap:5px }
 .phrase button { font-size:13px; padding:0 10px; gap:2px }
@@ -242,374 +162,373 @@ select { appearance:none; -webkit-appearance:none; font-size:14px; color:var(--b
 }
 @media(hover:none){ .shortcuts,kbd { display:none } }
 
-/* Keep playback compact. The useful space goes to audition and voicing. */
+/* One screen, with independent time and pitch axes. */
 #app {
   --height:calc(100dvh - var(--top) - var(--bottom));
-  --head:clamp(47px,var(--height)*.067,62px);
-  --roll:clamp(176px,min(var(--height) - 328px,clamp(223px,var(--height)*.31,294px)),294px);
-  --voice:clamp(82px,(var(--height) - 450px)*.435,224px);
-  --transport:clamp(51px,var(--height)*.069,62px); --nav:clamp(51px,var(--height)*.075,70px);
-  --blue:#1462dd; --note:#2467d9; --rule:#ccd5e4; --cursor:#e56731;
-  --edge:clamp(15px,4vw,26px);
-  height:100vh; height:100dvh; padding:var(--top) env(safe-area-inset-right) var(--bottom) env(safe-area-inset-left);
+  --edge:clamp(13px,4vw,23px);
+  --head:clamp(46px,var(--height)*.065,60px);
+  --roll:clamp(156px,var(--height)*.238,229px);
+  --suggest:clamp(134px,var(--height)*.174,165px);
+  --foot:clamp(48px,var(--height)*.066,62px);
+  --nav:clamp(48px,var(--height)*.066,63px);
+  height:100vh;height:100dvh; padding:var(--top) env(safe-area-inset-right) var(--bottom) env(safe-area-inset-left);
   display:grid; grid-template-columns:minmax(0,1fr);
-  grid-template-rows:var(--head) var(--roll) minmax(0,1fr) var(--voice) var(--transport) var(--nav);
+  grid-template-rows:var(--head) var(--roll) var(--suggest) minmax(0,1fr) var(--foot) var(--nav);
   -webkit-user-select:none; user-select:none; container-type:size;
 }
-header { border-bottom:1px solid var(--line) }
-#arrange {
-  --ruler:44px; --titles:40px; --kit:clamp(44px,var(--height)*.062,58px);
-  display:grid; grid-template-rows:44px minmax(0,1fr) 44px; grid-template-columns:minmax(0,1fr);
-  background:#f4f6f9; border-bottom:1px solid var(--line)
-}
-.trackTools { justify-content:space-between; gap:8px; padding:0 var(--edge) }
-.trackTools button { color:#1b2739; font-weight:560; white-space:nowrap; gap:6px; font-size:14px }
-.trackTools button svg:not(.chevron) { width:18px; color:var(--blue) }
-.trackTools .chevron { color:var(--muted); width:12px }
-#soundStatus { color:#895213; font-size:11px }
-#instrumentButton:has(#soundStatus:not([hidden])) #instrumentName { max-width:21vw; overflow:hidden; text-overflow:ellipsis }
-#patternButton { font-size:13px; font-weight:500 }
-#deleteBar svg { color:var(--red); width:19px }
-#deselect svg { color:#56616c; background:#e2e7ef; width:26px }
-#score { min-height:0; display:grid; grid-template-columns:minmax(0,1fr); margin-inline:10px; overflow:hidden; border-radius:6px; background:#e7ebf1 }
-#ruler { background:#e7ebf1; color:#5e6f86 }
-#ruler>* { border-color:#bdc9da }
-#ruler b { left:9px; font-size:12px }
-#ruler i { width:25%; height:22%; border-right:1px solid #aab6c8 }
-#ruler i:nth-of-type(2) { height:38% }
-#ruler .now { color:#b04317; background:#ffe9db }
-#slots { background:#e7ebf1 }
-.slot,.blank { background:#dfeaff; border-right:2px solid #f4f6f9; border-radius:5px; padding-bottom:4px }
-.slot .chord { font-weight:620; color:#153a77; padding-left:7px; font-size:clamp(23px,6.4vw,31px) }
-.slot .chord:has(small) { font-size:18px; line-height:.98; padding-left:5px }
-.chord small { display:block; font-weight:540; font-size:12px }
-.slot .chord.extended { font-size:12px; line-height:1.03; padding-left:3px }
-.slot .chord.extended small { display:inline-block; font-size:10px }
-.blank { background:transparent }
-.blank .voices { grid-row:2 }
-.slot.selected,.slot.auditioning { background:#225ec5 }
-.slot.selected .chord,.slot.auditioning .chord { color:#fff }
-.slot.selected:after { content:""; position:absolute; inset:0; border:2px solid #113f98; border-radius:5px; pointer-events:none }
-.slot.reference { background:#b3e9dc }
-.slot.reference .chord { color:#065349 }
-.slot.add { width:var(--add); display:flex; justify-content:center; align-items:center; color:var(--blue); padding-bottom:0; border:0; background:#f3f7fe; box-shadow:inset 0 0 0 1px #b9cce8 }
-.slot.add svg { width:24px; height:24px }
-.voices .beat { top:0; bottom:0; border-left:1px solid #28559010 }
-.voices i { background:var(--note); height:clamp(1.5px,var(--stepHeight)*.82,7px); transform:translateY(50%); border-radius:1px }
-.slot.selected .voices i,.slot.auditioning .voices i { background:#e3f2ff }
-.slot.reference .voices i { background:#1a877e }
-.slot.playing { background:#c1dcff }
-.slot.playing.selected { background:#225ec5 }
-.slot .voices .lit { background:#f96625; opacity:1!important }
-#drumTrack { align-items:stretch; border-radius:0; background:#eef2f5 }
-.clip { display:grid; align-items:center; justify-items:center; grid-template-rows:repeat(3,minmax(0,1fr)); grid-template-columns:repeat(16,minmax(0,1fr)); padding:4px 0;
-  border-right:2px solid #f4f6f9; border-top:3px solid #f4f6f9; border-radius:5px; background:#d9eee9 }
-.clip.rest { background:none }
-.clip i { display:block; height:24%; width:60%; max-width:10px; background:#afccc4; border-radius:1px }
-.clip i:nth-child(4n+1) { background:#84b2aa }
-.clip i.hit { background:#118175; height:64%; width:74% }
-.clip i.hit:nth-child(-n+16) { background:#43978e; height:45% }
-.clip .hit.lit { background:#e66c2f!important }
-#drumButton svg:first-child { color:#118175 }
-#rhythm { color:var(--muted); font-size:12px }
-#trialLabel,#drumLength { margin-left:auto }
-#keepTrial { color:var(--blue); font-size:13px; gap:2px }
-#keepTrial svg { width:16px }
-#suggestions { display:grid; min-height:0; grid-template-columns:minmax(0,1fr); grid-template-rows:clamp(44px,var(--height)*.063,59px) 44px minmax(0,1fr); padding-inline:var(--edge); background:white }
-.nextHead h2 { font-size:17px; font-weight:650; letter-spacing:-.03em }
-#intent { display:flex; position:relative; align-items:center; isolation:isolate }
-#intent:before { content:""; position:absolute; inset:4px 0; border-radius:10px; background:#edeff3; z-index:-1 }
-#intent button { flex:1; height:44px; position:relative; font-size:13px; color:#56606e; font-weight:510 }
-#intent button[aria-pressed=true] { color:var(--ink); font-weight:630 }
-#intent button[aria-pressed=true]:after { content:""; position:absolute; inset:7px 3px; z-index:-1; border-radius:7px; background:white; box-shadow:0 1px 4px #18273d29 }
-#nextList { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); min-height:0; margin:4px -8px 6px; touch-action:pan-y pinch-zoom }
-#nextList .choice { display:grid; position:relative; grid-template-rows:minmax(44px,1fr) clamp(44px,var(--height)*.066,60px); grid-template-columns:minmax(0,1fr) }
-#nextList .choice+.choice:before { content:""; position:absolute; top:9px; bottom:8px; width:1px; background:var(--line) }
-.listen .identity { display:flex; flex-direction:column; gap:7px; align-items:center; max-width:100% }
-#nextList .listen { min-width:0; font-size:clamp(23px,6.65vw,32px); letter-spacing:-.025em; flex-direction:column; gap:5px; white-space:nowrap }
-#nextList .listen.long { font-size:20px }
-#nextList .listen.extra { font-size:16px }
-#nextList .listen strong { font-weight:620; line-height:1.1; min-height:1.1em }
-.identity em,#inspectChord em { font-style:normal; font-size:.7em }
-#nextList .listen small { color:var(--muted); font-weight:490; font-size:clamp(10px,2.61vw,13px); letter-spacing:-.01em }
-#nextList .pitches,#nextList .listen svg { display:none }
-#nextList .take { color:var(--blue) }
-#nextList .take svg { width:32px; height:32px; border-radius:50%; background:#e8f1ff; padding:6px; stroke-width:2.2 }
-#nextList .armed .listen,#nextList .auditioning,#nextList .armed .listen small { color:var(--blue) }
+#app>* { min-width:0; min-height:0 }
+#mixDesk,#signal,#previous span,#intent,#inspectTag,#inspectNotes,#trialLabel,#drumLength { display:none }
+header { gap:12px; padding-inline:var(--edge) }
+h1 { margin-right:auto; gap:6px; font-size:clamp(19px,5.5vw,26px); letter-spacing:-.055em; font-weight:680 }
+h1 svg { width:27px; height:27px; color:var(--blue) }
+#keyButton { gap:4px; font-size:14px; white-space:nowrap }
+#keyButton svg { color:var(--muted) }
+.tempo { height:44px; gap:4px; color:var(--muted); font-size:10px; font-weight:590 }
+.tempo:before { content:""; height:15px; width:1px; background:#d2d4dc; margin:0 4px 0 11px }
+#tempo { width:3.25ch; height:44px; font-size:16px; font-weight:630; color:var(--ink); text-align:right; appearance:textfield }
+#tempo::-webkit-inner-spin-button,#tempo::-webkit-outer-spin-button { -webkit-appearance:none; margin:0 }
+#more { margin-right:-10px }
+#more svg { width:30px; height:30px; padding:4px; background:#eff0f5; border-radius:50% }
+
+/* The hue is shared across the score and the playable pads. */
+[data-color=home]  { --hue:#85acff; --tint:#d8e6ff; --text:#143f85; --press:#3064ce }
+[data-color=away]  { --hue:#71ddc2; --tint:#c7f1e6; --text:#105e53; --press:#007e6d }
+[data-color=drive] { --hue:#ffb272; --tint:#ffe0c5; --text:#853c12; --press:#ac4c14 }
+[data-color=other] { --hue:#c9acff; --tint:#e8ddff; --text:#5b3597; --press:#7754c6 }
+#arrange { --ruler:44px; --kit:clamp(44px,var(--height)*.053,52px); --titles:34px;
+  background:#171a23; color:#edf0fa; display:grid;
+  grid-template-columns:minmax(0,1fr) auto; grid-template-rows:44px minmax(0,1fr); padding:0 var(--edge) 10px; column-gap:10px }
+.trackTools { gap:clamp(8px,3vw,25px); min-width:0 }
+.trackTools button { font-size:13px; gap:5px; font-weight:520; white-space:nowrap; flex-shrink:1 }
+.trackTools button span { white-space:nowrap; text-overflow:ellipsis; overflow:hidden }
+.trackTools svg { color:#b8c3eb; width:17px }
+.trackTools svg.chevron { color:#a7b1c6; width:11px }
+#toneSettings,#edits { grid-area:1/1 }
+#soundStatus { font-size:10px; color:#ffcc8a }
+#patternButton { font-size:12px }
+#patternButton svg:first-child,#drumButton .chevron { display:none }
+#edits { grid-column:1/-1; gap:12px }
+#edits button { flex:none }
+#deleteBar { margin-left:auto }
+#deleteBar svg { color:#ff969c }
+#deselect { margin-right:-7px }
+#deselect svg { background:#383d4b; border-radius:50%; width:25px; height:25px; padding:5px; color:white }
+#rhythm { grid-area:1/2; justify-content:flex-end }
+#arrange:has(#edits:not([hidden])) #rhythm,.trial #drumButton { display:none }
+#drumButton { max-width:86px }
+#drumButton svg { color:#b0c2ef }
+#keepTrial { font-size:12px; color:#c3d5ff; gap:2px; font-weight:600 }
+#keepTrial svg { width:16px; color:inherit }
+#score { grid-area:2/1/3/-1; display:grid; grid-template-columns:minmax(0,1fr); min-height:0; border-radius:6px; overflow:hidden }
+#timeline { min-width:0; overflow:auto hidden; overscroll-behavior-x:contain; scrollbar-width:none; touch-action:pan-x pinch-zoom }
+#timeline::-webkit-scrollbar { display:none }
+#tracks { display:grid; position:relative; height:100%; width:max-content; min-width:100%; grid-template-columns:minmax(0,1fr); grid-template-rows:var(--ruler) minmax(0,1fr) var(--kit) }
+#ruler,#slots,#drumTrack { width:max-content; min-width:100%; display:flex; justify-content:start; gap:0; min-height:0 }
+#ruler { color:#a7b0c1; font-size:12px; overflow:hidden }
+#ruler>*,.slot,.blank,.clip { position:relative; flex:none; width:var(--bar) }
+#ruler>* { display:flex; align-items:end; font:inherit; font-weight:510; border-left:1px solid #515766; min-height:0; gap:0; justify-content:start; border-radius:0 }
+#ruler b { font-size:12px; position:absolute; left:7px; top:50%; transform:translateY(-53%); font-weight:inherit }
+#ruler i { height:20%; width:25%; border-right:1px solid #505867 }
+#ruler i:nth-of-type(2) { height:39% }
+#ruler .now { background:#33343f; color:#fff }
+.slot,.blank { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:var(--titles) minmax(0,1fr); min-height:0; gap:0; align-items:stretch; overflow:hidden; padding-bottom:5px; text-align:left;
+  background:var(--hue,#262a35); border-right:3px solid #171a23; border-radius:6px; color:#101725 }
+.slot .chord { display:block; align-self:center; font-size:clamp(23px,6.5vw,33px); padding-left:7px; font-weight:630; letter-spacing:-.045em; line-height:1.08; white-space:nowrap }
+.quality { font-size:.69em; font-weight:540; letter-spacing:-.027em; margin-left:1px }
+.chord small { font-size:.63em; font-weight:530; letter-spacing:0 }
+.slot .chord:has(small) { font-size:17px; padding-left:5px; white-space:normal }
+.slot .chord.long,.slot .chord.extra { font-size:18px; padding-left:4px }
+.slot .chord.extended { font-size:13px; overflow-wrap:anywhere; white-space:normal; padding:0 3px }
+.slot.add { width:var(--add); display:flex; align-items:center; justify-content:center; padding:0; color:#c7cfde; background:#303642 }
+.slot.selected:after,.slot.reference:after,.slot.auditioning:after { content:""; position:absolute; inset:0; border-radius:4px; box-shadow:inset 0 0 0 2px white,inset 0 0 0 3.5px #20293e; pointer-events:none }
+.slot.reference:after { box-shadow:inset 0 0 0 2px #fff }
+.slot.playing { background:color-mix(in srgb,var(--hue) 68%,white) }
+.voices { display:block; position:relative; width:100%; pointer-events:none; overflow:hidden }
+.voices .beat,.voices i { position:absolute; display:block }
+.voices .beat { top:0; bottom:0; border-left:1px solid #0b1b3515 }
+.voices i { height:clamp(1.6px,var(--stepHeight)*.92,7px); border-radius:1px; background:var(--text); transform:translateY(50%) }
+.slot .voices .lit { background:#fff; opacity:1!important }
+#drumTrack { align-items:stretch; border-radius:0 }
+.clip { display:grid; grid-template-columns:repeat(16,minmax(0,1fr)); grid-template-rows:repeat(3,minmax(0,1fr)); place-items:center;
+  background:#292e3b; padding:4px 1px; border-right:3px solid #171a23; border-top:4px solid #171a23; border-radius:6px }
+.clip i { width:55%; height:23%; border-radius:1px; background:#495162 }
+.clip i:nth-child(4n+1) { background:#656c7f }
+.clip i.hit { height:65%; width:75%; background:#e0e7fb }
+.clip i.hit:nth-child(-n+16) { background:#adb9d3; height:47% }
+.clip i.hit.lit { background:#ff8876!important }
+#drumTrack.muted .clip,.clip.rest i { opacity:.35 }
+#playhead { position:absolute; z-index:2; width:2px; background:var(--cursor); box-shadow:0 0 0 1px #49120e25; inset:0 auto 0 0; will-change:transform; pointer-events:none }
+#playhead:before { content:""; position:absolute; width:12px; height:12px; left:-5px; background:inherit; clip-path:polygon(0 0,100% 0,100% 56%,50% 100%,0 56%) }
+
+/* Candidate strip */
+#suggestions { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:44px minmax(0,1fr); padding:0 var(--edge) 2px }
+.nextHead { gap:9px }
+.nextHead h2 { font-size:16px; font-weight:665; letter-spacing:-.035em; white-space:nowrap }
+#flavor { font-size:12px; background-color:transparent; padding-left:0; padding-right:16px; background-position:right center; background-size:13px; max-width:90px }
+#previous,#pair { color:#505769; gap:4px; font-size:11px; white-space:nowrap; font-weight:520 }
+#previous { margin-left:auto }
+#previous svg { color:var(--blue); width:16px }
+#previous.auditioning,#previous.reference { color:var(--blue) }
+#pair i { width:30px;height:19px; padding:2px; border-radius:20px; background:#cdd1dc; display:flex }
+#pair i:before { content:""; display:block; width:15px; height:15px; border-radius:50%; background:white; box-shadow:0 1px 2px #2224 }
+#pair[aria-pressed=true] i { background:var(--blue); justify-content:end }
+#refresh { margin-right:-10px; color:#50596a }
+#refresh svg { width:18px }
+#previous[hidden]~#refresh { margin-left:auto }
+#nextList { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); min-height:0; margin-inline:-8px; touch-action:pan-y pinch-zoom }
+#nextList .choice { position:relative; display:grid; grid-template-rows:minmax(44px,1fr) 44px; grid-template-columns:minmax(0,1fr); min-width:0 }
+#nextList .choice+.choice:before { content:""; position:absolute; height:74%; left:0; top:6%; width:1px; background:var(--line) }
+#nextList .listen { min-width:0; letter-spacing:-.035em; flex-direction:column; white-space:nowrap }
+#nextList .identity { display:flex; flex-direction:column; gap:4px; align-items:center; max-width:100% }
+#nextList strong { font-size:clamp(23px,6.4vw,30px); font-weight:630; line-height:1.1 }
+#nextList .long strong { font-size:20px }
+#nextList .extra strong { font-size:16px }
+#nextList em,#inspectChord em { font-size:.68em; font-style:normal }
+#nextList .pitches,#nextList .listen>svg { display:none }
+#nextList small { display:flex; gap:3px; align-items:center; color:var(--muted); font-size:clamp(10px,2.65vw,12px); font-weight:490; letter-spacing:-.025em }
+#nextList small svg { width:9px; height:9px }
+#nextList .take svg { width:29px; height:29px; padding:6px; background:var(--pale); border-radius:50%; stroke-width:2.1 }
+#nextList .armed .listen,#nextList .auditioning { color:var(--blue) }
 #nextList .armed .take svg { background:var(--blue); color:white }
-#nextList .choice:has(.auditioning) { background:#f2f7ff; border-radius:9px }
-#inspector { display:grid; grid-template-rows:clamp(44px,var(--height)*.062,55px) minmax(0,1fr); min-height:0; padding:0 var(--edge) 9px; border-top:1px solid var(--line); background:#f5f7fa }
-#voiceLine { display:flex; gap:8px; align-items:center; font-weight:550 }
-#inspectChord { font-size:21px; letter-spacing:-.025em; justify-content:start; font-weight:630; overflow:hidden; flex:0 auto }
-#inspectChord.long { font-size:15px }
-#inspectChord span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
-#inspectChord svg,#inspectEdit svg { color:var(--blue); width:16px }
-#inspectTag { font-size:11px; white-space:nowrap; color:var(--muted) }
-#inspectNotes { color:var(--muted); font-size:12px; margin-left:auto; white-space:pre }
-#inspector:not(.live) #inspectNotes { visibility:hidden; width:0 }
-#inspectInv { flex:none; color:#344361; background-color:#e5eaf1; padding-left:10px; font-size:13px; border-radius:9px; max-width:40% }
-#inspectEdit { color:var(--blue); font-size:13px; padding-inline:5px }
-#keybed { margin:0; height:100%; border-radius:7px; border-color:#b7c1ce }
-#keybed .natural { font-size:11px }
-#keybed .natural:not(.held) { color:#718196 }
-#keybed .accidental { height:59%; background:#242933 }
-#keybed .held { background:#326fdf; color:white }
-#keybed .accidental.held { background:#164eb1 }
-#keybed .auditioning { background:#12a58d }
-#keybed .sounding { background:#1152c7; color:white }
-#soundMix { padding-top:9px }
-#mixDesk { display:none }
-#transport { background:#f5f7fa; border-top:0; gap:4px }
-#meter { width:54px; font-size:20px }
-#beats { margin-top:5px }
-#playAll { border-radius:14px; width:62px; height:44px }
+#nextList .choice:has(.auditioning) { background:var(--pale); border-radius:8px }
+
+/* Playable surface */
+#inspector { background:#f1f3f8; display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:clamp(44px,var(--height)*.062,56px) minmax(0,1fr) clamp(44px,var(--height)*.064,60px); border-block:1px solid #e2e5ed; padding-inline:var(--edge) }
+#padTools,#palettes,#flipPads,#byRoot,#voiceLine { display:flex; align-items:center }
+#padTools { gap:5px; justify-content:space-between }
+#palettes { gap:2px; flex:1; max-width:306px; padding:0; isolation:isolate }
+#palettes button,#byRoot { flex:1; height:44px; min-width:43px; font-size:13px; white-space:nowrap; color:#5c6478; font-weight:560; position:relative }
+#byRoot { flex:1.6; justify-content:center; gap:3px; cursor:pointer }
+#byRoot select { position:absolute; opacity:0; inset:0; height:100%; width:100%; max-width:none; padding:0 }
+#byRoot:focus-within { outline:2px solid var(--blue); border-radius:9px }
+#byRoot .chevron { width:11px }
+#palettes button[aria-pressed=true],#byRoot.chosen { color:#1a233a; font-weight:670 }
+#palettes button[aria-pressed=true]:before,#byRoot.chosen:before { content:""; position:absolute; inset:6px 0; background:white; border-radius:8px; z-index:-1; box-shadow:0 1px 3px #16294720,0 0 0 .5px #1629470f }
+#flipPads { margin-left:auto }
+#flipPads button { width:44px; color:#555f74; gap:3px }
+#flipPads svg { width:14px; transform:rotate(-90deg) }
+#flipPads #padBack svg { transform:rotate(90deg) }
+#padPage { font-size:11px; font-weight:550 }
+#keysToggle { color:#464e61; margin-right:-8px }
+#keysToggle svg { width:24px; height:24px }
+#keysToggle[aria-pressed=true] { color:var(--blue) }
+#surfaces { min-height:0; display:grid; grid-template-columns:minmax(0,1fr); align-items:stretch; grid-template-rows:minmax(0,1fr) }
+#surfaces.combined { grid-template-rows:minmax(0,1fr) 76px; gap:6px }
+#pads { display:grid; min-height:0; grid-template-columns:repeat(var(--cols),minmax(0,1fr)); grid-template-rows:repeat(var(--rows),minmax(0,1fr)); gap:var(--gap); touch-action:none }
+.pad { position:relative; background:var(--tint); color:var(--text); min-width:0; min-height:0; border-radius:9px; touch-action:none; box-shadow:inset 0 0 0 1px #2333550c,inset 0 -2px 0 #22365c10; container-type:size }
+.pad>* { pointer-events:none }
+.pad strong { font-size:clamp(20px,6vw,29px); font-weight:640; letter-spacing:-.044em; line-height:1.1; white-space:nowrap }
+.pad.long strong { font-size:19px }
+.pad.extra strong { font-size:16px }
+.pad small,.pad kbd { position:absolute; left:9px; top:6px; opacity:.76; font-size:11px; font-weight:600; font-family:inherit; letter-spacing:.01em }
+.pad kbd { display:none; left:auto; right:9px; font-size:10px }
+.pad[aria-pressed=true] { box-shadow:inset 0 0 0 2px var(--press); background:color-mix(in srgb,var(--tint) 62%,var(--hue)) }
+.pad.struck,.pad:active:not(:disabled) { color:white; background:var(--press); opacity:1 }
+@container (max-height:67px) or (max-width:93px){ .pad small,.pad kbd { display:none } }
+@container (min-height:68px) and (min-width:94px){.pad strong { margin-top:8px } }
+#keybed { margin:0; touch-action:none; height:100%; max-height:98px; align-self:center; border-radius:6px }
+#keybed button { touch-action:none }
+#keybed .held { background:#b8caff; color:#26386e; box-shadow:inset -1px 0 #8799cc,inset 0 -2px #8799cc }
+#keybed .accidental.held { background:#394880; color:white }
+#keybed .pressed,#keybed .sounding { background:var(--blue); color:white }
+#voiceLine { gap:7px; min-width:0 }
+#inspectChord { font-size:20px; font-weight:620; letter-spacing:-.04em; justify-content:start; gap:4px; flex-shrink:1; overflow:hidden }
+#inspectChord.long { font-size:16px }
+#inspectChord span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+#inspectChord svg,#inspectEdit svg { width:16px; color:var(--blue) }
+#inspectInv { color:#4b5670; padding:0 22px 0 3px; font-size:12px; background-color:transparent; background-position:right 3px center; background-size:13px; max-width:37%; margin-left:auto }
+#inspectEdit { font-size:12px; gap:3px; color:#434e65; margin-inline:3px }
+#usePad { font-size:13px; font-weight:600; gap:3px; min-width:72px; padding:0 9px; color:white; border-radius:9px; height:44px; position:relative; isolation:isolate }
+#usePad:before { content:""; position:absolute; inset:5px 0; background:var(--blue); border-radius:9px; z-index:-1 }
+#usePad svg { width:16px; stroke-width:2.3 }
+#inspectInv[hidden]~#usePad { margin-left:auto }
+#transport { padding-inline:var(--edge); display:grid; grid-template-columns:minmax(0,1fr) 1fr auto 1fr minmax(0,1fr); align-items:center; justify-items:center; gap:6px }
+#meter { width:52px; justify-self:start; text-align:center; font-variant-numeric:tabular-nums; font-size:18px; line-height:1.05; font-weight:610 }
+.colon { color:#767d91; margin-inline:3px }
+#beats { display:grid; grid-template-columns:repeat(4,1fr); gap:3px; margin-top:5px }
+#beats i { height:3px; border-radius:2px; background:#d2d6e2 }
+#beats i.on { background:var(--blue) }
+#previewLabel { color:var(--blue); font-size:11px; white-space:nowrap; line-height:20px }
+#playAll { width:58px; height:44px; border-radius:24px; background:var(--blue); color:white }
 #playAll svg,#stopAll svg { height:24px; width:24px }
-.toggle svg { width:22px; height:22px }
-#drumEnabled[aria-pressed=true] { background:transparent; color:#0c7968 }
-nav button { gap:3px }
-nav button svg { width:22px; height:22px }
-@media(min-width:700px) {
-  #nextList { grid-template-columns:repeat(6,minmax(0,1fr)) }
-  #transport { padding-inline:14% }
-  nav button { flex-flow:row; font-size:14px; gap:8px }
-  .slot .chord { font-size:29px; padding-left:10px }
-  .slot .chord:has(small) { font-size:24px }
-  .chord small { display:inline-block; font-size:15px }
-  #patternButton,.trackTools button { font-size:15px }
+#stopAll { justify-self:end }
+#loop { justify-self:start }
+.toggle { color:#677086 }
+.toggle svg { stroke-width:2 }
+.toggle[aria-pressed=true] { color:var(--blue) }
+#drumEnabled { justify-self:end; margin-right:-6px }
+#app[aria-busy=true] #playAll { opacity:.55 }
+nav { border-top:1px solid var(--line) }
+nav button { color:#303647; flex:1; height:100%; flex-flow:column; font-size:11px; font-weight:550; gap:3px }
+nav svg { color:#374059 }
+#toast,noscript { display:none; position:fixed; bottom:calc(16px + var(--bottom)); left:50%; transform:translateX(-50%); color:white; background:#1f2633; font-size:14px; border-radius:10px; padding:11px 15px; width:max-content; max-width:92vw; pointer-events:none; z-index:10 }
+#toast.show,noscript { display:block }
+#library .listen { overflow-wrap:anywhere }
+#library .take { min-width:44px }
+#instruments button[aria-pressed=true],.phrase:has(.auditioning) .notes { background:#344fbc }
+.phrase .notes>button { color:var(--hue,#fff); font-size:14px; overflow-wrap:anywhere }
+.phrase .notes .quality { font-size:.81em }
+.phrase .notes em { font-size:.76em; font-style:normal }
+.phrase p { color:var(--muted); font-size:12px; margin-top:4px; line-height:1.48 }
+@container (max-height:739px){
+  #arrange { --ruler:20px; --titles:32px; padding-bottom:7px }
+  .slot .chord:has(small) small { font-size:11px }
+  #nextList .identity { gap:2px }
+  #nextList .take svg { width:27px; height:27px; padding:5px }
 }
-@media(min-width:980px) and (min-height:630px) {
-  #app { --side:clamp(325px,27vw,445px); --edge:clamp(20px,2vw,38px); --roll:clamp(233px,35dvh,402px);
-    grid-template-columns:minmax(0,1fr) var(--side);
-    grid-template-rows:62px var(--roll) clamp(64px,10dvh,110px) minmax(0,1fr) 70px }
-  header { grid-area:1/1/2/-1; gap:20px }
-  h1 { font-size:25px }
-  h1 svg { width:32px; height:32px }
-  #keyButton { font-size:16px }
-  #arrange { grid-area:2/1; grid-template-rows:50px minmax(0,1fr) 48px; --titles:48px; --kit:clamp(48px,6.8dvh,89px) }
-  #score { margin-inline:var(--edge) }
-  #slots .chord { font-size:clamp(25px,min(2.4vw,var(--bar)*.264),39px) }
-  #slots .chord.long,#slots .chord.extra,#slots .chord:has(small) { font-size:21px }
-  #slots .chord.extended { font-size:16px; white-space:normal }
-  #arrange.trial .chord { font-size:clamp(29px,2.6vw,42px) }
-  #edits { gap:23px }
-  #edits button,#keepTrial { font-size:14px }
-  #drumLength,#trialLabel { font-size:13px }
-  #suggestions { grid-area:2/2/5/3; border-left:1px solid var(--line); grid-template-rows:auto 44px minmax(0,1fr); padding-inline:22px }
-  .nextHead { display:grid; grid-template-columns:minmax(0,1fr) auto; min-height:clamp(60px,8dvh,85px); align-content:center; gap:0 8px; padding-block:3px }
-  .nextHead h2 { font-size:20px }
-  #refresh { grid-area:1/2; justify-self:end }
-  #previous { grid-area:2/1; justify-content:start }
-  #previous span { overflow:hidden; text-overflow:ellipsis; color:var(--ink); font-size:14px }
-  #pair { grid-area:2/2; justify-self:end }
-  #pair,#previous { font-size:13px }
-  #nextList { margin:10px 0 0; grid-template-columns:1fr; grid-template-rows:repeat(6,minmax(44px,1fr)) }
-  #nextList .choice { border-top:1px solid var(--line); grid-template-rows:minmax(0,1fr); grid-template-columns:minmax(0,1fr) 48px }
-  #nextList .choice+.choice:before { display:none }
-  #nextList .listen,#nextList .listen.long { font-size:26px; flex-direction:row-reverse; gap:14px; justify-content:flex-end }
-  #nextList .listen.extra { font-size:21px }
-  #nextList .listen svg { display:block; color:#738198; width:14px; height:14px }
-  #nextList .identity { display:grid; grid-template-columns:auto 1fr; align-items:baseline; gap:3px 10px; text-align:left }
-  #nextList .listen small { font-size:12px; letter-spacing:0; line-height:1.2 }
-  #nextList .pitches { display:block; grid-column:1/-1; color:var(--muted); font-weight:460; font-size:13px; letter-spacing:.015em }
-  #mixDesk { grid-area:3/1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:center; padding-inline:var(--edge); gap:3vw }
-  #mixDesk .slider { font-size:14px }
-  #inspector { grid-area:4/1; grid-template-rows:clamp(52px,7.2dvh,82px) minmax(0,1fr); background:#f5f7fa }
-  #inspectChord { font-size:26px }
-  #voiceLine { gap:14px }
-  #inspectTag { font-size:14px }
-  #inspector:not(.live) #inspectNotes,#inspectNotes { width:auto; visibility:visible; margin-left:auto; font-size:15px; margin-right:12px }
-  #keybed { max-height:32dvh }
-  #keybed .natural.held { font-size:15px }
-  #transport { grid-area:5/1; grid-template-columns:1fr 55px 78px 55px 55px 1fr; gap:10px; padding-inline:var(--edge) }
-  #meter { font-size:24px; width:66px }
-  #stopAll,#loop,#drumEnabled { justify-self:center; margin:0 }
-  #signal { display:grid; grid-template-columns:12px clamp(66px,7vw,127px); gap:2px 4px; align-items:center; justify-self:end; color:var(--muted); font-size:10px; font-weight:600 }
-  #signal i { height:6px; border-radius:2px; background:#d9dfe8; overflow:hidden }
-  #signal i:before { content:""; display:block; height:100%; background:#188478; width:var(--level,0%); border-radius:inherit }
-  nav { grid-area:5/2; border-left:1px solid var(--line); border-top:1px solid var(--line) }
-  nav button { flex-flow:column; gap:4px; font-size:12px }
+@container (max-height:622px){
+  #arrange { --ruler:0px; padding-bottom:3px }
+  #arrange .slot .voices { display:none }
+  #arrange .slot { grid-template-rows:1fr; padding-bottom:0 }
 }
-@container (max-height:764px) and (max-width:979px){
-  #arrange { --ruler:23px; --titles:36px }
-  #inspector { padding-bottom:3px }
-  #nextList { margin-block:2px 3px }
-  .listen .identity { gap:3px }
-  .slot .chord:has(small) { font-size:16px; line-height:.95 }
-  .chord small { display:block; font-size:11px }
+@media(max-height:707px) {
+  #app { --roll:clamp(135px,var(--height)*.23,162px) }
 }
-@container (max-height:649px) {
-  #inspector { display:none }
-  #suggestions { grid-row:3/5 }
+@media(max-height:594px) and (max-width:699px){
+  #app { grid-template-rows:44px 135px 134px minmax(0,1fr) 48px; grid-template-columns:minmax(0,1fr) 136px }
+  header,#suggestions,#arrange,#inspector { grid-column:1/-1 }
+  #transport { gap:1px; padding-left:6px; padding-right:3px; grid-template-columns:1fr repeat(4,44px) }
+  #meter { width:41px; font-size:15px }
+  #drumEnabled { margin:0 }
+  #playAll { width:44px }
+  nav { border:0; padding-right:2px }
+  nav button { font-size:0; gap:0 }
 }
-@media(min-width:980px) and (min-height:630px){
-  #inspector { display:grid }
-  #suggestions { grid-row:2/5 }
-}
-@container (max-height:554px){
-  #nextList .listen small { display:none }
-}
-@media(max-width:370px){
+@media(max-width:388px) {
   #app { --edge:12px }
-  header { gap:5px }
-  h1 { font-size:18px; gap:4px }
-  h1 svg { width:22px }
-  #keyButton { font-size:13px }
-  .tempo:before { margin-inline:5px 1px }
-  .nextHead,#edits { gap:5px }
+  header { gap:6px }
+  h1 { font-size:19px }
+  .tempo:before { margin-inline:6px 2px }
+  #patternButton svg { display:none }
+  .nextHead { gap:6px }
   .nextHead h2 { font-size:14px }
-  #previous,#pair { font-size:11px }
-  #nextList .listen { font-size:20px }
-  #nextList .listen.long { font-size:17px }
-  #nextList .listen.extra { font-size:14px }
-  #patternButton { font-size:12px }
-  #trialLabel { display:none }
+  #palettes button,#byRoot { font-size:12px }
+  #voiceLine { gap:4px }
+}
+@media(min-width:700px){
+  #transport { padding-inline:14vw }
+  #nextList { grid-template-columns:repeat(6,minmax(0,1fr)) }
+  .slot .chord:has(small) { font-size:21px }
+  .slot .chord.long,.slot .chord.extra { font-size:20px }
+  .slot .chord.extended { font-size:15px }
+  #drumButton { max-width:none }
+  #drumLength,#trialLabel,.trial #drumButton { display:inline-flex; color:#aab2c7; font-size:12px }
+  #drumLength:empty { display:none }
+  #patternButton svg:first-child,#drumButton .chevron { display:inline }
+  #previous span { display:inline }
+  #palettes { gap:4px; max-width:348px }
+  #keysToggle { margin-left:18px }
+  #flipPads { gap:8px }
+  nav button { flex-flow:row; gap:8px; font-size:14px }
 }
 @media(hover:hover){
-  #nextList .listen:hover,.take:hover,nav button:hover { color:var(--blue) }
-  #ruler button:hover { background:#cbd5e6 }
-  .slot:not(.selected):hover { box-shadow:inset 0 0 0 2px #8ab6ff }
+  .pad:not(.struck):hover { box-shadow:inset 0 0 0 1.5px var(--press) }
+  #ruler button:hover { background:#383e4c }
+  #nextList .listen:hover,nav button:hover,.take:hover { color:var(--blue) }
+  .slot:not(.selected):hover { filter:brightness(1.08) }
   #playAll:hover,.primary:hover { filter:brightness(.94) }
+  @container (min-height:68px) and (min-width:94px) { #pads:not(.root) kbd,.pad kbd { display:block } }
 }
-/* Keys are a playable surface, with pitch guidance under the fingers. */
-#keybed { touch-action:none; isolation:isolate; background:#b0b8c7 }
-#keybed button { touch-action:none }
-#keybed .pressed { background:#069881; color:#fff; box-shadow:inset 0 3px 3px #05433755 }
-#inspector.live #keybed .held:not(.pressed):not(.sounding) { background:#bed6ff; color:#113868; box-shadow:inset -1px 0 #9ab4db,inset 0 -3px #91b3e6 }
-#inspector.live #keybed .accidental.held:not(.pressed):not(.sounding) { background:#34496c; color:#e2efff }
-#inspector.live #keybed .sounding:not(.pressed) { background:#2569db; color:white }
-#nextList .listen small { font-weight:500; font-size:clamp(11px,2.8vw,13px) }
-#nextList .listen .identity { width:100% }
-#nextList .listen small { max-width:100%; text-overflow:ellipsis; overflow:hidden }
-#inspectInv { background-color:transparent; padding-left:2px; color:var(--blue) }
-#voiceLine { gap:7px }
-#arrange { --ruler:30px }
-#ruler { background:#eceff4 }
-#ruler>* { border-color:#c8d1dc }
-#ruler b { left:7px }
-#score { background:#e8edf4; border-radius:5px }
-.slot,.blank { border-right-width:3px; padding-bottom:6px }
-.slot .voices i { height:clamp(1.8px,var(--stepHeight)*.91,8px) }
-.clip { border-right-width:3px }
-.clip i.hit { background:#0c8679 }
-#arrange .slot .voices i { max-width:100% }
-#playAll { border-radius:22px; width:56px }
-#playAll svg { width:25px; height:25px }
-#stopAll,#loop { margin-inline:0 }
-#rhythm { font-weight:510 }
-#soundMix .slider,#faders .slider { accent-color:var(--blue) }
-.slider input::-webkit-slider-runnable-track { background:#d7dfe9 }
-@container (max-height:764px) and (max-width:979px) {
-  #arrange { --ruler:23px; --titles:33px }
-  .slot,.blank { padding-bottom:3px }
-  #nextList .take svg { width:29px; height:29px; padding:5px }
-  #nextList .listen small { font-size:10px }
-  #nextList .listen strong { font-size:.96em }
-}
-@container (min-height:650px) and (max-height:713px) and (max-width:979px) {
-  #voiceLine { display:none }
-  #inspector { grid-template-rows:1fr; padding-top:8px }
-}
-@container (max-height:515px) and (max-width:979px) {
-  #suggestions { grid-template-rows:44px 44px minmax(0,1fr) }
-  #nextList { margin-block:0 }
-}
-@media(min-width:980px) and (min-height:630px){
-  #app { grid-template-rows:62px var(--roll) clamp(136px,19dvh,210px) minmax(0,1fr) 66px }
-  #arrange { --ruler:44px }
-  #score { margin-inline:calc(var(--edge)*.7) }
-  #mixDesk { display:flex; flex-direction:column; justify-content:center; align-items:stretch; padding:0 var(--edge); gap:6px }
-  #faders { display:grid; align-items:center; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(16px,2.3vw,36px) }
+@media(min-width:980px) and (min-height:630px) {
+  #app { --edge:clamp(20px,2vw,36px); --head:clamp(57px,7.6dvh,77px); --rail:clamp(320px,26.5vw,480px);
+    grid-template-columns:minmax(0,1fr) var(--rail);
+    grid-template-rows:var(--head) clamp(188px,27dvh,325px) clamp(118px,16dvh,173px) minmax(0,1fr) 68px }
+  header { grid-area:1/1/2/-1; gap:20px; border-bottom:1px solid var(--line) }
+  h1 { font-size:26px }
+  h1 svg { height:33px; width:33px }
+  #keyButton { font-size:16px }
+  #transport { grid-area:1/1/2/-1; justify-self:center; padding:0; gap:15px; grid-template-columns:70px 44px 62px 44px 44px auto }
+  #playAll { width:62px }
+  #meter { width:60px; font-size:21px }
+  #signal { display:grid; margin-left:18px; grid-template-columns:auto clamp(65px,7vw,126px); align-items:center; gap:1px 4px; color:#686f80; font-size:10px; font-weight:600 }
+  #signal i { height:6px; border-radius:2px; background:#dce1ea; overflow:hidden }
+  #signal i:before { content:""; display:block; height:100%; background:#15816d; width:var(--level,0%); border-radius:inherit }
+  #arrange { grid-area:2/1; --ruler:44px; --kit:clamp(44px,5.9dvh,62px); --titles:clamp(34px,5dvh,55px); padding-bottom:clamp(12px,2dvh,24px); grid-template-rows:clamp(44px,6dvh,67px) minmax(0,1fr) }
+  #arrange .trackTools button { font-size:14px; gap:8px }
+  #arrange .trackTools svg:not(.chevron) { width:19px }
+  #arrange .trackTools { gap:23px }
+  #arrange.trial .slot .chord { font-size:clamp(24px,2.4vw,38px) }
+  #slots .slot .chord:has(small) { font-size:20px }
+  #slots .slot .chord.extended { font-size:16px }
+  #mixDesk { grid-area:3/1; display:grid; grid-template-rows:1fr 48px; padding:clamp(10px,1.7dvh,23px) var(--edge) 2px; gap:5px }
+  #studioBanks { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); border:1px solid var(--line); border-radius:10px; overflow:hidden }
+  #studioBanks button { flex-flow:column; align-items:stretch; padding:3px clamp(8px,1.2vw,18px); gap:5px; border-radius:0; border-left:1px solid var(--line); color:#42495c }
+  #studioBanks button:first-child { border:0 }
+  #studioBanks strong { font-size:clamp(11px,1vw,15px); text-align:left; letter-spacing:-.01em; font-weight:580; white-space:nowrap }
+  #studioBanks .wave { width:100%; height:clamp(16px,3dvh,33px); stroke:#8992aa; stroke-width:1.4 }
+  #studioBanks button[aria-pressed=true] { color:white; background:var(--blue) }
+  #studioBanks button[aria-pressed=true] .wave { stroke:#d5deff }
+  #studioBanks button:not([aria-pressed=true]):hover { background:var(--wash) }
+  #faders { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(12px,2vw,48px); font-size:13px }
   #faders .slider { min-height:44px }
-  #studioBanks { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); border-radius:9px; background:#202631; overflow:hidden }
-  #studioBanks button { flex-direction:column; align-items:start; justify-content:center; border-right:1px solid #414a5b; border-radius:0; color:#e3e9f1; padding:0 clamp(9px,1vw,18px); gap:7px; height:clamp(62px,9dvh,100px) }
-  #studioBanks strong { font-size:clamp(11px,1vw,15px); font-weight:550; letter-spacing:-.01em }
-  #studioBanks button .wave { width:100%; height:clamp(18px,3dvh,35px); stroke:#849abb; stroke-width:1.6 }
-  #studioBanks button[aria-pressed=true] { background:#1858c1; color:white }
-  #studioBanks button[aria-pressed=true] .wave { stroke:#a9d1ff }
-  #studioBanks button:hover .wave { stroke:white }
-  #nextList .listen .identity { width:auto }
+  #faders input { min-width:0 }
+  #faders .slider input::-webkit-slider-thumb { width:19px; height:19px; margin-top:-7px }
+  #inspector { grid-area:4/1/6/2; grid-template-rows:clamp(48px,7dvh,71px) minmax(0,1fr) 68px; border-bottom:0 }
+  #voiceLine { gap:16px }
+  #voiceLine #inspectTag,#voiceLine #inspectNotes { display:inline; color:var(--muted); font-size:13px; white-space:pre }
+  #inspectChord { font-size:24px }
+  #inspectInv,#inspectEdit,#usePad { font-size:15px }
+  #usePad { min-width:110px }
+  #usePad:before { inset:1px 0 }
+  #palettes button,#byRoot { font-size:14px }
+  #palettes { max-width:368px }
+  #suggestions { grid-area:2/2/5/3; border-left:1px solid var(--line); grid-template-rows:auto 44px minmax(0,1fr); padding:6px clamp(17px,1.7vw,28px) 0 }
+  .nextHead { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0 10px; align-items:center }
+  .nextHead h2 { font-size:20px }
+  #flavor { display:none }
+  #intent { display:flex; align-items:center; gap:3px; background:var(--wash); border-radius:10px; padding-inline:3px; height:38px }
+  #intent button { flex:1; position:relative; font-size:13px; color:var(--muted); isolation:isolate }
+  #intent button[aria-pressed=true] { color:var(--ink); font-weight:640 }
+  #intent button[aria-pressed=true]:before { content:""; position:absolute; inset:6px 0; z-index:-1; background:white; box-shadow:0 1px 4px #1f2c4a25; border-radius:7px }
+  #previous { margin:0; justify-self:start; font-size:13px }
+  #pair { font-size:13px; justify-self:end }
+  #refresh { grid-area:1/2; justify-self:end }
+  #nextList { display:grid; grid-template-columns:1fr; grid-auto-rows:minmax(0,1fr); margin:6px 0 0 }
+  #nextList .choice { grid-template-columns:minmax(0,1fr) 44px; grid-template-rows:1fr; border-top:1px solid var(--line) }
+  #nextList .choice:first-child { border:0 }
+  #nextList .choice+.choice:before { display:none }
+  #nextList .listen { flex-direction:row-reverse; gap:10px; justify-content:flex-end; padding-left:2px }
+  #nextList .listen>svg { display:block; color:#8f96aa; width:12px }
+  #nextList .listen .identity { display:grid; grid-template-columns:auto 1fr; text-align:left; justify-items:start; align-items:baseline; gap:5px 9px }
   #nextList .listen small { font-size:12px }
-  #nextList .listen .pitches { color:#556276 }
-  #inspector { grid-template-rows:clamp(48px,6dvh,76px) minmax(0,1fr) }
-  #keybed { max-height:none }
-  #voiceLine { gap:14px }
-  #inspectInv { font-size:15px; padding-right:28px }
-  #voiceLine #inspectEdit { font-size:15px }
-  #inspectNotes { font-size:14px }
+  #nextList .listen small svg { display:none }
+  #nextList strong { font-size:25px }
+  #nextList .long strong { font-size:23px }
+  #nextList .extra strong { font-size:19px }
+  #nextList .pitches { display:block; grid-column:1/-1; font-size:13px; font-weight:500; color:var(--muted); letter-spacing:0 }
+  #nextList .take svg { width:32px; height:32px }
+  nav { grid-area:5/2; border-left:1px solid var(--line) }
+  nav button { flex-flow:column; font-size:12px; gap:4px }
 }
-@media(min-width:980px) and (max-height:735px) and (min-height:630px){
-  #app { grid-template-rows:54px var(--roll) 120px minmax(0,1fr) 60px }
-  #arrange { --ruler:25px; --titles:38px; --kit:44px; grid-template-rows:44px minmax(0,1fr) 44px }
-  #nextList .listen,#nextList .listen.long { font-size:21px }
-  #nextList .listen .identity { gap:2px 7px }
-  #nextList .identity .pitches { font-size:12px }
+@media(min-width:980px) and (min-height:630px) and (max-height:759px){
+  #app { grid-template-rows:54px 193px 106px minmax(0,1fr) 58px }
+  #mixDesk { padding-block:7px 0; gap:0; grid-template-rows:1fr 44px }
+  #inspector { grid-template-rows:46px minmax(0,1fr) 54px }
+  #arrange { --titles:32px; --kit:44px; padding-bottom:9px; grid-template-rows:44px minmax(0,1fr) }
+  #nextList strong { font-size:21px }
+  #nextList .listen .identity { gap:3px 7px }
 }
-#nextList .listen .identity small { display:flex; align-items:center; justify-content:center; gap:3px }
-#nextList .identity small svg { display:inline; width:9px; height:9px; color:#637991 }
-#nextList .armed .identity small svg { color:var(--blue) }
-#nextList .listen.long strong { font-size:clamp(17px,5vw,23px) }
-#nextList .listen.extra strong { font-size:clamp(14px,4vw,20px) }
-#nextList .listen .identity strong { display:block }
-#nextList .listen .identity { gap:8px }
-#nextList .listen { line-height:1.1 }
-@container (min-height:740px){
-  #arrange { --ruler:44px }
-}
-@container (max-height:739px){
-  #arrange { --ruler:23px }
-  #nextList .listen .identity { gap:4px }
-}
-@container (max-height:560px){
-  #arrange { --ruler:0px; --titles:36px }
-  #ruler { overflow:hidden }
-}
-@container (min-width:700px) and (max-height:764px){
-  .slot .chord:has(small) small { display:inline-block; font-size:.77em }
-  .slot .chord.long,.slot .chord.extra { font-size:18px }
-}
-@container (max-height:690px) and (max-width:699px){
-  #inspector { padding-top:6px; padding-bottom:3px }
-}
-@media(min-width:980px) and (min-height:630px){
-  #nextList .identity small svg { display:none }
-  #nextList .listen .identity { gap:4px 9px }
-  #nextList .identity small { font-size:12px }
-  #nextList .listen.long strong { font-size:23px }
-  #nextList .listen.extra strong { font-size:20px }
-}
-@container (min-height:650px) and (max-height:739px) and (max-width:979px) {
-  #arrange { --ruler:44px; --titles:32px }
-  #arrange .slot .voices { display:none }
-  #arrange .slot { grid-template-rows:1fr; padding-bottom:0 }
-  #arrange .chord small { font-size:10px }
-}
-@container (max-height:533px){
-  #arrange .slot .voices { display:none }
-  #arrange .slot { grid-template-rows:1fr; padding-bottom:0 }
-}
-@container (max-height:530px){
-  #suggestions { padding-bottom:0 }
-}
-@media(min-width:980px) and (min-height:630px) and (max-height:739px){
-  #arrange { --ruler:44px; --titles:34px }
-}
-/* A rotated phone shares the top row between tempo and transport. */
+@media(min-width:980px) and (max-width:1130px) { #signal {display:none} #transport { gap:9px } }
 @media(max-height:505px) and (min-width:600px){
-  #app { --edge:13px; grid-template-rows:46px minmax(0,1fr) 92px 44px }
+  #app { --edge:14px; grid-template-rows:46px minmax(132px,1fr) 90px 44px }
   header,#transport { grid-area:1/1 }
   header { gap:5px }
   h1 { font-size:18px }
-  #transport { justify-self:center; transform:translateX(-34px); padding:0; gap:1px; grid-template-columns:repeat(5,44px); border:0; background:white }
+  #transport { justify-self:center; transform:translateX(-34px); padding:0; gap:1px; grid-template-columns:repeat(5,44px); background:white }
   #drumEnabled { margin:0 }
   #playAll { width:44px }
   #meter { width:43px; font-size:17px }
   #arrange { grid-area:2/1; --titles:34px; --kit:44px; --ruler:0px }
-  #suggestions { grid-area:3/1; grid-template-columns:1fr 38%; grid-template-rows:44px 48px; column-gap:14px }
+  #suggestions { grid-area:3/1; grid-template-columns:1fr 38%; grid-template-rows:44px 46px; column-gap:14px }
+  #inspector,#flavor,#previous span { display:none }
+  #intent { display:flex }
+  #intent button { flex:1; font-size:13px }
+  #intent button[aria-pressed=true] { color:var(--blue); background:var(--pale) }
   #nextList { grid-column:1/-1; margin:0 -5px }
   #nextList .choice { grid-template-columns:minmax(0,1fr) 44px; grid-template-rows:auto }
-  #nextList .listen { font-size:18px }
+  #nextList .listen strong { font-size:18px }
   #nextList .listen.long strong,#nextList .listen.extra strong { font-size:clamp(13px,1.95vw,18px) }
-  #nextList .listen .identity small { display:none }
+  #nextList .listen small { display:none }
   nav { grid-area:4/1 }
   nav button { flex-direction:row; gap:7px; font-size:13px }
 }
@@ -617,14 +536,90 @@ nav button svg { width:22px; height:22px }
   h1 { font-size:0 }
   #transport { transform:translateX(-65px) }
 }
-@container (max-height:359px) and (min-width:540px){
-  #arrange { grid-template-rows:44px minmax(0,1fr) }
-  #arrange:not(.trial) #rhythm,#arrange.trial .trackTools:not(#rhythm) { display:none }
-  #arrange.trial #rhythm { grid-row:1 }
-}
-@container (max-height:318px) and (min-width:540px){
+@media(max-height:318px) and (min-width:600px){
+  #app { grid-template-rows:44px minmax(0,1fr) 90px 44px }
   #arrange { --kit:0px }
   #drumTrack { display:none }
+}
+
+/* Keep the bar and the pad playable when Safari changes the usable height. */
+@media(max-width:979px) and (min-height:506px){
+  #app { --roll:clamp(135px,var(--height)*.238,229px) }
+  #arrange { --ruler:clamp(0px,var(--height)*.238 - 143px,20px); --kit:44px; padding-bottom:6px }
+  #arrange .slot .chord:has(small) { font-size:16px; line-height:1.02 }
+  #arrange .slot .chord:has(small) small { display:block; font-size:11px; letter-spacing:-.01em }
+  #arrange .slot .chord.extended { font-size:13px; line-height:1.05 }
+}
+@container (max-height:667px) and (max-width:979px) {
+  #arrange { --ruler:0px; padding-bottom:3px }
+  #arrange .slot .voices { display:none }
+  #arrange .slot { grid-template-rows:1fr; padding:0 }
+}
+@container (min-height:668px) and (max-height:789px) and (max-width:979px){
+  #arrange { --ruler:19px; --titles:31px; padding-bottom:5px }
+}
+@container (min-height:790px) and (max-width:979px){
+  #arrange { --ruler:44px; --titles:33px; padding-bottom:7px }
+}
+@container (max-height:606px) and (max-width:979px){
+  #arrange { --ruler:0px; padding-bottom:3px }
+}
+@media(max-height:594px) and (max-width:599px){#app { --roll:135px }}
+#nextList .listen.fine strong { font-size:14px }
+#nextList .listen.fine strong .quality { font-size:.76em }
+#nextList .listen.fine em { display:block; font-size:11px }
+.pad strong .quality,.slot .chord .quality,#nextList .identity .quality { margin-left:.028em }
+.pad.long strong { font-size:clamp(16px,22cqw,23px) }
+.pad.extra strong { font-size:clamp(14px,18cqw,20px) }
+#pads.root .pad { background:#fff; box-shadow:inset 0 -2px 0 #dcdfe9,inset 0 0 0 1px #dfe3ed; color:#232f4b }
+#pads.root .pad[aria-pressed=true] { background:var(--blue); color:white; box-shadow:none }
+#pads.root .pad strong { margin-top:0 }
+#keysToggle { flex:none }
+#inspectEdit { min-width:44px }
+#inspectChord { min-height:44px }
+#usePad:disabled { color:#48546e; opacity:.84 }
+#usePad:disabled:before { background:#dce0ea }
+#voiceLine:has(#inspectChord.long) #inspectEdit { font-size:0; gap:0 }
+#voiceLine:has(#inspectChord.long) #inspectEdit svg { width:19px }
+#voiceLine:has(#inspectChord.long) #inspectInv { max-width:30% }
+@media(min-width:980px) and (min-height:630px){
+  #nextList .listen.fine strong { font-size:18px }
+  #nextList .listen.fine em { display:inline; font-size:13px }
+  #voiceLine:has(#inspectChord.long) #inspectEdit { font-size:14px; gap:3px }
+  #arrange .trackTools #deselect svg { width:25px }
+}
+@media(max-width:360px) {
+  .trackTools { gap:6px }
+  #patternButton { font-size:11px }
+  #palettes button { min-width:38px }
+  #byRoot { min-width:56px }
+  .nextHead { gap:4px }
+  #pair { font-size:0; min-width:41px }
+  #inspectEdit { font-size:0; gap:0 }
+  #nextList .listen small { font-size:9px }
+}
+
+.phrase .notes>button { display:block; min-width:0; font-size:17px; border-radius:0; line-height:1.15; letter-spacing:-.02em }
+.phrase .notes>button.long { font-size:14px }
+.phrase .notes>button.auditioning { background:var(--hue); color:#101726 }
+.phrase .notes>button:last-child { border-right:0 }
+.phrase .notes>button:active { opacity:1; background:#313748 }
+.pad.flow:not([aria-pressed=true]) { box-shadow:inset 0 0 0 2px var(--press) }
+.pad.flow:after { content:""; position:absolute; right:8px; bottom:7px; height:5px; width:5px; border-radius:50%; background:var(--press) }
+.live #inspectNotes { display:inline; color:#5c6477; font-size:12px; letter-spacing:.01em; margin-left:auto; white-space:pre }
+.live #inspectTag { display:inline; color:#646d81; font-size:11px; white-space:nowrap }
+@media(max-width:979px){
+  #inspector.live.fromPad #inspectTag { display:none }
+  #inspector.live.fromPad #inspectNotes { font-size:11px; margin-left:0 }
+  #inspector.live.fromPad #inspectNotes { max-width:44%; text-overflow:ellipsis; overflow:hidden }
+}
+@container (min-height:650px) and (max-height:667px) and (max-width:979px){
+  #arrange { --ruler:18px; --titles:29px; padding-bottom:4px }
+  #arrange .slot { grid-template-rows:var(--titles) minmax(0,1fr); padding-bottom:3px }
+  #arrange .slot .voices { display:block }
+}
+@container (max-height:649px) and (max-width:979px){
+  #arrange .slot .chord:has(small) small { display:block }
 }
 </style>
 </head>
@@ -723,6 +718,7 @@ nav button svg { width:22px; height:22px }
   <section id="suggestions" aria-label="コード候補">
     <div class="nextHead">
       <h2 id="nextTitle">最初のコード</h2>
+      <select id="flavor" aria-label="候補の選び方"><option value="auto">おすすめ</option><option value="smooth">滑らか</option><option value="color">彩り</option></select>
       <button id="previous" hidden><svg><use href="#speaker"/></svg>前のコード<span></span></button>
       <button id="pair" aria-pressed="true" aria-label="前のコードとつなげて試聴" hidden>連続<i></i></button>
       <button id="refresh" class="icon" title="ほかの候補" aria-label="ほかの候補"><svg><use href="#cycle"/></svg></button>
@@ -735,15 +731,33 @@ nav button svg { width:22px; height:22px }
     <div id="nextList"></div>
   </section>
 
-  <section id="inspector" aria-label="ボイシング">
+  <section id="inspector" aria-label="コードパッド">
+    <div id="padTools">
+      <div id="palettes" role="group" aria-label="パッドの種類">
+        <button data-banktype="core" aria-pressed="true">基本</button>
+        <button data-banktype="tension">拡張</button>
+        <button data-banktype="color">借用</button>
+        <label id="byRoot"><span>ルート別</span><svg class="chevron"><use href="#down"/></svg><select id="padRoot" aria-label="ルートを選んで全コードを演奏"></select></label>
+      </div>
+      <div id="flipPads">
+        <button id="padBack" aria-label="前のパッド"><svg><use href="#down"/></svg></button>
+        <button id="padNext" aria-label="次のパッド"><span id="padPage"></span><svg><use href="#down"/></svg></button>
+      </div>
+      <button class="icon" id="keysToggle" aria-label="鍵盤を表示" title="鍵盤を表示" aria-pressed="false"><svg><use href="#keys"/></svg></button>
+    </div>
+    <div id="surfaces">
+      <div id="pads" role="group" aria-label="コードを鳴らす"></div>
+      <div class="keyboard" id="keybed" aria-label="鍵盤" hidden></div>
+    </div>
     <div id="voiceLine">
       <button id="inspectChord" aria-label="和音を試聴"></button><span id="inspectTag"></span>
       <span id="inspectNotes"></span>
       <select id="inspectInv" aria-label="転回形"></select>
       <button id="inspectEdit" aria-label="構成音を編集"><svg><use href="#pencil"/></svg>編集</button>
+      <button id="usePad" aria-label="試聴したコードを追加"></button>
     </div>
-    <div class="keyboard" id="keybed" aria-label="鍵盤"></div>
   </section>
+
   <section id="mixDesk" aria-label="演奏と音質">
     <div id="studioBanks"></div>
     <div id="faders"></div>
@@ -802,7 +816,7 @@ nav button svg { width:22px; height:22px }
       <input type="search" id="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="コード名を検索（Cmaj7、F#m など）" aria-label="コード名を検索">
       <div class="segments" id="filters">
         <button data-filter="diatonic">キー内</button><button data-filter="all">すべて</button>
-        <button data-filter="borrowed">借用</button><button data-filter="color">7th / 9th</button>
+        <button data-filter="borrowed">借用</button><button data-filter="color">7〜13th</button>
       </div>
       <div class="line">
         <select id="quality" aria-label="コードの種類"><option value="any">すべての種類</option></select>
@@ -841,8 +855,8 @@ nav button svg { width:22px; height:22px }
       <input id="loadProject" type="file" accept="application/json,.json" hidden>
       <button id="exportMIDI"><svg><use href="#music"/></svg>MIDIを書き出す<small>.mid</small></button>
       <button id="clear"><svg><use href="#trash"/></svg>進行を全消去</button>
-      <p class="shortcuts">Space　再生 / 一時停止　　← →　小節選択　　Delete　削除<br>白鍵　A S D F G H J K　　黒鍵　W E T Y U</p>
-      <p class="version">Harmonic 4.1</p>
+      <p class="shortcuts">Space　再生 / 一時停止　　← →　小節選択　　Delete　削除<br>パッド　1〜8 / Q〜I / A〜K / Z〜,　　Enter　採用<br>鍵盤表示中　白鍵　A S D F G H J K　　黒鍵　W E T Y U</p>
+      <p class="version">Harmonic 5.0</p>
       <details id="credits"><summary>音源クレジット</summary>
         <p>Tine EP samples adapted from <a href="https://github.com/sfzinstruments/jlearman.jRhodes3d">jRhodes3d</a> by Jeff Learman (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Trimmed, retuned, level-matched and re-encoded.</p>
         <p>Grand Piano &amp; Vibraphone · <a href="https://github.com/sgossner/VCSL">VCSL</a> / Strings · <a href="https://versilian-studios.com/vsco-community/">VSCO 2 CE</a> by Versilian Studios</p>
@@ -888,9 +902,47 @@ nav button svg { width:22px; height:22px }
     '11':{notes:[0,4,7,10,14,17],kind:'広がる緊張',label:'イレブンス'},
     'm11':{notes:[0,3,7,10,14,17],kind:'静かな浮遊',label:'マイナー11'},
     '7b9':{notes:[0,4,7,10,13],kind:'強い色彩',label:'フラット9'},
-    '7#9':{notes:[0,4,7,10,15],kind:'荒々しい色彩',label:'シャープ9'}
+    '7#9':{notes:[0,4,7,10,15],kind:'荒々しい色彩',label:'シャープ9'},
+    '5':{notes:[0,7],kind:'完全5度',label:'パワーコード'},
+    '7b5':{notes:[0,4,6,10],kind:'変化した5度',label:'7♭5'},
+    '7#5':{notes:[0,4,8,10],kind:'増5度の緊張',label:'7♯5'},
+    'maj7b5':{notes:[0,4,6,11],kind:'減5度と長7度',label:'maj7♭5'},
+    'maj7#5':{notes:[0,4,8,11],kind:'増5度と長7度',label:'maj7♯5'},
+    'dimMaj7':{notes:[0,3,6,11],kind:'減三和音と長7度',label:'dimMaj7'},
+    '7sus2':{notes:[0,2,7,10],kind:'2度を保留',label:'7sus2'},
+    'maj7sus4':{notes:[0,5,7,11],kind:'4度と長7度',label:'maj7sus4'},
+    '9sus4':{notes:[0,5,7,10,14],kind:'9度と保留',label:'9sus4'},
+    'add11':{notes:[0,4,7,17],kind:'4度を加える',label:'add11'},
+    'madd11':{notes:[0,3,7,17],kind:'柔らかな11度',label:'madd11'},
+    'add#11':{notes:[0,4,7,18],kind:'リディアン',label:'add♯11'},
+    '6/9':{notes:[0,4,7,9,14],kind:'柔らかな着地',label:'6/9'},
+    'm6/9':{notes:[0,3,7,9,14],kind:'短調の余韻',label:'m6/9'},
+    'mMaj9':{notes:[0,3,7,11,14],kind:'短3度と長7度',label:'mMaj9'},
+    '9b5':{notes:[0,4,6,10,14],kind:'減5度と9度',label:'9♭5'},
+    '9#5':{notes:[0,4,8,10,14],kind:'増5度と9度',label:'9♯5'},
+    'm9b5':{notes:[0,3,6,10,14],kind:'半減七に9度',label:'m9♭5'},
+    '7#11':{notes:[0,4,7,10,18],kind:'増11度の緊張',label:'7♯11'},
+    'maj7#11':{notes:[0,4,7,11,18],kind:'リディアン',label:'maj7♯11'},
+    'maj9#11':{notes:[0,4,7,11,14,18],kind:'9度と増11度',label:'maj9♯11'},
+    'm7(11)':{notes:[0,3,7,10,17],kind:'9度なしの11度',label:'m7(11)'},
+    '7b13':{notes:[0,4,7,10,20],kind:'短調への緊張',label:'7♭13'},
+    '7(13)':{notes:[0,4,7,10,21],kind:'9度なしの13度',label:'7(13)'},
+    // Six voices leave out the natural 11th in the 13th voicings.
+    '13':{notes:[0,4,7,10,14,21],kind:'明るい属和音',label:'ドミナント13'},
+    'm13':{notes:[0,3,7,10,14,21],kind:'ドリアン',label:'マイナー13'},
+    'maj13':{notes:[0,4,7,11,14,21],kind:'明るい広がり',label:'メジャー13'},
+    '13sus4':{notes:[0,5,7,10,14,21],kind:'保留と13度',label:'13sus4'},
+    '13b9':{notes:[0,4,7,10,13,21],kind:'短9度と13度',label:'13♭9'},
+    '7b9#5':{notes:[0,4,8,10,13],kind:'短9度と増5度',label:'7♭9♯5'},
+    '7#9#5':{notes:[0,4,8,10,15],kind:'増9度と増5度',label:'7♯9♯5'},
+    '9#11':{notes:[0,4,7,10,14,18],kind:'9度と増11度',label:'9♯11'}
   };
-  const QUALITY_ORDER = ['','m','maj7','m7','7','add9','madd9','sus2','sus4','6','m6','9','maj9','m9','m7b5','dim','aug','7sus4','mMaj7','dim7','11','m11','7b9','7#9'];
+  const QUALITY_ORDER = [
+    '','m','maj7','m7','7','add9','madd9','sus2','sus4','6','m6','9','maj9','m9','m7b5','dim','aug',
+    '7sus4','mMaj7','dim7','11','m11','7b9','7#9','5','6/9','m6/9','7sus2','maj7sus4','9sus4','13sus4',
+    'add11','madd11','add#11','m7(11)','7#11','maj7#11','9#11','maj9#11','13','m13','maj13','7(13)',
+    '7b13','13b9','mMaj9','dimMaj7','7b5','7#5','maj7b5','maj7#5','9b5','9#5','m9b5','7b9#5','7#9#5'
+  ];
   const $ = id => document.getElementById(id);
   const pc = n => ((n%12)+12)%12;
   const chord = (root,q, inv=0) => ({root:pc(root),q:QUAL[q]?q:'',inv:Math.max(0,Math.min((QUAL[q]||QUAL['']).notes.length-1,inv))});
@@ -932,9 +984,11 @@ nav button svg { width:22px; height:22px }
   function spellTone(c,n){
     if(!c||c.cluster)return noteName(n);
     const d=pc(n-c.root);
-    const sharpFive=c.q==='aug'||c.symbol?.includes('#5');
-    const steps=[0,1,1,c.q==='7#9'?1:2,2,3,pitches(c).has(pc(c.root+7))?3:4,
-      4,sharpFive?4:5,c.q==='dim7'?6:5,6,6];
+    // Spell enharmonic intervals by function. C7#9#5 has D# and G#,
+    // whereas Cm7 and C7b13 respectively use Eb and Ab.
+    const q=c.symbol||c.q;
+    const steps=[0,1,1,q.includes('#9')?1:2,2,3,q.includes('#11')?3:4,
+      4,c.q==='aug'||q.includes('#5')?4:5,c.q==='dim7'?6:5,6,6];
     return onLetter(letters.indexOf(noteName(c.root,c.q)[0])+steps[d],n);
   }
   const slash = c => !c.cluster && pc(bassNote(c))!==c.root?'/'+spellTone(c,bassNote(c)):'';
@@ -1041,30 +1095,73 @@ nav button svg { width:22px; height:22px }
   function lim(n,min,max,fallback){return Number.isFinite(n)?Math.min(max,Math.max(min,n)):fallback}
   function checkChord(c){
     if(!c || !Number.isInteger(c.root) || c.root<0 || c.root>11 || typeof c.q!=='string' || !Object.hasOwn(QUAL,c.q))return null;
-    if(c.notes!==undefined)return identifyChord(c.notes,{root:c.root,q:c.q});
+    if(c.notes!==undefined)return identifyChord(c.notes,{root:c.root,q:c.q,restore:!c.cluster});
     return chord(c.root,c.q,Number.isInteger(c.inv)?c.inv:0);
   }
 
   function diatonics(key=state.key,mode=state.mode){const roots=SCALE[mode].map(semi=>pc(key+semi));const q=mode==='major'?['','m','m','','','m','dim']:['m','dim','','m','m','',''];return roots.map((root,i)=>chord(root,q[i]));}
-  function compatibleQ(root, color=false){const d=diatonics().find(c=>c.root===root);if(d){if(!color)return d.q;return ({'':'maj7','m':'m7','dim':'m7b5'})[d.q]||d.q;} const minorOffsets=[3,8,10];const diff=pc(root-state.key);return minorOffsets.includes(diff)?'':'m';}
-  function borrowedRoots(){const d=diatonics();const opp=diatonics(state.key,state.mode==='major'?'minor':'major');return opp.filter(c=>!d.some(x=>x.root===c.root && x.q===c.q));}
-  function allChords(){let arr=[];for(let root=0;root<12;root++)for(let q of QUALITY_ORDER)arr.push(chord(root,q));return arr}
-  function listChords(){let all=allChords();const d=diatonics();if(state.filter==='diatonic' && !state.search.trim()){
-    const x=[];for(const dc of d){const qs=dc.q==='dim'?['dim','m7b5','dim7']:dc.q==='m'?['m','m7','m9','madd9','m6']:['','maj7','add9','6','maj9','sus2','sus4'];for(let q of qs)x.push(chord(dc.root,q));}
-    all=x;
-  } else if(state.filter==='borrowed' && !state.search.trim()){
-    const b=borrowedRoots();const opts=[];for(let c of b)for(let q of new Set([c.q,c.q==='m'?'m7':'maj7',c.q==='m'?'m9':'add9']))opts.push(chord(c.root,q));for(let rt of [pc(state.key+1),pc(state.key+6),pc(state.key+10)])for(let q of ['','m','7','maj7','dim','7b9'])opts.push(chord(rt,q));all=opts;
-  } else if(state.filter==='color' && !state.search.trim()) all=all.filter(c=> /(?:7|9|11)/.test(c.q));
-  if(state.search.trim()){
-    const s=state.search.trim().toLowerCase().replace(/♯/g,'#').replace(/♭/g,'b').replace(/\s+/g,'');
-    all=all.filter(c=>[...new Set([noteName(c.root,c.q),NAMES[c.root],SHARPS[c.root],FLATS[c.root]])]
-      .flatMap(root=>[root+c.q,root+' '+QUAL[c.q].label]).some(t=>t.toLowerCase().replace(/\s+/g,'').includes(s)));
+  function compatibleQ(root,color=false){
+    const d=diatonics().find(c=>c.root===root);
+    if(!d)return [3,8,10].includes(pc(root-state.key))?'':'m';
+    if(!color)return d.q;
+    if(d.q==='dim')return 'm7b5';
+    if(d.q==='m')return 'm7';
+    return pc(root-state.key)===(state.mode==='minor'?10:7)?'7':'maj7';
   }
-  const seen=new Set();return all.filter(c=>{let k=ckey(c);if(seen.has(k))return false;seen.add(k);return true;}).sort((a,b)=>{
-    if(state.filter==='diatonic') return (SCALE[state.mode].indexOf(pc(a.root-state.key)) - SCALE[state.mode].indexOf(pc(b.root-state.key))) || (QUALITY_ORDER.indexOf(a.q)-QUALITY_ORDER.indexOf(b.q));
-    if(state.filter==='all')return a.root-b.root || QUALITY_ORDER.indexOf(a.q)-QUALITY_ORDER.indexOf(b.q);
-    return a.root-b.root || QUALITY_ORDER.indexOf(a.q)-QUALITY_ORDER.indexOf(b.q);
-  });
+  function allChords(){
+    const arr=[];
+    for(let root=0;root<12;root++)for(const q of QUALITY_ORDER)arr.push(chord(root,q));
+    return arr;
+  }
+  function inScale(c,mode=state.mode,key=state.key){
+    const scale=SCALE[mode], inside=n=>scale.includes(pc(n-key));
+    return c.notes?c.notes.every(inside):QUAL[c.q].notes.every(n=>inside(c.root+n));
+  }
+  // Parse extensions separately from a final slash bass (e.g. C6/9/E).
+  // Match common lead-sheet shorthand and both enharmonic root spellings.
+  function searchName(text){
+    return text.replace(/[°º]/g,'dim').normalize('NFKC').replace(/♯/g,'#').replace(/♭/g,'b')
+      .replace(/[\s(),]/g,'').replace(/[∆Δ△]/g,'maj').replace(/[øØ]7?/g,'m7b5')
+      .replace(/^([A-Ga-g][b#]?)M$/,'$1').replace(/[-−–]/g,'m').replace(/\+/g,'aug')
+      .replace(/M(?=7|9|13)/g,'maj').toLowerCase().replace(/min/g,'m')
+      .replace(/69/g,'6/9').replace(/sus$/,'sus4').replace(/aug7/g,'7#5')
+      .replace(/7#5([b#]9)/g,'7$1#5');
+  }
+  function listChords(){
+    const all=allChords(),query=searchName(state.search.trim());
+    if(query){
+      const parts=query.match(/^(.*)\/([a-g][b#]{0,2})$/);
+      const needle=parts?parts[1]:query;
+      const hits=[];
+      for(const c of all){
+        if(parts){
+          c.inv=QUAL[c.q].notes.findIndex(i=>{
+            const n=pc(c.root+i);
+            return [spellTone(c,n),SHARPS[n],FLATS[n]].some(s=>s.toLowerCase()===parts[2]);
+          });
+          if(c.inv<0)continue;
+        }
+        const roots=[noteName(c.root,c.q),SHARPS[c.root],FLATS[c.root]];
+        const symbols=roots.map(root=>searchName(root+c.q));
+        const label=searchName(QUAL[c.q].label);
+        const rank=symbols.includes(needle)?0:searchName(c.q)===needle||label===needle?1:
+          symbols.some(v=>v.startsWith(needle))?2:
+          symbols.some(v=>v.includes(needle))||label.includes(needle)||roots.some(v=>searchName(v)+label===needle)?3:4;
+        if(rank<4)hits.push({c,rank});
+      }
+      return hits.sort((a,b)=>a.rank-b.rank).map(x=>x.c);
+    }
+    if(state.filter==='all')return all;
+    if(state.filter==='color')return all.filter(c=>/(?:7|9|11|13)/.test(c.q));
+    const borrow=state.filter==='borrowed';
+    const mode=borrow?(state.mode==='major'?'minor':'major'):state.mode;
+    const degree=c=>SCALE[mode].indexOf(pc(c.root-state.key));
+    // Present all seven basic triads, then seventh chords, before extensions.
+    // Test the actual intervals, including tensions, against the scale.
+    const rank=c=>c.q===''||c.q==='m'||c.q==='dim'?0:
+      ['maj7','m7','7','m7b5'].includes(c.q)?1:2+QUALITY_ORDER.indexOf(c.q);
+    return all.filter(c=>inScale(c,mode)&&(!borrow||!inScale(c)))
+      .sort((a,b)=>rank(a)-rank(b)||degree(a)-degree(b));
   }
 
   const DEVELOPMENT_STYLES={resolve:'着地',loop:'循環',lift:'サビへ',color:'借用',jazz:'ジャズ'};
@@ -1080,7 +1177,7 @@ nav button svg { width:22px; height:22px }
     const rich=style==='jazz'||risk>.72||recent.filter(c=>pitches(c).size>=4).length>recent.length*.4;
     const ninth=rich && (risk>.82||pitches(last).size>=5);
     const scale=diatonics(), degree=c=>scale.findIndex(d=>d.root===c.root)+1;
-    const dominant=c=>['7','7b9','7#9','9','11','7sus4'].includes(c.q);
+    const dominant=c=>!c.cluster && /^(7|9|11|13)/.test(c.q);
     const home=(offset,q)=>chord(key+offset,q);
     const triads=scale.map((c,i)=>minor && i===4?chord(c.root,''):c);
     const sevenths=triads.map((c,i)=>chord(c.root,i===4||minor && i===6?'7':
@@ -1098,7 +1195,14 @@ nav button svg { width:22px; height:22px }
       : [[4,6,2,5,3],[5,3,4],[6,4,2],[5,2,1,3],[1,6,4],[2,4,5,3],[1,3]];
     function stable(c){
       const d=degree(c);
-      return d && (sevenths[d-1].q===c.q || triads[d-1].q===c.q || at(d).q===c.q);
+      if(!d||c.cluster)return false;
+      if(d===5&&dominant(c))return true;
+      // Added 6ths, 9ths and 11ths still project a diatonic function when
+      // all the played pitches belong to the scale and the third agrees.
+      if(triads[d-1].q===c.q||sevenths[d-1].q===c.q)return true;
+      if(d===1&&minor&&/^m(Maj|6)/.test(c.q))return true;
+      const tones=pitches(c);
+      return [3,4].some(t=>tones.has(pc(c.root+t)))&&[...tones].every(n=>SCALE[mode].includes(pc(n-key)));
     }
     const pool=new Map();
     function add(c,riskLevel,reason){
@@ -1128,26 +1232,27 @@ nav button svg { width:22px; height:22px }
     // A subV wants to fall a semitone; a plain V wants to rise a fourth.
     function cadence(a,b){
       const delta=pc(b.root-a.root), rel=pc(a.root-key);
-      if(!delta && a.q==='7sus4'&&b.q==='7')return [14,'保留を解く'];
+      if(!delta && dominant(a)&&a.q.includes('sus')&&dominant(b)&&!b.q.includes('sus'))return [14,'保留を解く'];
       if(!delta && a.q.includes('sus') && !b.q.includes('sus') && stable(b))return [11,'保留を解く'];
-      if(a.q==='dim7'||a.q==='dim'&&degree(a)===7){
+      if(a.q==='dim7'||a.q==='dim'&&!(minor&&degree(a)===2)){
         if(delta===1)return [6,'導音から解決'];
         if(a.q==='dim7'&&delta%3===1&&stable(b))return [2,'減七を解決'];
       }
       if(b.root===key&&stable(b)){
-        if(rel===10&&!minor&&(a.q===''||a.q==='7'))return [7,a.q==='7'?'バックドア':'借用から着地'];
+        if(rel===10&&!minor&&(a.q===''||dominant(a)))return [7,dominant(a)?'バックドア':'借用から着地'];
         if(rel===5&&/^m(?!aj)/.test(a.q))return [6,minor?'変格終止':'短調から着地'];
         if(minor&&rel===10&&a.q==='')return [5,'全音上行'];
       }
       if(!minor&&rel===8&&(a.q===''||a.q.startsWith('maj'))&&delta===2&&(b.q===''||b.q==='7'))return [6,'借用を上行'];
       if(dominant(a)){
+        if(delta===5&&dominant(b))return [4,'属七の連鎖'];
         if(delta===5&&stable(b))return [6,b.root===key?'主和音に解決':'属七から解決'];
         if(delta===11&&stable(b))return [5,'裏コード解決'];
-        if(delta===5&&dominant(b))return [3,'属七の連鎖'];
+
         if(degree(a)===5&&degree(b)===6&&stable(b))return [3,'偽終止'];
       }
-      if(delta===5&&/^m(?!aj)/.test(a.q)&&dominant(b))return [3.5,'ツー・ファイブ'];
-      if(degree(a)===5&&degree(b)===1&&stable(a)&&stable(b))return [3,'主和音に解決'];
+      if(delta===5&&(/^m(?!aj)/.test(a.q)||a.q==='dim')&&dominant(b))return [3.5,'ツー・ファイブ'];
+      if(degree(a)===5&&degree(b)===1&&stable(a)&&stable(b)&&(!minor||a.q===''))return [3,'主和音に解決'];
       return [0,''];
     }
     function movement(a,b){
@@ -1180,323 +1285,783 @@ nav button svg { width:22px; height:22px }
     return {at,options,movement,cadence,degree,dominant,last,minor,risk,home,stable};
   }
 
-  // Bidirectional nearest-voice cost. Keep the actual register, including
-  // edited pitches, rather than treating a jump of an octave as unison.
-  function voiceCost(a,b){
-    let total=0;
-    for(const n of a){
-      let d=12;
-      for(const m of b)d=Math.min(d,Math.abs(m-n));
-      total+=d;
-    }
-    return total/a.length;
-  }
+  // Score the exact register the player will hear. Rank-paired inner voices
+  // prevent one stationary note from hiding a jump in an adjacent voice.
   function linkCost(a,b,from,to){
-    const low=Math.abs(bassNote(a)-bassNote(b));
-    return (voiceCost(from,to)+voiceCost(to,from))*.5+low*.45+
-      Math.abs(from.at(-1)-to.at(-1))*.21+(low>5?2:0);
+    const n=Math.max(from.length,to.length);
+    const sample=(list,i)=>list[Math.round(i*(list.length-1)/Math.max(1,n-1))];
+    let dist=0;
+    for(let i=0;i<n;i++)dist+=Math.abs(sample(from,i)-sample(to,i));
+    const top=Math.abs(from.at(-1)-to.at(-1)),low=Math.abs(bassNote(a)-bassNote(b));
+    // In descending fifths, listen for the 7th moving down to the next
+    // 3rd and for the previous 3rd staying as (or falling to) the new 7th.
+    let guides=0;
+    if(pc(b.root-a.root)===5){
+      for(const x of from){
+        const tone=pc(x-a.root);
+        if(tone===10||tone===11){
+          if(to.some(y=>x-y>=1&&x-y<=2&&[3,4].includes(pc(y-b.root))))guides+=.52;
+        }else if(tone===3||tone===4){
+          if(to.some(y=>x-y>=0&&x-y<=1&&[10,11].includes(pc(y-b.root))))guides+=.34;
+        }
+      }
+    }
+    return dist/n*.48+top*.45+low*.52+Math.max(0,top-3)*.35+Math.max(0,low-4)*.48-guides;
   }
   function moveCandidates(source,nextAfter=null,history=state.sequence,flavor='auto'){
-    const prev=source||null, smooth=flavor==='smooth', colored=flavor==='color';
+    const prev=source||null, smooth=flavor==='smooth', color=flavor==='color';
     const context=!prev?[]:history.at(-1)===prev?history:[...history,prev];
     const {options,movement,degree,dominant,minor,risk,home,at,cadence,stable}=harmony(context);
-    const bias=colored?1:smooth?0:risk;
-    const chromatic=minor?[[5,'','ドリアン'],[1,'maj7','♭IIを借用'],[0,'maj7','同主長調'],[2,'m7','同主長調']]:
-      [[5,'m6','短調のiv'],[10,'7','バックドアへ'],[8,'maj7','♭VIを借用'],[3,'maj7','♭IIIを借用']];
-    for(const [d,q,reason] of chromatic)options.push({c:home(d,q),fit:0,riskLevel:.72,reason});
-    if(colored){
-      for(const d of minor?[1,3,4]:[1,2,4,6]){
-        const a=at(d);
-        options.push({c:chord(a.root,a.q.startsWith('m')&&!a.q.startsWith('maj')?'m9':'maj9'),
-          fit:1.9,riskLevel:.35,reason:'9度で広げる'});
+    const rel=c=>pc(c.root-state.key), isMin=c=>/^m(?!aj)/.test(c.q);
+    const half=c=>['m7b5','m9b5'].includes(c.q)||c.q==='dim'&&minor&&rel(c)===2;
+    const recent=context.slice(-16), prior=recent.at(-2);
+    const last=prev?rel(prev):-1, ante=prior?rel(prior):-1;
+    const toName=c=>noteName(c.root,c.q)+(isMin(c)?'m':'');
+    const tension=c=>dominant(c)||c.q==='dim7'||c.q==='dim'&&!half(c);
+    const high=color||risk>.72, phase=context.length%4;
+    const recentDominant=recent.some(dominant);
+    const releases=(d,q)=>recent.some(c=>rel(c)===d&&c.q===q);
+    const suggestions=new Map();
+    function add(c,weight,why,kind,destination=null){
+      if(!c||!QUAL[c.q])return;
+      const id=c.root+':'+c.q;
+      const old=suggestions.get(id);
+      if(!old||weight>old.weight)suggestions.set(id,{c,weight,why,kind,destination});
+    }
+    const offer=(d,q,...args)=>{if(QUAL[q])add(home(d,q),...args);};
+    const borrowed=minor?[[5,'','ドリアンIV'],[1,'maj7','♭IIの陰影'],[0,'maj7','同主長調'],[2,'m7','長調のii']]:
+      [[5,'m6','短調のiv'],[10,'7','バックドア'],[8,'maj7','短調の♭VI'],[3,'maj7','短調の♭III']];
+    for(const {c,riskLevel:r,reason} of options){
+      if(r>.3&&tension(c))continue;
+      const kind=dominant(c)?'dominant':stable(c)?'plain':'borrow';
+      const weight=r===0?1.75:r<.3?0:high?1.1:-2+2*risk;
+      const why=kind==='borrow'?reason.replace('同主調から借用','同主調借用'):'';
+      add(c,weight,why,kind);
+    }
+    for(const [d,q,why] of borrowed)offer(d,q,high?3.3:1.6*risk,why,'borrow');
+    // Every applied dominant, tritone substitute and passing diminished
+    // chord has a destination. Prefer an existing next bar when inserting.
+    function approach(to){
+      const distance=prev?pc(to.root-prev.root):0;
+      const follows=nextAfter?.root===to.root;
+      if(!follows&&prev&&distance===0)return;
+      const d=rel(to), name=toName(to);
+      const iiV=prev&&(isMin(prev)||half(prev))&&distance===10;
+      const v=pc(d+7), borrowedV=v!==7;
+      const extension=isMin(to)?'7b9':'13';
+      const cost=follows?0:borrowedV&&!high?2.3:0;
+      const aim=follows?4:iiV?2.4:0;
+      const base=aim-cost+risk*1.6;
+      const brief=iiV?'ii–V→'+name:'V→'+name;
+      offer(v,'7',base+1,brief,'dominant',to);
+      if(high||iiV&&half(prev))offer(v,extension,base+(high?3.45:.1),brief,'dominant',to);
+      if(!follows&&!high&&!iiV&&distance!==2)return;
+      const sub=pc(d+1);
+      const line=prev&&pc(prev.root-to.root)===2;
+      const tritone=base+(color?2:0)+(line?3.5:0)-(!high?3:1);
+      offer(sub,color&&line&&QUAL['9#11']?'9#11':'7',tritone,'裏V→'+name,'sub',to);
+      const rising=distance===2;
+      offer(d-1,'dim7',(rising?4.8:0)+(follows?3:0)+(high?1.6:-2.5),'導音→'+name,'dim',to);
+    }
+    if(nextAfter)approach(nextAfter);
+    else for(let i=1;i<=7;i++){
+      const to=at(i);
+      if(to.q!=='dim'&&!half(to))approach(to);
+    }
+    // A minor ii–V, e.g. Bø→E7(♭9), tonicises A minor even inside C major.
+    if(prev&&half(prev)){
+      const t=home(last-2,'m');
+      offer(last+5,high&&QUAL['7b9']?'7b9':'7',6.8,'短調のii–V','dominant',t);
+    }
+    const ii=(target,q)=>offer(target+2,q,high?4:1,'ii→Vの準備','prepare');
+    if(nextAfter&&dominant(nextAfter)){
+      const tonic=pc(rel(nextAfter)+5);
+      const landing=diatonics().find(d=>rel(d)===tonic);
+      ii(tonic,landing&&isMin(landing)?'m7b5':'m7');
+    }
+    // Distinguish a full V–I, applied ii–V and chromatic subV by tracing
+    // the previous two roots. A backdoor dominant can also fall a fifth.
+    if(prev?.q.includes('sus')){
+      const q=dominant(prev)?(prev.q.startsWith('9')?'9':prev.q.startsWith('13')?'13':'7'):
+        degree(prev)?diatonics()[degree(prev)-1].q:'';
+      offer(last,q,7,'保留を解く','release');
+    }
+    if(prev&&dominant(prev)&&!prev.q.includes('sus')){
+      const fourth=pc(last+5), down=pc(last-1);
+      const goal=d=>diatonics().find(c=>rel(c)===d&&c.q!=='dim');
+      const chromatic=prior&&pc(ante-last)===1&&(isMin(prior)||half(prior))&&goal(down);
+      const isSub=last===1 || (goal(down)&&!goal(fourth)) || chromatic;
+      const backdoor=last===10&&!minor&&!chromatic;
+      const dest=backdoor?0:isSub?down:fourth;
+      const expected=goal(dest), inMinor=prior&&half(prior)&&pc(last-ante)===5;
+      const route=backdoor?'バックドア':isSub?'裏Vの解決':!dest?'主和音に解決':'属七の解決';
+      const arrival=expected?at(degree(expected)):home(dest,inMinor?'m7':'maj7');
+      const needMinor=inMinor&&(!expected||isMin(expected));
+      const q=needMinor?'m7':arrival.q;
+      const goalWeight=expected?(chromatic?10:6):8;
+      offer(dest,q,goalWeight,dominant(arrival)&&!isSub?'属七の連鎖':route,'release');
+      if(high&&!dominant(arrival)){
+        const soft=isMin(arrival)?(!dest&&minor?'m6/9':'m9'):'6/9';
+        const colorTone=releases(dest,soft)?(isMin(arrival)?'m7':releases(dest,'maj9')?'maj7':'maj9'):soft;
+        offer(dest,colorTone,goalWeight+1.7,route,'release');
       }
-      options.push({c:home(7,'7b9'),fit:1,riskLevel:.63,reason:'短九度の緊張'});
+      if(last===7)add(at(6),high?4.5:3.2,'偽終止','deceptive');
+      if(last===4&&!minor)add(at(4),4.5,'偽終止でIV','deceptive');
+      if(!minor&&last===7)offer(4,'m7',2.4,'主和音の代理','pivot');
     }
-    if(prev?.q==='7sus4')options.push({c:chord(prev.root,'7'),fit:1.5,riskLevel:0,reason:'保留を解く'});
-    // Include secondary V and subV of an arbitrary next bar, even outside the key.
-    if(nextAfter)for(const [d,r] of [[7,.42],[1,.8],[-1,.65]]){
-      options.push({c:chord(nextAfter.root+d,d<0?'dim7':'7'),fit:.4,riskLevel:r,reason:'次へ導く'});
+    if(prev?.q==='dim7'||prev?.q==='dim'&&!half(prev)){
+      const dest=pc(last+1), goal=diatonics().find(c=>rel(c)===dest&&c.q!=='dim');
+      add(goal?at(degree(goal)):home(dest,'m7'),9,'導音から解決','release');
     }
-    const heard=smooth?context.reduce((voices,c)=>upperNotes(c,voices),null):null;
-    const recent=context.slice(-8);
-    const penultimate=recent.at(-2);
-    const bassStep=penultimate?bassNote(prev)-bassNote(penultimate):null;
-    const results=new Map();
-    for(const {c:base,fit,reason,riskLevel:r} of options){
-      const parallel=prev&&prev.root===base.root&&prev.root===pc(state.key+5)&&!minor&&stable(prev)
-        &&base.q==='m'&&(nextAfter?.root===state.key||colored);
-      if(!parallel&&prev?.root===base.root&&(!prev.q.includes('sus')||base.q.includes('sus')))continue;
-      if(base.root===nextAfter?.root)continue;
-      const shared=prev?common(prev,base):nextAfter?common(base,nextAfter):0;
+    // Follow recognisable contours before applying general preferences.
+    if(last===5&&!minor&&prev&&stable(prev)){
+      offer(5,color?'m6':'m',color?7:3+risk*3,'短調のiv','borrow');
+      add(at(3),ante===0?3.3:2.3,'半音でiiiへ','plain');
+      if(phase===0)add(at(1),4,'IVから着地','release');
+    }
+    if(last===5&&prev&&isMin(prev)&&!minor){
+      offer(10,color?'13':'7',color?5.4:2.2,'バックドア','borrow');
+      add(at(1),ante===5?5.3:3.5,'ivから着地','release');
+    }
+    if(last===10&&prev&&prev.q===''){
+      add(at(1),ante===8?8:2,ante===8?'全音上行':'♭VII→主音','release');
+      add(at(4),minor?1:4,minor?'ivへ進む':'IVへ進む','plain');
+      if(minor&&ante===0)add(at(6),5.5,'♭VIへ下行','plain');
+    }
+    if(last===8&&prev&&!isMin(prev)&&!dominant(prev)){
+      offer(10,'',ante===10?1:5,'♭VI→♭VII','borrow');
+      if(minor&&ante===10)add(at(5),5.6,'短調の下行','dominant');
+    }
+    if(prev&&last===0&&stable(prev)){
+      if(context.length===1&&minor)offer(10,'',high?4.8:3.6,'短調の♭VII','plain');
+      if(!minor){
+        if(color)offer(4,'7b9',6.1,'V→'+toName(at(6)),'dominant',at(6));
+        if(nextAfter&&rel(nextAfter)===5)offer(0,'7',8,'V→'+toName(nextAfter),'dominant',nextAfter);
+      }
+      if([7,1,10].includes(ante)){
+        add(at(6),4,minor?'♭VIへ':'主和音の代理','pivot');
+        add(at(2),3,'iiから展開','prepare');
+        if(!minor)offer(4,'7',color?6:3,'V→'+toName(at(6)),'dominant',at(6));
+      }
+    }
+    if(high){
+      for(const d of minor?[1,3,4]:[1,2,4,6]){
+        const a=at(d), q=isMin(a)?'m9':'maj9';
+        offer(rel(a),q,2.7,'9度を加える','extension');
+      }
+      if(!minor)offer(5,'maj7#11',3.9,'IVに♯11','extension');
+      if(minor)offer(5,'6/9',last===0&&stable(prev)&&!recentDominant?10.5:last===0?5.3:1.5,'ドリアンIV','borrow');
+      if(last===5||last===2)offer(7,'9sus4',3.3,'解決を保留','suspend');
+      if(!minor&&last===9)offer(8,'7',4.5,'裏V→'+toName(at(5)),'sub',at(5));
+    }
+    let earlier=null,heard=null;
+    if(smooth)for(const c of context){
+      earlier=heard;
+      heard=upperNotes(c,heard);
+    }
+    const bassStep=prior?bassNote(prev)-bassNote(prior):null;
+    const list=[];
+    for(const {c:base,weight,why,kind,destination} of suggestions.values()){
+      if(nextAfter?.root===base.root)continue;
+      const same=prev&&prev.root===base.root;
+      const parallel=same&&last===5&&!minor&&isMin(base)&&stable(prev);
+      const tonicise=same&&nextAfter&&dominant(base)&&!dominant(prev)&&pc(nextAfter.root-base.root)===5;
+      if(same&&!parallel&&!tonicise&&!(prev.q.includes('sus')&&!base.q.includes('sus')&&kind==='release'))continue;
       const [pull,incoming]=prev?cadence(prev,base):[0,''];
       const [push,outgoing]=nextAfter?cadence(base,nextAfter):[0,''];
-      const target=nextAfter&&dominant(base)&&pc(nextAfter.root-base.root)===5;
-      const sub=nextAfter&&dominant(base)&&pc(nextAfter.root-base.root)===11;
-      const tension=dominant(base)||base.q==='dim7';
-      const step=prev?pc(base.root-prev.root):0;
-      const degreeIndex=degree(base);
-      let value=fit+(parallel?6:prev?movement(prev,base):base.root===state.key?3:0);
+      const shared=prev?common(prev,base):nextAfter?common(base,nextAfter):0;
+      let score=weight+(tonicise?4:parallel?4.3:prev?movement(prev,base):rel(base)===0?2:0);
+      if(smooth&&last===0&&!minor&&rel(base)===7&&stable(prev)&&stable(base))score+=1.8;
+      if(prev&&prev.q==='dim7'&&kind==='dim')continue;
+      if(prev&&tension(prev)&&base.q==='dim7'&&kind!=='release'&&!nextAfter)score-=3;
+      if(prev&&dominant(prev)&&kind==='dim'&&destination&&pc(destination.root-prev.root)===2)score-=2;
+      if(prev&&last===0&&!minor&&kind==='borrow'&&prev.q==='m7'&&rel(base)===3)score+=3.5;
+      if(prev&&last===2&&half(prev)&&rel(base)===7&&dominant(base)&&base.q.includes('b9'))score+=1.3;
+      if(prev&&kind==='release'&&tension(prev)&&!nextAfter)score+=2;
+      if(!prev&&nextAfter&&dominant(nextAfter)&&kind==='prepare')score+=1.5;
+      if(prev&&rel(base)===last&&kind!=='release'&&!tonicise&&!color&&risk<.25)score-=2;
+      if(prev&&kind==='dominant'&&prev.q.includes('sus')&&!pull)score-=1.5;
       if(nextAfter){
-        // A bridge should connect *both* neighbours. Avoid making every
-        // simple insertion an applied dominant or a chromatic approach.
-        value+=movement(base,nextAfter)*.8+(target ? 1.7 : sub ? .9 : 0);
-        if(!colored)value-=r*(nextAfter.q==='7'?4:2.5);
-        if(!prev&&nextAfter.root===pc(state.key+7)&&degreeIndex===2&&stable(base))value+=3;
-        if(!prev&&degreeIndex===1&&stable(base))value+=1.6;
+        score+=movement(base,nextAfter)*.87;
+        if(destination?.root===nextAfter.root)score+=kind==='dominant'?1.4:1;
+        if(destination&&destination.root!==nextAfter.root&&!push)score-=4;
+        if(degree(base)===2&&degree(nextAfter)===5&&stable(base))score+=2.9;
+        if([2,4].includes(degree(base))&&dominant(nextAfter)&&stable(base))score+=1;
+      }else if(phase===3&&stable(base)&&[1,5].includes(degree(base)))score+=1.2;
+      if(prev&&tension(prev)&&!pull&&kind!=='release'){
+        if(tension(base)&&!push)score-=2.7;
+        if(stable(base))score+=shared*.37;
       }
-      if(r>.2)value+=bias*4.2-r*(1-bias);
-      if(colored)value=(value-fit)*.74+3.4*r+.6*fit+(base.q.includes('9')?1.4:0)+(pull>4?2:0);
-      if(!colored&&base.q==='dim7'&&!push)value-=2;
-      if(!colored&&prev&&dominant(prev)&&!pull){
-        // Prefer a diatonic upper-structure pivot to an unrelated chord
-        // when the player chooses not to complete the expected cadence.
-        if(stable(base))value+=shared*.55;
-        else if(!push)value-=1.8;
-      }
-      if(prev&&prev.q.includes('sus')&&step===0&&base.q==='7')value+=3;
-      if(tension&&prev&&dominant(prev)&&!pull&&!push)value-=3;
+      if(!high&&!stable(base)&&kind!=='release')score-=(1-risk)*(risk<.25?3:1.8);
+      if(color&&['borrow','sub','dim','extension','suspend'].includes(kind))score+=1.4;
       if(!nextAfter&&prev){
-        // Reward a clear cadence at the end of a group and avoid repeating
-        // the exact same turnaround immediately after its resolution.
-        if(context.length%4===3&&stable(base)&&(degreeIndex===1||degreeIndex===5))value+=1.2;
-        for(let i=1;i<recent.length;i++){
-          if(recent[i-1].root!==prev.root||recent[i].root!==base.root)continue;
-          value-=pull>=5 ? .5 : 2.2;
-          if(i>=2&&recent[i-2].root===penultimate.root&&pull<5)value-=2.6;
+        const resolving=pull>=5||kind==='release';
+        if(!resolving&&prior?.root===base.root)score-=3;
+        let repeated=0;
+        for(let i=0;i<recent.length-1;i++){
+          if(recent[i].root!==base.root)continue;
+          const recency=(i+1)/recent.length;
+          score-=recency*.75;
+          if(!i||recent[i-1].root!==prev.root)continue;
+          const sameLead=i>=2&&prior?.root===recent[i-2].root;
+          repeated+=(sameLead?6:3)*(recency+.55);
         }
-        if(penultimate?.root===base.root&&pull<5)value-=2.2;
-        if(colored&&base.q.includes('9')&&prev.q.includes('9')&&pull<5)
-          value-=penultimate?.q.includes('9')?4.5:1.8;
-        if(context.length>=2&&pc(context.at(-2).root-state.key)===8&&pc(prev.root-state.key)===10&&base.root===state.key)value+=4;
-        // A descending chromatic chord should not immediately lead back
-        // to the previous root by the same unresolved leading tone.
-        if(base.q==='dim7'&&step===11)value-=3;
+        score-=repeated*(resolving?.18:1);
       }
-      let why=outgoing&&push>=3?outgoing:incoming;
-      if(parallel)why='短三和音へ';
-      else if(sub)why='裏コード解決';
-      else if(target)why=noteName(nextAfter.root,nextAfter.q)+(/^m(?!aj)/.test(nextAfter.q)?'m':'')+'へ解決';
-      else if(nextAfter&&base.q==='dim7'&&pc(nextAfter.root-base.root)===1)why='導音から解決';
-      if(!why){
-        if(r>.4)why=reason.replace(' へ半音上行','へ').replace(' へ導く','へ').replace('同主調から借用','同主調借用');
-        else if(base.q.includes('9'))why='9度で広げる';
-        else if(prev&&step===5)why='五度進行';
-        else if(shared>=2)why='共通音'+shared+'音';
-        else if(prev&&step===11)why='半音下降';
-        else if(prev&&step===2)why='全音上行';
-        else if(prev&&step===10)why='全音下降';
-        else why=['','主和音','属和音の準備','Ⅲ度へ','Ⅳ度へ','属和音','Ⅵ度へ','Ⅶ度へ'][degreeIndex]||'キー内で接続';
+      let c=base,reason=why||incoming||outgoing;
+      if(nextAfter&&push>=3&&kind!=='release'){
+        if(destination?.root===nextAfter.root)reason=why;
+        else reason=outgoing;
       }
-      let c=base;
+      if(!reason){
+        if(prev&&pc(base.root-prev.root)===5)reason='五度進行';
+        else if(shared>=2)reason='共通音'+shared+'音';
+        else reason=['借用和音','主和音','属和音の準備',minor?'平行長調':'主和音の代理',
+          minor?'短調のiv':'IVで広げる','属和音',minor?'♭VIへ':'平行短調',minor?'♭VIIへ':'導音の和音'][degree(base)];
+      }
       if(smooth&&(prev||nextAfter)){
-        let least=Infinity;
-        const n=Math.min(3,QUAL[base.q].notes.length);
-        for(let inv=0;inv<n;inv++){
+        let least=Infinity,top=0;
+        for(let inv=0;inv<Math.min(3,QUAL[base.q].notes.length);inv++){
           const trial=chord(base.root,base.q,inv), mid=upperNotes(trial,heard);
-          const rootCadence=pull>=5&&inv===2?4:0;
-          // A common bass is valuable, but avoid locking every subsequent
-          // bar to one pedal. Continue an established stepwise bass line.
-          const delta=prev?bassNote(trial)-bassNote(prev):0;
-          const contour=bassStep===0&&delta===0?3:
-            bassStep&&Math.abs(bassStep)<=2&&delta*bassStep>0&&Math.abs(delta)<=2?-.8:0;
-          const cost=rootCadence+contour+(prev?linkCost(prev,trial,heard,mid):0)+
-            (nextAfter?linkCost(trial,nextAfter,mid,upperNotes(nextAfter,mid)):0)+[0,.55,1.1][inv];
-          if(cost<least){least=cost;c=trial;}
+          const low=prev?bassNote(trial)-bassNote(prev):0;
+          const nextVoice=nextAfter?upperNotes(nextAfter,mid):null;
+          const pedal=low===0&&bassStep===0?5:low===0&&prior?.root===base.root?2:0;
+          const contour=bassStep&&Math.abs(bassStep)<=2&&low*bassStep>0&&Math.abs(low)<=2?-.8:0;
+          const staticTop=earlier&&earlier.at(-1)===heard.at(-1)&&heard.at(-1)===mid.at(-1)?1:0;
+          const cost=pedal+contour+staticTop+[0,.32,.8][inv]+(pull>=5&&inv===2?2.3:0)+
+            (prev?linkCost(prev,trial,heard,mid):0)+(nextAfter?linkCost(trial,nextAfter,mid,nextVoice):0);
+          if(cost<least){least=cost;c=trial;top=heard?mid.at(-1)-heard.at(-1):nextVoice.at(-1)-mid.at(-1);}
         }
-        value=value*.55-least*1.6+shared*.85+(nextAfter?common(c,nextAfter)*.85:0)+(pull>=5?2:0);
-        if(penultimate?.root===c.root&&pull<5)value-=1.7;
+        score=score*.43-least*(nextAfter?1.08:1.65)+shared*.56+(nextAfter?common(c,nextAfter)*.56:0);
+        if(kind==='release'&&!nextAfter)score+=1.15;
+        if(prev&&tension(prev)&&!pull&&kind!=='release'&&!nextAfter)score-=3.8;
+        if(!stable(base)&&kind!=='release')score-=1.5*(1-risk);
         const low=prev?bassNote(c)-bassNote(prev):bassNote(nextAfter)-bassNote(c);
-        if(!low)why='ベースを保つ';
-        else if(Math.abs(low)<=2)why='低音'+(Math.abs(low)===1?'半音':'全音')+(low<0?'下降':'上行');
-        else if(shared)why='共通音'+shared+'音';
-        else if(c.inv)why='第'+c.inv+'転回形';
-      }
-      const id=ckey(c), kind=c.q==='dim7'?'dim':dominant(c)?'V':r>.4?'borrowed':c.q.includes('9')?'extension':'plain';
-      if(!results.has(id)||results.get(id).score<value)results.set(id,{c,reason:why.slice(0,8),score:value,common:shared,kind});
-    }
-    // Reserve the front page for genuinely different harmonic choices.
-    const sorted=[...results.values()].sort((a,b)=>b.score-a.score);
-    const roots=new Set(),first=[],more=[],types=new Map();
-    while(sorted.length){
-      // Score the menu, too. Four nearly identical ninths or inversions
-      // on the same pedal tone would offer little choice.
-      const item=sorted.shift(),{c,kind}=item, low=bassNote(c);
-      const count=types.get(kind)||0;
-      if(roots.has(c.root)||(kind==='dim'&&count)||(kind==='V'&&count>=2)){
-        more.push(item);
-        continue;
-      }
-      roots.add(c.root);
-      types.set(kind,count+1);
-      first.push(item);
-      if(first.length<6){
-        for(const alt of sorted){
-          if(smooth&&bassNote(alt.c)===low)alt.score-=4;
-          if(colored&&alt.kind===kind)alt.score-=5;
-          if(!smooth&&!colored&&alt.kind===kind)alt.score-=risk*2;
+        if(!same){
+          if(!low&&prior?.root===base.root)score-=1.5;
+          if(!low&&prior&&recent.slice(-5,-1).some(x=>bassNote(x)===bassNote(c)))score-=1.35;
+          if(!low)reason='ベースを保つ';
+          else if(!top)reason='最高音を保つ';
+          else if(Math.abs(top)===1)reason='上声半音'+(top>0?'上行':'下降');
+          else if(Math.abs(low)<=2)reason='低音'+(Math.abs(low)===1?'半音':'全音')+(low<0?'下降':'上行');
+          else if(shared)reason='共通音'+shared+'音';
         }
-        sorted.sort((a,b)=>b.score-a.score);
       }
+      if(nextAfter&&destination&&destination.root!==nextAfter.root&&reason===why)reason=incoming||QUAL[base.q].kind;
+      list.push({c,score,reason:reason.slice(0,8),kind,common:shared});
     }
-    return first.concat(more);
+    // Keep genuinely different options in reach. Apply a diversity cost to
+    // the menu, not the progression: it must never affect a subsequent tap.
+    const order=(a,b)=>b.score-a.score;
+    list.sort(order);
+    const result=[],roots=new Set(),roles=new Set();
+    while(result.length<6){
+      const i=list.findIndex(o=>!roots.has(o.c.root)&&!(o.kind==='dim'&&roles.has('dim')));
+      if(i===-1)break;
+      const chosen=list.splice(i,1)[0];
+      result.push(chosen);roots.add(chosen.c.root);roles.add(chosen.kind);
+      for(const alt of list){
+        if(smooth&&bassNote(alt.c)===bassNote(chosen.c))alt.score-=3.4;
+        if(alt.kind===chosen.kind)alt.score-=color?3.8:1.45;
+        if(alt.reason===chosen.reason)alt.score-=1.5;
+      }
+      list.sort(order);
+    }
+    return result.concat(list);
   }
 
   // Each direction constrains the destination. Search the lead-in from the
   // user's sequence, then choose four contrasting paths through those chords.
-  function makeDevelopments(style='resolve'){
-    const seq=state.sequence, first=seq[0]||state.seed;
-    const {at,options,movement,last,minor,risk,home,dominant,cadence}=harmony(seq,style);
-    const I=at(1), IV=at(4), V=at(5), relative=at(minor?3:6);
-    const target=(offset,q)=>chord(first.root+offset,q);
-    const targetMinor=pitches(first).has(pc(first.root+3));
-    const ii=target(2,targetMinor?'m7b5':'m7'), dom=target(7,targetMinor?'7b9':'7');
-    const iv=home(5,'m7'), backdoor=home(10,'7'), sub=home(1,'7');
-    const routes={
-      resolve:[
-        ['ツー・ファイブ',.15,at(2),V,I],['正格終止',0,V,I],['プラガル終止',0,IV,I],['導音から解決',.35,home(11,'dim7'),I],
-        ['半音下降',.88,sub,I],minor?['全音上行',.5,at(6),at(7),I]:['借用から着地',.7,iv,backdoor,I]
-      ],
-      loop:[
-        ['副属和音で循環',.45,target(9,'7'),ii,dom],['冒頭への助走',0,ii,dom],['サブドミナントから',.12,target(5,targetMinor?'m':''),dom],
-        ['半音上から戻る',.78,ii,target(1,'7')],['導音で折り返す',.5,target(-1,'dim7')],
-        ['余韻を残す',.64,target(5,'m7'),target(10,'7')]
-      ],
-      lift:[
-        ['階段状に上行',.12,at(3),IV,V],['サビへの上行',0,IV,V],['偽終止で広げる',.18,V,at(6)],
-        ['高まりを保留',.32,IV,home(7,'7sus4')],['♭VII から上昇',.6,home(10,''),home(0,'')],
-        ['段階的に上昇',.72,home(8,''),home(10,''),home(0,minor?'m':'')]
-      ],
-      color:minor?[
-        ['半音で着地',.58,home(1,''),I],['長三和音で着地',.45,at(4),home(0,'')],['ドリアンの響き',.5,home(5,''),I],
-        ['短二度の緊張',.78,home(1,''),V],['同主長調へ',.85,home(2,'m7'),V,home(0,'maj7')],
-        ['明暗を交替',.72,home(5,''),home(5,'m'),I]
-      ]:[
-        ['短調の余韻',.44,IV,home(5,'m'),I],['バックドア',.61,iv,backdoor,I],['全音上行',.62,home(8,''),home(10,''),I],
-        ['モーダルな上行',.74,home(8,'maj7'),home(10,'')],['同主短調へ',.8,V,home(0,'m7')],
-        ['借用から解決',.64,home(3,'maj7'),IV]
-      ],
-      jazz:[
-        ['属七で折り返す',.5,home(9,'7'),at(2),V],
-        ['ツー・ファイブ',0,at(2),V,I],['裏コードで着地',.8,at(2),sub,I],
-        minor?['長調へ寄り道',.62,home(2,'m7'),V,I]:['バックドア',.62,iv,backdoor,I],['平行調へ',.52,chord(relative.root+2,minor?'m7':'m7b5'),chord(relative.root+7,'7'),relative],
-        ['ドミナントの連鎖',.5,home(2,'7'),V]
-      ]
-    };
-    // Let an earlier phrase answer itself, altering its destination.
-    // Anchor the answer to the head of the previous four-bar phrase.
-    const response=seq.slice(-4,-2);
-    if(seq.length>=4&&response[0].root!==last.root&&response[0].root!==response[1].root){
-      const destinations={resolve:[V,I],loop:[ii,dom],lift:[IV,V],color:[minor?home(1,''):iv,I],jazz:[sub,I]};
-      const finish=destinations[style];
-      if(finish&&response[1].root!==finish[0].root)
-        routes[style].push(['冒頭モチーフの変奏',.22,response[1],...finish]);
-    }
-    const motifs=new Set(seq.slice(2).map((c,i)=>[seq[i].root,seq[i+1].root,c.root].join(',')));
-    const choices=options.filter(o=>o.riskLevel===0 || o.riskLevel>.2 && o.riskLevel<=risk+.2);
-    // Cache pairwise harmonic distances in the beam search.
+  // Plan backwards from each destination. The possible approaches are in
+  // the project's key, not a major scale transposed to the opening chord.
+  function phraseBank(history,style,seed){
+    const start=!!seed, seq=start?[seed]:history.length?history:[state.seed];
+    const prev=seq.at(-1), first=seq[0], slots=start?3:4;
+    const minor=state.mode==='minor', risk=state.surprise/100;
+    const jazz=style==='jazz', loop=style==='loop', lift=style==='lift';
+    const at=(steps,q,inv=0)=>chord(state.key+steps,q,inv);
+    const rich=jazz||risk>.74||seq.slice(-4).filter(c=>pitches(c).size>=4).length>Math.min(seq.length,4)*.4;
+    const high=rich&&(risk>.69||jazz&&risk>.3||prev.q.includes('9'));
+    const M=rich?'maj7':'', m=rich?'m7':'m';
+    const I=at(0,minor?m:M), II=at(2,minor?'m7b5':m);
+    const III=at(minor?3:4,minor?M:m), IV=at(5,minor?m:M);
+    const V=at(7,minor&&high?'7b9':'7'), VI=at(minor?8:9,minor?M:m);
+    const VII=at(10,''), sus=at(7,'7sus4'), leading=at(11,'dim7');
+    const sub=at(1,'7'), iv=at(5,'m6'), flatVI=at(8,'maj7');
+    const keys=[I,II,III,IV,V,VI,...(minor?[VII]:[])];
+    const withNinth=at(0,minor?'m9':'maj9'), tonic6=at(0,minor?'m6':'6');
+    const jazzTonic=high?withNinth:at(0,minor?'m7':'maj7');
+    const jazzV=minor?at(7,'7b9'):at(7,high&&QUAL['13']?'13':'9');
+    const jazzII=at(2,minor?'m7b5':high?'m9':'m7');
+    const alternate=minor?III:VI;
+    const domOf=c=>chord(c.root+7,high&&/^m(?!aj)/.test(c.q)?'7b9':'7');
+    const iiOf=c=>chord(c.root+2,/^m(?!aj)/.test(c.q)?'m7b5':'m7');
+    const diminished=c=>/^(dim|m[79]b5)/.test(c.q);
+    const dom=c=>/^(7|9|11|13)/.test(c.q);
+    const same=(a,b)=>a.root===b.root&&a.q===b.q;
+    const delta=(a,b)=>pc(b.root-a.root);
+    const rel=c=>pc(c.root-state.key);
+    const half=c=>/^m[79]b5/.test(c.q)||c.q==='dim'&&minor&&rel(c)===2;
+    const graph=minor?[[4,6,7,3],[5],[6,4,7],[5,2,7,1],[1,6],[7,2,4,5],[3,1,6]]:
+      [[6,4,2,3],[5,3],[6,4,2],[5,2,1,3],[1,6],[2,4,5],[1]];
+    const scale=SCALE[state.mode], degree=c=>scale.indexOf(rel(c))+1;
     const weights=new Map();
-    function link(a,b){
-      const id=ckey(a)+'>'+ckey(b);
-      if(!weights.has(id))weights.set(id,movement(a,b));
-      return weights.get(id);
-    }
-    const starts=choices.filter(o=>o.c.root!==last.root).map(o=>({...o,score:o.fit+link(last,o.c)}));
-    const paths=[];
-    for(const [title,level,...end] of routes[style]||routes.resolve){
-      const answer=title==='冒頭モチーフの変奏';
-      let lead=answer?[{notes:[response[0]],score:link(last,response[0])+3}]:
-        starts.map(({c,score})=>({notes:[c],score}));
-      while(lead[0].notes.length+end.length<4){
-        lead=lead.flatMap(({notes,score})=>choices.filter(o=>o.c.root!==notes.at(-1).root).map(o=>({
-          notes:[...notes,o.c],score:score+o.fit+link(notes.at(-1),o.c)
-        }))).sort((a,b)=>b.score-a.score).slice(0,32);
+    // Obligations outrank novelty. An applied seventh leads to its target,
+    // a substitute dominant falls a semitone, and a suspended V may settle on V.
+    function motion(a,b){
+      const id=a.root+':'+a.q+':'+a.inv+'>'+b.root+':'+b.q+':'+b.inv;
+      if(weights.has(id))return weights.get(id);
+      const d=delta(a,b), i=degree(a), j=degree(b);
+      let v=0;
+      if(!d){
+        v=a.q.includes('sus')&&!b.q.includes('sus')?5:
+          i===4&&!dom(a)&&/^m(?!aj)/.test(b.q)!==/^m(?!aj)/.test(a.q)?2.4:-14;
+      }else if(dom(a)){
+        if(d===5)v=dom(b)?3:5;
+        else if(i===5&&j===6)v=3.2;
+        else if(d===11&&i!==5&&j)v=rel(a)===1?4.7:2.4;
+        else if(rel(a)===10&&j===1)v=4;
+        else v=-14;
+      }else if(diminished(a)){
+        v=half(a)&&d===5&&dom(b)?5:d===1?4.8:a.q==='dim7'&&d%3===1&&j?2.2:-14;
+      }else if(i===5&&a.q===''&&j===1)v=4.2;
+      else if(i===4&&j===3&&/^m/.test(b.q)&&!minor)v=4.4;
+      else if(i===1&&j===3)v=2.7;
+      else if(i===1&&d===9&&dom(b))v=3.8;
+      else if(i===1&&j===5&&b.inv===1)v=4;
+      else if(i===5&&a.inv===1&&j===6)v=4;
+      else if(i===2&&j===5&&b.q.includes('sus'))v=3.6;
+      else if(i===4&&!minor&&/^m(?!aj)/.test(a.q)&&j===1)v=4;
+      else if(rel(a)===8&&rel(b)===10||rel(a)===10&&j===1)v=3.8;
+      else if(d===5&&dom(b))v=3.8;
+      else{
+        const order=i&&j?graph[i-1].indexOf(j):-1;
+        v=order<0?(d===5?2.4:.4):3.2-order*.42;
       }
-      for(const {notes,score} of lead){
-        if(notes.at(-1).root===end[0].root)continue;
-        const full=notes.concat(end);
-        // A repeated root may mark IV–iv, never the accidental duplication
-        // of the exact same bar where the lead-in meets the cadence.
-        if(full.some((c,i)=>i>0&&ckey(c)===ckey(full[i-1])))continue;
-        const roots=new Set(full.map(c=>c.root));
-        if(roots.size<3 || seq.length>=4 && full.every((c,i)=>c.root===seq.at(i-4).root))continue;
-        const joined=[last,...full];
-        const chains=full.filter((c,i)=>dominant(c) && dominant(joined[i])).length;
-        const repeated=full.slice(2).filter((c,i)=>motifs.has([full[i].root,full[i+1].root,c.root].join(',')));
-        const unresolved=joined.slice(0,-1).filter((a,i)=>{
-          const b=joined[i+1];
-          if(!dominant(a)&&a.q!=='dim7')return false;
-          if(a.q==='dim7')return pc(b.root-a.root)%3!==1;
-          return !cadence(a,b)[0]&&![5,11].includes(pc(b.root-a.root));
-        }).length;
-        const echo=full.slice(0,3).every((c,i)=>c.root===seq.at(i-3)?.root);
-        if(echo)continue;
-        const ab=pc(full[0].root-last.root),pickup=dominant(last)&&[5,11].includes(ab);
-        const duplicate=full.slice(2).filter((c,i)=>c.root===full[i].root).length;
-        // Reward resolving a hanging V on the next downbeat. Penalize
-        // two-bar ping-pong and copying an entire familiar turnaround.
-        const rating=(score+link(notes.at(-1),end[0]))/(notes.length+1)
-          +level*(risk*8-4)+(roots.size-4)*1.2-chains*(style==='jazz'?.25:1.25)
-          -repeated.length*1.1-unresolved*4-duplicate*2.2+(pickup ? .8 : 0)+(answer ? .5 : 0);
-        paths.push({title,desc:full.map(compactName).join(' → '),notes:full,score:rating});
-      }
+      if(d===5&&a.q.startsWith('m')&&dom(b))v+=.6;
+      if(dom(b)&&delta(b,I)===5&&i===2)v+=1;
+      weights.set(id,v);
+      return v;
     }
-    const picks=[];
-    while(picks.length<4 && paths.length){
-      paths.sort((a,b)=>b.score-a.score);
-      const best=paths.shift();
-      if(picks.some(p=>p.title===best.title||p.desc===best.desc))continue;
-      picks.push(best);
-      for(const p of paths){
-        if(p.notes[0].root===best.notes[0].root)p.score-=2.6;
-        if(p.notes[1].root===best.notes[1].root)p.score-=1;
-      }
-    }
-    return picks;
-  }
 
-  const templates=[
-    {title:'柔らかな循環',desc:'安定と余白',changes:[{d:9},{d:5},{d:7,quality:'7'}]},
-    {title:'メロウな遠回り',desc:'3度関係と陰影',changes:[{d:4,quality:'7'},{d:9,quality:'m7'},{d:5,quality:'maj7'}]},
-    {title:'少しひねったポップ',desc:'♭VIIを経由',changes:[{d:10,quality:''},{d:5},{d:7,quality:'7'}]},
-    {title:'浮遊する4小節',desc:'借用と色彩',changes:[{d:3,quality:'maj7'},{d:10,quality:''},{d:5,quality:'m7'}]},
-    {title:'緊張を置いていく',desc:'♭VI → ♭VII',changes:[{d:8,quality:'maj7'},{d:10,quality:''},{d:7,quality:'7b9'}]},
-    {title:'ジャズ的な回り道',desc:'ii → V → I',changes:[{d:2,quality:'m7'},{d:7,quality:'7'},{d:0,quality:'maj7'}]},
-    {title:'平行の影',desc:'同じ音の色を変える',changes:[{d:5,quality:''},{d:5,quality:'m'},{d:0,quality:'maj7'}]}
-  ];
-  function functionalPath(seed){
-    // The first suggestion follows the selected chord's actual scale degree.
-    // This avoids incorrectly transposing I-vi-IV-V to ii-vi-iii-V when ii is selected.
-    const ds=diatonics();const degree=ds.findIndex(x=>x.root===seed.root);
-    if(degree<0)return null;
-    const map=state.mode==='major'
-      ? [[5,3,4],[4,0,5],[5,3,4],[0,1,4],[5,3,0],[3,0,4],[0,3,4]]
-      : [[5,2,4],[4,0,5],[6,0,3],[4,0,5],[0,5,2],[6,0,3],[2,5,4]];
-    return map[degree].map((d,i)=>{
-      const scaleChord=ds[d];let q=scaleChord.q;
-      if(d===4 && (i===1||i===2))q='7';
-      return chord(scaleChord.root,q);
-    });
+    // The opening pivot can resolve an arbitrary user-entered dominant,
+    // including a V of a chord outside the current scale.
+    const pivots=keys.slice();
+    function pivot(c){if(!pivots.some(x=>same(x,c)))pivots.push(c);}
+    if(dom(prev)){
+      // Prefer an in-key destination over inventing a parallel major chord.
+      const r=pc(prev.root+5);
+      if(!keys.some(c=>!diminished(c)&&[5,11].includes(delta(prev,c))))pivot(chord(r,M));
+      if(!keys.some(c=>c.root===r)&&rel(prev)!==1)pivot(chord(r,M));
+      if(minor&&rel(prev)===7)pivot(at(0,'m6'));
+    }
+    if(diminished(prev)){
+      if(half(prev)){
+        pivot(chord(prev.root+5,'7'));
+        // Supply the resolution after a half-diminished chord in a remote key.
+        const target=chord(prev.root+10,'m7');
+        if(!keys.some(c=>c.root===target.root))keys.push(target);
+      }
+      else if(!keys.some(c=>delta(prev,c)===1))pivot(chord(prev.root+1,M));
+    }
+    if(prev.q.includes('sus'))pivot(chord(prev.root,rel(prev)===7?'7':''));
+    const tails=[];
+    function add(title,level,...line){if(line.length<=slots)tails.push({title,level,line});}
+    if(start||style==='resolve'){
+      add('ツー・ファイブ',.12,II,V,I);
+      add('属七から着地',0,V,I);
+      add('変格終止',.1,IV,I);
+      add('導音から着地',.38,leading,I);
+      add('保留を解く',.22,sus,V,I);
+      add(minor?'フリジアの響き':'短調からの借用',.57,minor?at(1,''):iv,I);
+      add('半音下降で着地',.74,jazzII,sub,jazzTonic);
+      add('全音ずつ上行',.67,flatVI,VII,I);
+      add('ドミナントの連鎖',.56,at(2,'7'),V,I);
+      add('属音を保つ',.25,chord(I.root,I.q,2),V,I);
+    }
+    if(start){
+      // A ii, iiø, or applied V of V can complete its own cadence before
+      // the final measure turns toward another destination.
+      if(rel(prev)===2||dom(prev)&&rel(prev)!==1||diminished(prev)){
+        const d=diminished(prev)&&!half(prev)?1:5;
+        const local=keys.find(c=>delta(prev,c)===d)||chord(prev.root+d,'');
+        for(const [title,level,after] of [
+          ['余白を残す',.09,VI],['下属和音へ',.15,IV],['短調へ寄り道',.31,minor?III:iv],
+          ['平行調を予告',.45,domOf(alternate)],['次の循環へ',.34,II],
+          ['明暗を変える',.61,flatVI],['全音下へ',.58,VII],['属音へ戻る',.19,V]
+        ])add(title,level,local,I,after);
+      }
+      if(prev.root===I.root)add('低音を下げる',.18,minor?VII:at(7,'',1),VI,minor?V:at(4,m,1));
+      if(!minor){
+        add('上行して短調へ',.24,IV,V,VI);
+        add('下行から属音へ',.13,VI,IV,V);
+        if(prev.root===I.root)add('低音を半音でつなぐ',.42,at(7,'',1),at(0,'7',3),at(5,'',1));
+        add('三度から五度へ',.14,III,VI,II);
+        add('長調から短調へ',.34,IV,domOf(alternate),alternate);
+      }
+      add('主和音でひと息',.13,I,IV,V);
+      add('主和音から循環',.25,I,II,V);
+      add('サブドミナントへ寄る',.2,I,VI,IV);
+      add('下属調から戻る',.41,domOf(IV),IV,I);
+      add('四度進行で展開',.32,domOf(alternate),alternate,minor?VI:II);
+      add('順次進行で上昇',.18,III,IV,V);
+      add('循環進行',.12,VI,II,V);
+      add('平行調へ',.4,iiOf(alternate),domOf(alternate),alternate);
+      add('副属七で引き寄せる',.54,domOf(IV),IV,V);
+      add('余韻を残す',.35,IV,sus);
+      add('偽終止',.23,V,VI);
+      add('平行調から戻る',.28,alternate,IV,V);
+      add('平行調の響き',.3,domOf(alternate),alternate);
+      add('サブドミナントへ',.4,domOf(IV),IV);
+      if(!minor)add('短い循環',.41,domOf(II),II,V);
+      add('半音でつなぐ',.58,at(1,'dim7'),II,V);
+      add('属音に進む',.15,II,V);
+      add('明暗の交替',.63,at(5,''),at(5,'m'),I);
+      add('ドミナントを強調',.34,at(2,'7'),V);
+      add('借用で広げる',.72,at(3,'maj7'),flatVI,VII);
+      add('ゆるやかに上行',.5,flatVI,VII);
+      if(minor)add('平行長調へ',.22,IV,at(10,'7'),III);
+      else add('バックドア',.69,at(5,'m7'),at(10,'7'),jazzTonic);
+    }
+    if(loop){
+      // A half-diminished, suspended or dominant opening is not a new tonic.
+      // Bring back its predominant context rather than a spurious new key.
+      const unstable=diminished(first)||dom(first)||first.q.includes('sus');
+      if(unstable){
+        // Preserve enough different ways back even if a suspended tonic
+        // or diminished first bar rules out ending on the tonic's root.
+        add('前属和音へ',.08,II);
+        add('平行調の和音へ',.26,alternate);
+        add('下属和音で待つ',.14,IV);
+        add('五度進行を続ける',.32,III,VI);
+        add('順次上行で接続',.37,III,IV);
+        add('低音を下げて接続',.41,IV,III);
+        if(diminished(first)){
+          add('主和音から戻る',.1,V,I);
+          add('平行調から接続',.24,domOf(alternate),alternate);
+          add('変格終止を挟む',.16,IV,I);
+          add('半音から着地',.67,sub,I);
+          add('予備和音へ',.18,alternate,IV);
+          add('上行で戻る',.56,flatVI,VII,I);
+          add('半音で橋渡し',.46,IV,at(0,minor?'m6':'6'));
+        }else{
+          const before=chord(first.root+7,'m7');
+          add('ツー・ファイブへ',.24,before);
+          add('属七を連ねる',.62,domOf(first));
+          add('導音から戻る',.49,chord(first.root-1,'dim7'));
+          add('半音上から戻る',.79,chord(first.root+1,'7'));
+          add('下属和音を挟む',.12,I,IV);
+          add('平行調から接続',.25,alternate,II);
+          add('低音でつなぐ',.2,IV,II);
+        }
+      }else{
+        const ii=iiOf(first), v=domOf(first), ivLocal=chord(first.root+5,'m7');
+        add('冒頭へ循環',.18,ii,v);
+        add('属七で折り返す',.05,v);
+        add('冒頭の導音へ',.41,chord(first.root-1,'dim7'));
+        add('裏コードで戻る',.78,ii,chord(first.root+1,'7'));
+        add('短い助走',.27,chord(first.root+7,'7sus4'),v);
+        if(!diminished(ii))add('五度の連鎖',.61,domOf(ii),ii,v);
+        add('変格でつなぐ',.22,chord(first.root+5,/^m(?!aj)/.test(first.q)?'m':''));
+        if(!/^m(?!aj)/.test(first.q))add('短調の余韻',.53,ivLocal);
+        add('バックドア',.65,ivLocal,chord(first.root+10,'7'));
+      }
+    }
+    if(lift){
+      add('上行してサビへ',.1,III,IV,V);
+      add('属音で待つ',0,IV,V);
+      add('偽終止で広げる',.2,V,VI);
+      add('高まりを保留',.35,IV,sus);
+      add('低音を登る',.26,at(0,minor?'m':'',1),IV,V);
+      add('借用から上行',.66,flatVI,VII,I);
+      add('属和音を強調',.43,at(2,'7'),V);
+      add('半音上から属音へ',.72,at(8,'7'),V);
+      add('保留から属七へ',.25,sus,V);
+      add('高音へ広がる',.44,VI,sus);
+    }
+    if(style==='color'){
+      add('同主調を行き来',.27,at(5,''),at(5,'m'),I);
+      add('リディアンの響き',.39,at(5,QUAL['maj7#11']?'maj7#11':'maj9'),V,I);
+      add('全音でせり上がる',.44,flatVI,VII,I);
+      add('半音で着地',.48,at(1,'maj7'),I);
+      add('半音下降の裏コード',.73,jazzII,sub,I);
+      add('短調のツー・ファイブ',.32,at(2,'m7b5'),at(7,'7b9'),I);
+      add('同主調へ寄り道',.53,I,minor?at(5,''):iv);
+      add('全音で上行',.49,flatVI,VII);
+      add('短二度の引力',.64,sub,I);
+      add('借用の余韻',.69,I,at(3,'maj7'));
+      add('下属和音の陰影',.22,at(5,''),iv);
+      add('借用の連なり',.69,at(3,'maj7'),flatVI,VII);
+      add('ナポリの六度',.86,at(1,'',1),V,I);
+      if(minor){
+        add('光の差す終止',.4,V,at(0,''));
+        add('ドリアンの響き',.32,at(5,''),I);
+        add('同主長調へ',.61,at(2,'m7'),V,at(0,'maj7'));
+      }else{
+        add('バックドア',.56,at(5,'m7'),at(10,'7'),I);
+        add('短調に転じる',.54,V,at(0,'m'));
+        add('短調の余韻',.3,iv,I);
+      }
+    }
+    if(jazz){
+      add('ツー・ファイブ',.08,jazzII,jazzV,jazzTonic);
+      add('裏コードで解決',.55,jazzII,sub,tonic6);
+      add('平行調への終止',.32,iiOf(alternate),domOf(alternate),alternate);
+      add('属七をつなぐ',.36,at(2,'7'),jazzV);
+      add('半音でアプローチ',.61,at(1,'dim7'),jazzII,jazzV);
+      add('6度で落ち着く',.16,jazzV,tonic6);
+      add('半音ずつ下降',.89,at(3,'7'),jazzII,sub);
+      add('下属調へ',.46,iiOf(IV),domOf(IV),IV);
+      add('保留で折り返す',.27,jazzII,at(7,QUAL['9sus4']?'9sus4':'7sus4'));
+      add('五度で折り返す',.41,domOf(IV),IV,II,jazzV);
+      if(!minor){
+        add('副属七を挟む',.43,domOf(VI),VI,jazzII,jazzV);
+        add('半音で接近',.56,at(3,'7'),at(2,'m9'),at(1,'7'),tonic6);
+      }
+      add('半音で解決',.53,sub,jazzTonic);
+      add('副属七で転じる',.45,domOf(alternate),alternate);
+      add('代理和音で折り返す',.54,jazzII,sub);
+      add('ツー・ファイブで待つ',.19,jazzII,jazzV);
+      if(!minor)add('バックドア',.64,at(5,'m7'),at(10,'7'),jazzTonic);
+    }
+
+    // An imported iiø may tonicize a remote key. Give it a genuine
+    // local minor iiø–V–i even if the destination lies outside our scale.
+    if(half(prev)){
+      const v=chord(prev.root+5,'7b9'), i=chord(prev.root+10,'m7');
+      const local=(n,q)=>chord(i.root+n,q);
+      if(start){
+        add('短調の六度へ',.22,v,i,local(8,'maj7'));
+        add('短調の下属和音へ',.19,v,i,local(5,'m7'));
+        add('平行長調へ',.21,v,i,local(3,'maj7'));
+        add('短調で折り返す',.25,v,i,local(10,''));
+        add('短調の保留',.32,v,i,local(7,'7sus4'));
+        add('六度を上げる',.52,v,i,local(5,''));
+        add('属七でつなぐ',.37,v,i,local(10,'7'));
+      }else if(i.root!==I.root){
+        const ii=local(2,'m7b5'), bVI=local(8,'maj7'), iv=local(5,'m7');
+        const leads=loop?[
+          ['短調から循環',.15,ii,domOf(first)],['導音で折り返す',.35,iv,chord(first.root-1,'dim7')],
+          ['同じ音をつなぐ',.34,bVI,local(3,'maj7')],['借用で折り返す',.48,iv,chord(first.root+1,'7')],
+          ['五度で冒頭へ',.19,iiOf(first),domOf(first)],['下属和音へ',.26,bVI,iv]
+        ]:style==='resolve'?[
+          ['主調に戻る',.18,V,I],['下属和音を経る',.21,IV,I],['半音で解決',.5,sub,I],
+          ['導音から着地',.28,leading,I],['借用から解決',.54,minor?VII:iv,I]
+        ]:lift?[
+          ['主調の属音へ',.15,IV,V],['短調から上昇',.24,bVI,local(10,'')],
+          ['保留でつなぐ',.25,II,sus],['属七を強調',.48,at(2,'7'),V],['下属和音へ',.24,III,IV]
+        ]:jazz?[
+          ['主調へ折り返す',.19,jazzII,jazzV],['平行調を目指す',.4,iv,local(10,'7')],
+          ['半音上から接近',.56,jazzII,sub],['短調で折り返す',.28,ii,v],
+          ['借用和音で着地',.61,sub,jazzTonic]
+        ]:[
+          ['長調の響きへ',.2,bVI,local(10,'')],['同主調を行き来',.29,local(5,''),iv],
+          ['短二度で着地',.66,sub,I],['長調から借用',.3,local(5,''),local(10,'')],
+          ['短調から借用',.47,flatVI,VII]
+        ];
+        for(const [title,level,x,y] of leads)add(title,level,v,i,x,y);
+      }
+    }
+
+    // Repeat a phrase head only if its answer changes. Preserve any edited
+    // notes and inversion in that head, including voicings outside the library.
+    const echo='前半に応える';
+    if(!start&&seq.length>=4){
+      const head=seq.slice(-4,-2);
+      const reply=style==='resolve'?[V,I]:lift?[IV,sus]:jazz?[sub,jazzTonic]:
+        loop?diminished(first)?[V,I]:dom(first)?[IV,II]:[iiOf(first),domOf(first)]:[minor?at(5,''):iv,I];
+      if(!same(head[0],prev)&&!same(head[1],reply[0]))add(echo,.36,...head,...reply);
+    }
+    const cells=new Set();
+    for(let i=0;i+2<seq.length;i++)cells.add(seq.slice(i,i+3).map(c=>c.root).join());
+    const starts=[[{notes:[],cost:0}]];
+    for(let len=1;len<=Math.max(...tails.map(t=>slots-t.line.length));len++){
+      const bridge=[];
+      for(const p of starts[len-1]){
+        const left=p.notes.at(-1)||prev;
+        for(const c of len===1?pivots:keys){
+          if(same(c,left))continue;
+          const cost=p.cost+motion(left,c)-(p.notes.some(x=>x.root===c.root)?3:0);
+          bridge.push({notes:[...p.notes,c],cost});
+        }
+      }
+      starts.push(bridge.sort((a,b)=>b.cost-a.cost).slice(0,24));
+    }
+    const candidates=[];
+    for(const {title,level,line} of tails){
+      const answering=title===echo;
+      const paths=[];
+      for(const {notes:lead,cost} of starts[slots-line.length]){
+        const path=lead.concat(line);
+        const all=[prev,...path];
+        if(all.some((x,i)=>i>0&&same(x,all[i-1])))continue;
+        if(loop&&path.at(-1).root===first.root)continue;
+        const roots=(start?all:path).map(c=>c.root);
+        if(!start&&seq.length>=4&&roots.every((r,i)=>r===seq.at(i-4).root))continue;
+        const unique=new Set(roots).size;
+        const answer=start?all:path;
+        let score=cost;
+        for(let i=lead.length;i<slots;i++)score+=motion(all[i],path[i]);
+        score/=slots;
+        if(loop)score+=motion(path.at(-1),first)*.36;
+        // A path with a compulsory incoming resolution gets priority even
+        // when its last two bars have a less familiar cadence.
+        score+=motion(prev,path[0])*.47;
+        if(lift)score+=path.slice(1).reduce((s,c,i)=>s+Number([1,2].includes(delta(path[i],c)))*.48,0);
+        const duplicate=roots.slice(2).filter((r,i)=>r===roots[i]).length;
+        const repeats=[roots.slice(0,3),roots.slice(1,4)].filter(c=>cells.has(c.join())).length;
+        score-=duplicate*1.12+Math.max(0,3-unique)*3.4+repeats*1.18;
+        if(roots[0]===roots[3]&&start)score-=.65;
+        if(all.some((a,i)=>i<slots&&motion(a,path[i])<0))score-=24;
+        if(all.some((a,i)=>i<slots&&dom(a)&&motion(a,path[i])<0))score-=30;
+        if(loop&&motion(path.at(-1),first)<0)score-=20;
+        if(!start&&answer[0].root===answer.at(-1).root&&unique<4)score-=.4;
+        if(start&&title==='低音を下げる')score+=1;
+        if(jazz&&title==='ツー・ファイブ')score+=1;
+        if(style==='color'&&title==='リディアンの響き')score+=.85;
+        if(start&&rel(prev)===2&&path[0].root===V.root&&path[1].root===I.root&&!dom(path[1]))score+=3;
+        if(start&&path[0].q.includes('sus')&&path[0].root===path[1].root)score-=.8;
+        if(style==='resolve'&&path[1].root===II.root&&path[2].root===V.root)score+=.65;
+        if(dom(prev)&&rel(prev)===7&&path[0].root===I.root)score+=.8;
+        if(dom(prev)&&rel(prev)===1&&path[0].root===I.root&&!dom(path[0]))score+=1.5;
+        if(jazz&&path[2].root===V.root&&path[1].root===II.root)score+=1;
+        if(title==='保留を解く')score-=1;
+        if(seq.length>1&&delta(prev,path[0])===6)score-=2.2;
+        if(unique<3)score-=5;
+        if(style==='lift'&&title==='上行してサビへ')score+=1.3;
+        if(start&&rel(prev)===0&&title==='下行から属音へ')score+=1.38;
+        if(start&&rel(prev)===0&&title==='循環進行')score+=1.2;
+        if(start&&title==='短い循環'&&risk<.5)score-=.75;
+        if(!start&&seq.length>1&&path[0].root===seq.at(-2).root)score-=.82;
+        if(answering)score+=2.1;
+        score+=level*(risk-.46)*5.6;
+        if(!start&&all[1].root===prev.root&&!prev.q.includes('sus'))score-=.7;
+        if(lead.length>0){
+          // A bridge across a key change is earned by a pivot or guide tone.
+          const a=lead.at(-1), b=line[0];
+          if(delta(a,b)===6&&!dom(b))score-=2;
+          if(a.root===b.root&&!same(a,b))score-=1;
+        }
+        const id=answer.map(c=>c.root+':'+c.q).join('|');
+        paths.push({title,id,score,roots,notes:answer});
+      }
+      candidates.push(...paths.sort((a,b)=>b.score-a.score).slice(0,5));
+    }
+    // Use actual register and top note, not just pitch classes. Look ahead
+    // across the whole phrase; a smooth first step can strand the next voice.
+    const before=seq.slice(-8).reduce((v,c)=>upperNotes(c,v),null);
+    const gap=(a,b)=>a.reduce((sum,n)=>{
+      let nearest=24;
+      for(const k of b)nearest=Math.min(nearest,Math.abs(k-n));
+      return sum+nearest;
+    },0)/a.length;
+    function voice(p){
+      const head=start?[prev]:[];
+      let beam=[{left:prev,upper:before,voiced:head,penalty:0,used:false}];
+      for(let i=Number(start);i<4;i++){
+        const c=p.notes[i], next=[];
+        const fixed=i===3||c.inv||c.notes||diminished(c)||p.title===echo&&i<2||
+          p.title==='循環進行'||p.title==='下行から属音へ'||
+          (p.title.includes('低音')||p.title.includes('上行')||p.title.includes('半音'))||
+          p.notes[i+1]?.root===c.root;
+        const options=[c];
+        if(!fixed&&(!dom(c)||rel(c)===7&&!c.q.includes('sus')))options.push(chord(c.root,c.q,1));
+        for(const b of beam)for(const x of options){
+          if(x!==c){
+            if(b.used||dom(b.left)&&delta(b.left,x)===5)continue;
+            const approach=bassNote(x)-bassNote(b.left);
+            const exit=bassNote(p.notes[i+1])-bassNote(x);
+            if(dom(x)&&!(p.notes[i+1].root===I.root&&Math.abs(approach)<=2&&exit===1))continue;
+            if(Math.abs(approach)>4||Math.abs(exit)>4||!approach||!exit)continue;
+          }
+          const upper=upperNotes(x,b.upper);
+          const move=Math.abs(bassNote(x)-bassNote(b.left));
+          const top=Math.abs(upper.at(-1)-b.upper.at(-1));
+          const cost=(gap(upper,b.upper)+gap(b.upper,upper))*.5+.16*top+
+            .26*move+(move>7?1.25:0)+(x!==c?1.5:0)+(move===0?.85:0);
+          next.push({left:x,upper,voiced:[...b.voiced,x],penalty:b.penalty+cost,used:b.used||x!==c});
+        }
+        beam=next.sort((a,b)=>a.penalty-b.penalty).slice(0,3);
+      }
+      const best=beam[0];
+      p.notes=best.voiced;
+      p.score-=best.penalty*.095;
+    }
+    // Give each idea a different trajectory. A single reharmonised extension
+    // or a new inversion of an otherwise identical path is not a new route.
+    const picks=[];
+    candidates.sort((a,b)=>b.score-a.score);
+    // Scores are upper bounds until a voicing is assigned. Refine only
+    // the current leader before comparing it with challengers.
+    const voiced=new Set();
+    while(picks.length<(start?7:4)&&candidates.length){
+      candidates.sort((a,b)=>b.score-a.score);
+      const best=candidates[0];
+      if(picks.some(p=>p.title===best.title||p.id===best.id)){candidates.shift();continue;}
+      if(!voiced.has(best)){
+        voice(best);
+        voiced.add(best);
+        continue;
+      }
+      candidates.shift();
+      picks.push(best);
+      for(const p of candidates){
+        const n=best.roots.filter((r,i)=>r===p.roots[i]).length;
+        if(n===4)p.score-=13;
+        if(n===3)p.score-=2.9;
+        if(p.roots[Number(start)]===best.roots[Number(start)])p.score-=dom(prev)||diminished(prev)?1.04:1.22;
+        if(p.roots[2]===best.roots[2])p.score-=1;
+        if(start&&p.roots[3]===best.roots[3])p.score-=1.1;
+      }
+    }
+    return picks.map(({title,notes})=>({title,notes:clone(notes),desc:notes.map(name).join(' → ')}));
   }
-  function makePhrases(seed){return templates.map((t,i)=>({title:t.title,desc:t.desc,notes:[clone(seed),...((i===0?functionalPath(seed):null) || t.changes.map(x=>chord(seed.root+x.d,x.quality!==undefined?x.quality:compatibleQ(pc(seed.root+x.d)))))]}));}
+  function makeDevelopments(style='resolve'){
+    return phraseBank(state.sequence,Object.hasOwn(DEVELOPMENT_STYLES,style)?style:'resolve');
+  }
+  function makePhrases(seed=state.seed){return phraseBank([],'start',seed);}
 
   function variations(target){
     const {root:r,q}=target;
-   let candidates=[];const add=(c,title)=>{if(ckey(c)!==ckey(target) && !candidates.some(x=>ckey(x.c)===ckey(c)))candidates.push({c,title})};
-   const minor=/^m(?!aj)/.test(q);
-   const dominant=['7','7b9','7#9','9','11','7sus4'].includes(q);
-   const seven=q==='m'?'m7':q===''?(pc(r-state.key)===7?'7':'maj7'):
-     dominant?'9':q==='dim'?'dim7':minor?'m9':'maj9';
-   add(chord(r,seven),'7th / 9th に広げる');
-   add(chord(r,minor?'madd9':'add9'),'9th の余韻');
-   add(chord(r,minor?'':'m'),'同じ根音で陰影を変える');
-   add(chord(r,'sus4'),'3度を保留する');
-   add(chord(r,minor?'m6':'6'),'6th の響き');
-   add(chord(r,dominant?'7b9':'7'),dominant?'短9度で緊張を加える':'属七に変える');
-   if(dominant)add(chord(r+6,'7'),'裏コードに置き換える');
-   for(const choice of inversionChoices(target,upperNotes(target))){
-     if(choice.c.inv!==target.inv)add(choice.c,choice.label);
-   }
-   return candidates;
+    const candidates=[];
+    const add=(c,title)=>{
+      if(ckey(c)!==ckey(target)&&!candidates.some(x=>ckey(x.c)===ckey(c)))candidates.push({c,title});
+    };
+    const offer=(quality,title)=>add(chord(r,quality),title);
+    const minor=/^m(?!aj)/.test(q),third=pitches(target).has(pc(r+4));
+    const dominant=third&&pitches(target).has(pc(r+10));
+    const diminished=q.startsWith('dim')||q==='m7b5'||q==='m9b5';
+    if(diminished){
+      offer('m7b5','ハーフディミニッシュ');
+      offer('dim7','減七に変える');
+      offer('m9b5','半減七に9度を加える');
+      add(chord(r-4,'7b9'),'導音を含む属七に変える');
+    }else if(q.includes('sus')){
+      offer('7sus4','保留した属七');
+      offer('9sus4','9度を重ねる');
+      offer('13sus4','13度で広げる');
+      offer(q==='sus2'||q==='sus4'?'':q==='maj7sus4'?'maj7':'7','保留を解く');
+    }else if(dominant){
+      offer('9','9度を重ねる');
+      offer('13','13度で広げる');
+      offer('7b9','短9度で緊張を加える');
+      offer('7#11','増11度で色を変える');
+      offer('9sus4','3度を保留する');
+      add(chord(r+6,'7'),'裏コードに置き換える');
+    }else{
+      const natural=compatibleQ(r,true);
+      offer(minor?'m7':natural==='7'?'7':'maj7','7th に変える');
+      offer(minor?'m9':natural==='7'?'9':'maj9','9度を重ねる');
+      offer(minor?'madd9':'add9','三和音に9度を加える');
+      offer(minor?'m6/9':'6/9','6度と9度を重ねる');
+      offer(minor?'m11':'maj7#11',minor?'11度で広げる':'増11度の浮遊感');
+      offer(minor?'':'m','同じ根音で陰影を変える');
+      offer('sus4','3度を保留する');
+    }
+    for(const choice of inversionChoices(target,upperNotes(target))){
+      if(choice.c.inv!==target.inv)add(choice.c,choice.label);
+    }
+    return candidates;
   }
 
   function upperNotes(c,prev=null){
@@ -1538,17 +2103,7 @@ nav button svg { width:22px; height:22px }
     chordShapes.set(mask,{suffix,q,order:tones.map(pc),penalty});
   }
   for(const q of QUALITY_ORDER)registerShape(q,QUAL[q].notes);
-  for(const [suffix,tones] of Object.entries({
-    '5':[0,7], '(b5)':[0,4,6], '7b5':[0,4,6,10], '7#5':[0,4,8,10],
-    'maj7b5':[0,4,6,11], 'maj7#5':[0,4,8,11], 'dimMaj7':[0,3,6,11],
-    '7sus2':[0,2,7,10], 'maj7sus4':[0,5,7,11], '9sus4':[0,5,7,10,14],
-    'add11':[0,4,7,17], 'madd11':[0,3,7,17], 'add#11':[0,4,7,18],
-    '6/9':[0,4,7,9,14], 'm6/9':[0,3,7,9,14], 'mMaj9':[0,3,7,11,14],
-    '9b5':[0,4,6,10,14], '9#5':[0,4,8,10,14], 'm9b5':[0,3,6,10,14],
-    '7#11':[0,4,7,10,18], 'maj7#11':[0,4,7,11,18], 'maj9#11':[0,4,7,11,14,18],
-    'm7(11)':[0,3,7,10,17], '7(b13)':[0,4,7,10,20], '7(13)':[0,4,7,10,21],
-    '13':[0,4,7,10,14,21], 'm13':[0,3,7,10,14,21], 'maj13':[0,4,7,11,14,21]
-  }))registerShape(suffix,tones,1);
+  registerShape('(b5)',[0,4,6],1);
   for(const q of ['','m','7','m7','maj7','mMaj7','9','m9','maj9','11','m11','7b9','7#9']){
     registerShape(q+'(no5)',QUAL[q].notes.filter(n=>n!==7),8);
   }
@@ -1564,7 +2119,9 @@ nav button svg { width:22px; height:22px }
       if(!shape)continue;
       // Keep names stable when inverting e.g. C6 and Am7, which share the same notes.
       const sameRoot=root===prior?.root;
-      const rank=(sameRoot?(shape.q===prior.q?9:3):0)+(root===bass?4:0)
+      // Older projects store a nearest quality for extended shapes.
+      // Resolve those from the MIDI pitches, keeping the original root.
+      const rank=(sameRoot?(prior.restore?14:shape.q===prior.q?9:3):0)+(root===bass?4:0)
         +(root===state.key?1:0)-shape.penalty;
       if(rank<=score)continue;
       score=rank;
@@ -2268,8 +2825,8 @@ nav button svg { width:22px; height:22px }
   }
   // A single room for all instruments in a pass. Changing the palette
   // keeps the same stereo soundstage and lets the outgoing voice decay.
-  function updateToneMix(immediate=false){
-    const chain=rooms.get(musicBus);
+  function updateToneMix(immediate=false,bus=musicBus){
+    const chain=rooms.get(bus);
     if(!chain)return;
     const amount=Math.max(0,Math.min(1,(state.room??28)/100));
     const tone=Math.max(-1,Math.min(1,((state.tone??50)-50)/50));
@@ -2297,7 +2854,7 @@ nav button svg { width:22px; height:22px }
       shelf.connect(lowCut);lowCut.connect(air);wet.connect(bus);
       chain={body,shelf,direct,wet,air,sends:new Map()};
       rooms.set(bus,chain);
-      updateToneMix(true);
+      updateToneMix(true,bus);
       // Pan the early reflections off centre, leaving space for the dry attack.
       for(const [time,side,level] of [[.013,-.73,.23],[.019,.77,.19],[.035,-.3,.12]]){
         const delay=ctx.createDelay(.05),tap=ctx.createGain();
@@ -2338,6 +2895,7 @@ nav button svg { width:22px; height:22px }
       input.connect(delay);delay.connect(mix);routeVoice(ctx,mix,side,chain.body);
     }
     lfo.start();trackSource(lfo,ctx.currentTime);
+    if(bus===padBus)padModulators.add(lfo);
     chain.sends.set(key,input);
     return input;
   }
@@ -2564,6 +3122,7 @@ nav button svg { width:22px; height:22px }
   // this tail before creating a new bus or scheduling another source.
   let tailTimer=null;
   function silencePass(){
+    clearPadRoom();
     clearTimeout(tailTimer);
     tailTimer=null;
     const now=audio.currentTime, buses=[musicBus,drumBus];
@@ -2577,6 +3136,12 @@ nav button svg { width:22px; height:22px }
     setTimeout(()=>{for(const bus of buses)bus.disconnect();},55);
   }
   function releaseAudio(){
+    dampPad();padTouch=null;
+    if(padBus&&!playback){
+      padBus.gain.setTargetAtTime(0,audio.currentTime,.004);
+      clearTimeout(padTail);
+      padTail=setTimeout(clearPadRoom,60);
+    }
     releaseKeys();
     if(tailTimer!==null)silencePass();
     const p=playback;
@@ -2615,10 +3180,14 @@ nav button svg { width:22px; height:22px }
     drawPosition(pausedTick/BAR);
     transportChanged();
   }
+  let trialSignature='', trialNotes;
   function starter(){
-    const seed=state.seed;
-    const path=makePhrases(seed)[0].notes;
-    return path.map((c,i)=>i && !c.q?chord(c.root,state.mode==='minor'&&pc(c.root-state.key)===10?'7':'maj7'):i && c.q==='m'?chord(c.root,'m7'):c);
+    const sig=JSON.stringify([state.key,state.mode,state.seed,state.surprise]);
+    if(trialSignature!==sig){
+      trialNotes=makePhrases(state.seed)[0].notes;
+      trialSignature=sig;
+    }
+    return clone(trialNotes);
   }
   function togglePlay(){
     if(isPlaying)pauseAudio();
@@ -2626,6 +3195,7 @@ nav button svg { width:22px; height:22px }
   }
   function playChords(seq,animate=false,button=null,options={}){
     if(!seq.length)return;
+    if(animate&&auditionPick?.pad)auditionPick=null;
     if(!animate && isPreviewing && button && playback.button===button){endPreview();return;}
     if(!animate && isPlaying)pauseAudio();
     else releaseAudio();
@@ -2827,7 +3397,7 @@ nav button svg { width:22px; height:22px }
     return {lines,clips};
   }
   function typeChord(label){
-    const parts=label.match(/^([A-G][b#]?)([^/ ]{1,7})$/);
+    const parts=label.match(/^([A-G][b#]{0,2})([a-zA-Z#0-9()/]{1,10})$/);
     return parts?`${parts[1]}<span class="quality">${parts[2]}</span>`:label;
   }
   function renderTimeline(){
@@ -2847,7 +3417,7 @@ nav button svg { width:22px; height:22px }
       const bass=slash(c)?`<small>${slash(c)}</small>`:'';
       const label=compactName(c);
       const size=label.length>=9?'extended':label.length>=7?'extra':label.length>=6?'long':'';
-      return `<button class="slot" ${trial?'data-trial':'data-slot'}="${i}" aria-label="${trial?'提案を試聴 ':''}${i+1}小節目 ${name(c)}" title="${name(c)}">
+      return `<button class="slot" data-color="${functionOf(c)}" ${trial?'data-trial':'data-slot'}="${i}" aria-label="${trial?'提案を試聴 ':''}${i+1}小節目 ${name(c)}" title="${name(c)}">
         <span class="chord ${size}">${typeChord(label)}${bass}</span>
         <span class="voices" aria-hidden="true">${lines}${clips[i].join('')}</span></button>`;
     }).join('');
@@ -2956,7 +3526,7 @@ nav button svg { width:22px; height:22px }
       b.title=isPlaying?'一時停止':isPaused?'再開':'再生';
       b.setAttribute('aria-label',b.title);
     }
-    $('stopAll').disabled=!(isPlaying||isPaused||isPreviewing);
+    $('stopAll').disabled=!(isPlaying||isPaused||isPreviewing||padSound);
     $('meter').classList.toggle('preview',isPreviewing);
     $('previewLabel').textContent='試聴中';
     $('onBar').hidden=!isPlaying;
@@ -3008,6 +3578,7 @@ nav button svg { width:22px; height:22px }
     const label=name(c), pitchNames=upperNotes(c).map(n=>spellTone(c,n)).join(' · ');
     const listen=el.firstElementChild,take=el.lastElementChild;
     listen.className='listen'+(label.length>5?' long':'')+(label.length>7?' extra':'');
+    listen.classList.toggle('fine',label.length>=10);
     listen.dataset.preview=take.dataset.use=i;
     listen.setAttribute('aria-label',label+' を試聴、'+reason);
     take.setAttribute('aria-label',label+' を'+labelForAction());
@@ -3037,6 +3608,7 @@ nav button svg { width:22px; height:22px }
     };
     pressed($('pair'),paired);
     for(const el of $('intent').children)pressed(el,state.flavor===el.dataset.intent);
+    $('flavor').value=state.flavor;
     const container=$('nextList');
     container.replaceChildren(...rows.map((entry,i)=>{
       const el=document.createElement('div');
@@ -3074,7 +3646,7 @@ nav button svg { width:22px; height:22px }
       const c=playback.seq[0];
       return {c,notes:upperNotes(c),index};
     }
-    if(isPlaying){
+    if(isPlaying&&!auditionPick?.pad){
       const idx=Math.min(playback.seq.length-1,Math.max(0,Math.floor(drawn)));
       return {c:playback.seq[idx],notes:playback.voices[idx],index:idx};
     }
@@ -3087,6 +3659,7 @@ nav button svg { width:22px; height:22px }
   }
   function showInspector(){
     if(!$('inspector').offsetHeight)return;
+    syncPadSelection();
     const {c,notes,index}=inspected();
     const key=[state.key,state.mode,innerWidth,index,!!hearingReference(),name(c),notes.join(','),isPlaying,!!auditionPick].join('|');
     if(key===inspectorKey)return;
@@ -3095,19 +3668,27 @@ nav button svg { width:22px; height:22px }
     $('inspectChord').title=name(c)+' を試聴';
     $('inspectChord').setAttribute('aria-label',$('inspectChord').title);
     $('inspectChord').classList.toggle('long',name(c).length>7);
-    $('inspectTag').textContent=hearingReference()?'前のコード':isPlaying?(index+1)+' 小節':auditionPick?'候補':index>=0?(index+1)+' 小節':'';
+    $('inspectTag').textContent=hearingReference()?'前のコード':auditionPick?.pad?'パッド':isPlaying?(index+1)+' 小節':auditionPick?'候補':index>=0?(index+1)+' 小節':'';
     $('inspectEdit').hidden=!!hearingReference()||isPlaying||(!auditionPick&&!atEnd());
     $('inspectInv').hidden=!!hearingReference()||isPlaying;
     $('inspectNotes').textContent=notes.map(n=>midiName(n,c)).join('  ');
     $('inspector').classList.toggle('live',isPlaying);
+    $('inspector').classList.toggle('fromPad',!!auditionPick?.pad);
     if(!isPlaying){
       voicings=choicesFor(c,notes,voicings);
       inversionMenu($('inspectInv'),voicings,c);
     }
-    drawKeys($('keybed'),notes,c);
+    if(panel.keys)drawKeys($('keybed'),notes,c);
   }
   function changePick(c){
     const i=auditionPick.i;
+    if(auditionPick.pad){
+      auditionPick.c=c;
+      if(isPreviewing)endPreview();
+      showInspector();
+      playChords([c],false,$('inspectChord'),{block:true});
+      return;
+    }
     auditionPick.c=rows[i].c=c;
     const el=$('nextList').children[i];
     rows[i].reason='調整済み';
@@ -3193,7 +3774,260 @@ nav button svg { width:22px; height:22px }
     window.addEventListener('blur',releaseKeys);
   }
 
+  // Pads are a live instrument. A gesture holds an audition separately
+  // from the arrangement until the musician explicitly accepts the chord.
+  const panel={bank:'core',root:0,offset:0,keys:false,signature:'',items:[]};
+  const padCodes='12345678QWERTYUIASDFGHJKZXCVBNM,';
+  const padId=c=>c.root+'|'+c.q;
+  function functionOf(c){
+    if(!c||c.cluster)return 'other';
+    if(inScale(c,state.mode==='major'?'minor':'major')&&!inScale(c)&&
+      !(state.mode==='minor'&&pc(c.root-state.key)===7))return 'other';
+    const d=pc(c.root-state.key), minor=state.mode==='minor';
+    const isMin=/^m(?!aj)/.test(c.q);
+    if(d===7 && (!isMin||minor) || d===11&&/^(dim|m7b5)/.test(c.q))return 'drive';
+    if(c.q.startsWith('dim')||/^(7|9|11|13)/.test(c.q)&&!(minor&&d===10))return 'other';
+    const roles=minor?{0:'home',2:'away',3:'home',5:'away',8:'away',10:'drive'}:
+                      {0:'home',2:'away',4:'home',5:'away',9:'home'};
+    if(!roles[d])return 'other';
+    if(!/^(sus|5)/.test(c.q) && (minor?[0,2,5]:[2,4,9]).includes(d)!==isMin)return 'other';
+    return roles[d];
+  }
+  function degreeText(c){
+    const d=pc(c.root-state.key);
+    const alter=/^dim/.test(c.q);
+    const rn=['I',alter?'♯I':'♭II','II',alter?'♯II':'♭III','III','IV','♯IV','V',alter?'♯V':'♭VI','VI',alter?'♯VI':'♭VII','VII'][d];
+    if(c.q.includes('dim')||/^m[79]b5$/.test(c.q))return rn.toLowerCase()+(c.q.includes('dim')?'°':'ø');
+    return /^m(?!aj)/.test(c.q)?rn.toLowerCase():rn;
+  }
+  function padPool(){
+    const minor=state.mode==='minor', home=state.key, scale=diatonics();
+    if(panel.bank==='root')return QUALITY_ORDER.map(q=>chord(panel.root,q));
+    const pack=list=>list.map(([d,q])=>chord(home+d,q));
+    const core=scale.concat(chord(home+7,minor?'':'sus4'),
+      scale.map((c,i)=>chord(c.root,c.q==='m'?'m7':c.q==='dim'?'m7b5':i===(minor?6:4)?'7':'maj7')),chord(home+7,minor?'7':'9'));
+    const extensions=pack(minor?[
+      [0,'m9'],[2,'m9b5'],[3,'maj9'],[5,'m9'],[7,'7b9'],[8,'maj9'],[10,'9'],[7,'7sus4'],
+      [0,'m11'],[2,'m7b5'],[3,'6/9'],[5,'m11'],[7,'7#9'],[8,'maj7#11'],[10,'13'],[0,'m6/9'],
+      [0,'madd9'],[2,'dim7'],[3,'add9'],[5,'m6'],[7,'7b13'],[8,'add9'],[10,'9sus4'],[0,'mMaj7'],
+      [0,'m6'],[2,'7b9'],[3,'maj13'],[5,'m13'],[7,'9sus4'],[8,'maj9#11'],[10,'7sus4'],[0,'mMaj9']
+    ]:[
+      [0,'maj9'],[2,'m9'],[4,'m11'],[5,'maj9'],[7,'13'],[9,'m9'],[11,'m7b5'],[7,'9sus4'],
+      [0,'6/9'],[2,'m11'],[4,'m7(11)'],[5,'maj7#11'],[7,'7b9'],[9,'m11'],[11,'dim7'],[7,'7sus4'],
+      [0,'add9'],[2,'m6'],[4,'madd11'],[5,'add9'],[7,'7#9'],[9,'madd9'],[11,'m9b5'],[7,'13sus4'],
+      [0,'maj13'],[2,'m13'],[4,'7b9'],[5,'maj9#11'],[7,'7b13'],[9,'m6/9'],[11,'7b9'],[7,'9#11']
+    ]);
+    if(panel.bank==='color'){
+      const opposite=minor?'major':'minor', other=diatonics(home,opposite);
+      const pool=minor?[[0,''],[2,'m'],[4,'m'],[5,''],[7,''],[9,'m'],[11,'dim'],[0,'maj7'],
+                         [0,'add9'],[2,'m7'],[4,'m7'],[5,'maj7'],[7,'7'],[9,'m7'],[11,'m7b5'],[5,'6']]:
+                        [[0,'m'],[2,'dim'],[3,''],[5,'m'],[7,'m'],[8,''],[10,''],[5,'m6'],
+                         [0,'m7'],[2,'m7b5'],[3,'maj7'],[5,'m7'],[7,'m7'],[8,'maj7'],[10,'7'],[10,'9']];
+      const full=other.flatMap(c=>QUALITY_ORDER.map(q=>chord(c.root,q))).filter(c=>
+        [...pitches(c)].every(n=>SCALE[opposite].includes(pc(n-home)))&&
+        [...pitches(c)].some(n=>!SCALE[state.mode].includes(pc(n-home))));
+      return distinct(pack(pool).concat(full)).slice(0,32);
+    }
+    return distinct(panel.bank==='core'?core.concat(extensions.slice(0,8).map((c,i)=>!minor&&i===6?chord(home+11,'dim7'):c),pack(minor?
+      [[0,'sus2'],[2,'7'],[3,'6'],[5,'madd9'],[7,'sus4'],[8,'6'],[10,'sus4'],[11,'dim7']]:
+      [[0,'sus2'],[2,'7'],[4,'7'],[5,'6'],[7,'sus2'],[9,'7'],[0,'add9'],[0,'6']])):extensions);
+    function distinct(list){return Array.from(new Map(list.filter(c=>c.q in QUAL).map(c=>[padId(c),c])).values());}
+  }
+  function refreshPads(reset=false){
+    const grid=$('pads'), box=$('surfaces');
+    if(!box.clientWidth)return;
+    const columns=box.clientWidth>=644?8:box.clientWidth>=498?6:4;
+    const height=box.clientHeight, gap=height>=260?8:height>=166?6:4;
+    const maxRows=4;
+    const minRow=44;
+    const totalRows=Math.max(1,Math.min(maxRows,Math.floor((height+gap)/(minRow+gap))));
+    const withKeys=panel.keys&&height>=132;
+    const rows=withKeys?Math.max(1,Math.min(totalRows-1,Math.floor((height-82)/(minRow+gap)))):totalRows;
+    const root=state.key+'|'+state.mode;
+    if(root!==panel.key){
+      panel.key=root;panel.offset=0;
+      if(panel.bank!=='root')panel.root=state.key;
+      $('padRoot').replaceChildren(new Option('ルート別',''),...NAMES.map((_,i)=>new Option(noteName(i),i)));
+      $('padRoot').options[0].disabled=true;
+    }
+    if(reset)panel.offset=0;
+    const signature=[root,panel.bank,panel.root,panel.offset,rows,columns,gap,panel.keys,withKeys].join(':');
+    if(signature===panel.signature)return;
+    panel.signature=signature;
+    const cap=rows*columns, all=padPool();
+    const pages=Math.ceil(all.length/cap);
+    panel.offset=pcPage(panel.offset,pages);
+    function pcPage(n,count){return (n%count+count)%count}
+    panel.items=all.slice(panel.offset*cap,(panel.offset+1)*cap);
+    const keyOnly=panel.keys&&!withKeys;
+    grid.hidden=keyOnly;
+    $('keybed').hidden=!panel.keys;
+    box.classList.toggle('combined',withKeys);
+    $('flipPads').hidden=pages<=1||keyOnly;
+    $('padPage').textContent=(panel.offset+1)+'/'+pages;
+    for(const b of $('palettes').querySelectorAll('button'))pressed(b,b.dataset.banktype===panel.bank&&!keyOnly);
+    const byRoot=panel.bank==='root';
+    $('byRoot').classList.toggle('chosen',byRoot&&!keyOnly);
+    $('byRoot').firstElementChild.textContent=byRoot?noteName(panel.root)+' 系':'ルート別';
+    $('padRoot').value=byRoot?String(panel.root):'';
+    pressed($('keysToggle'),panel.keys);
+    $('keysToggle').setAttribute('aria-label',$('keysToggle').title=panel.keys?'鍵盤を閉じる':'鍵盤を表示');
+    grid.style.setProperty('--cols',columns);
+    grid.style.setProperty('--rows',rows);
+    grid.style.setProperty('--gap',gap+'px');
+    grid.classList.toggle('root',byRoot);
+    grid.innerHTML=panel.items.map((c,i)=>{
+      const label=name(c), len=label.length;
+      const key=panel.keys?'':padCodes[i];
+      const degree=byRoot?'':degreeText(c);
+      return '<button type="button" class="pad'+(len>=6?' long':'')+(len>=8?' extra':'')+'" data-pad="'+i+'" data-color="'+functionOf(c)+'" title="'+label+' '+QUAL[c.q].label+'" aria-label="'+label+' を演奏"><small>'+degree+'</small><strong>'+typeChord(label)+'</strong><kbd>'+key+'</kbd></button>';
+    }).join('');
+    inspectorKey='';showInspector();
+  }
+  function syncPadSelection(){
+    const chosen=auditionPick?.pad, c=auditionPick?.c||focusChord();
+    const use=$('usePad'), replace=!atEnd()&&!inserting;
+    const action=replace?'差し替え':inserting?'挿入':'追加';
+    const label=action+' '+name(c);
+    if(use.title!==label){
+      use.title=label;use.setAttribute('aria-label',name(c)+' を'+action);
+      use.innerHTML=icon(replace?'swap':'plus')+'<span>'+action+'</span>';
+    }
+    use.hidden=isPlaying&&!auditionPick?.pad;
+    use.disabled=!auditionPick&&replace;
+    const live=isPlaying&&!chosen?playback.seq[Math.max(0,Math.floor(drawn))]:null;
+    for(const b of $('pads').children){
+      const item=panel.items[Number(b.dataset.pad)];
+      b.classList.toggle('flow',!!live&&!live.cluster&&padId(live)===padId(item));
+      pressed(b,!!chosen&&padId(item)===chosen);
+    }
+  }
+  let padTouch=null, padSound=null, padBus=null, padTail;
+  function clearPadRoom(){
+    clearTimeout(padTail);
+    if(!padBus)return;
+    padBus.disconnect();padBus=null;
+    for(const node of padModulators)if(sources.has(node))node.stop();
+    padModulators.clear();
+  }
+  const padModulators=new Set();
+  function dampPad(fast=true){
+    const p=padSound;
+    if(!p)return;
+    clearTimeout(p.timer);
+    padSound=null;p.el.classList.remove('struck');
+    const now=audio.currentTime;
+    const end=fast?now:Math.max(now,p.start+.42);
+    if(end>now+.01){
+      padSound=p;
+      p.timer=setTimeout(()=>dampPad(false),(end-now)*1000+10);
+      return;
+    }
+    if(!playback&&!isPaused)$('stopAll').disabled=true;
+    p.gain.gain.setTargetAtTime(0,now,fast?.009:.055);
+    for(const node of p.nodes)if(sources.has(node))node.stop(now+(fast?.09:.31));
+    setTimeout(()=>p.gain.disconnect(),fast?120:370);
+    if(!playback)padTail=setTimeout(clearPadRoom,1700);
+  }
+  function strikePad(el){
+    const c=panel.items[Number(el.dataset.pad)];
+    if(!c)return;
+    if(isPreviewing)endPreview();
+    if(tailTimer!==null)silencePass();
+    dampPad();
+    const t=targetBar(), notes=upperNotes(c,t?voicedBar(t-1).notes:null);
+    $('nextList').querySelector('.armed')?.classList.remove('armed');
+    auditionPick={i:-1,pad:padId(c),c:clone(c)};
+    let ctx;
+    try{
+      ctx=getAudio(false);
+      if(ctx.state!=='running')ctx.resume().catch(()=>dampPad());
+    }catch{notify('音声を開始できません');return;}
+    const gain=ctx.createGain(),start=ctx.currentTime+.004;
+    gain.gain.value=isPlaying?.7:.96;
+    clearTimeout(padTail);
+    if(!playback&&(!padBus||padBus.context!==ctx)){
+      padBus=ctx.createGain();padBus.connect(compressor);
+    }
+    const key=playback?.instrument??state.instrument;
+    $('stopAll').disabled=false;
+    const target=playback?musicBus:padBus;
+    if(!playback){
+      target.gain.setTargetAtTime(1,ctx.currentTime,.002);
+      updateToneMix(false,target);
+    }
+    gain.connect(instrumentRoom(ctx,target,key));
+    const hit=padSound={gain,start,el,nodes:[]};
+    el.classList.add('struck');
+    captured=hit.nodes;
+    try{
+      notes.forEach((n,i)=>startVoice(n,start+i*.004,4.1,.078*Math.sqrt(4/notes.length),false,i===notes.length-1?86:74,null,gain));
+      if(!isPlaying)startVoice(bassNote(c),start,3.8,.081,true,70,null,gain);
+    }finally{captured=null;}
+    hit.timer=setTimeout(()=>dampPad(false),4090);
+    inspectorKey='';showInspector();
+  }
+  function setupPads(){
+    const pads=$('pads');
+    const change=()=>{
+      dampPad();padTouch=null;releaseKeys();
+      if(auditionPick?.pad)auditionPick=null;
+      refreshPads(true);showInspector();
+    };
+    $('palettes').onclick=e=>{
+      const b=e.target.closest('[data-banktype]');
+      if(!b)return;
+      if(pads.hidden)panel.keys=false;
+      panel.bank=b.dataset.banktype;change();
+    };
+    $('padRoot').onchange=e=>{
+      panel.root=Number(e.target.value);panel.bank='root';
+      if(pads.hidden)panel.keys=false;
+      change();
+    };
+    const flip=delta=>{dampPad();panel.offset+=delta;refreshPads();};
+    $('padNext').onclick=()=>flip(1);
+    $('padBack').onclick=()=>flip(-1);
+    $('keysToggle').onclick=()=>{
+      releaseKeys();dampPad();
+      panel.keys=!panel.keys;refreshPads();
+    };
+    $('usePad').onclick=()=>adopt(auditionPick?.c||clone(focusChord()));
+    pads.onpointerdown=e=>{
+      const el=e.target.closest('[data-pad]');
+      if(!el||e.button!==0)return;
+      e.preventDefault();
+      padTouch=e.pointerId;pads.setPointerCapture(padTouch);
+      strikePad(el);
+    };
+    pads.onpointermove=e=>{
+      if(padTouch!==e.pointerId)return;
+      const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('#pads [data-pad]');
+      if(el&&el!==padSound?.el)strikePad(el);
+    };
+    const lift=e=>{if(padTouch===e.pointerId){padTouch=null;dampPad(e.type==='pointercancel');}};
+    pads.onpointerup=pads.onpointercancel=pads.onlostpointercapture=lift;
+    pads.onclick=e=>{
+      if(e.detail!==0)return;
+      const b=e.target.closest('[data-pad]');
+      if(b){strikePad(b);dampPad(false);}
+    };
+    document.addEventListener('keydown',e=>{
+      if(sheet.open||e.altKey||e.metaKey||e.ctrlKey||e.isComposing||/INPUT|SELECT/.test(e.target.tagName)||pads.hidden)return;
+      if(e.code==='Enter'&&auditionPick?.pad&&e.target===document.body){e.preventDefault();if(!e.repeat)$('usePad').click();return;}
+      const i=padCodes.indexOf(e.code.replace(/^(Digit|Key)/,'').replace('Comma',','));
+      if(i<0||!pads.children[i]||panel.keys)return;
+      e.preventDefault();
+      if(!e.repeat){padTouch=e.code;strikePad(pads.children[i]);}
+    });
+    document.addEventListener('keyup',e=>{if(padTouch===e.code){padTouch=null;dampPad(false);}});
+    window.addEventListener('blur',()=>{padTouch=null;dampPad();});
+    new ResizeObserver(()=>refreshPads()).observe($('surfaces'));
+  }
+
+
   function setupInspector(){
+    $('flavor').onchange=e=>$('intent').querySelector('[data-intent="'+e.target.value+'"]').click();
     $('intent').onclick=e=>{
       const b=e.target.closest('button');
       if(!b||state.flavor===b.dataset.intent)return;
@@ -3220,6 +4054,7 @@ nav button svg { width:22px; height:22px }
   let activeSheet='', ideaTab='phrase';
   let editingPick=false;
   function openSheet(id,fromInspector=false){
+    dampPad();
     editingPick=id==='toneSheet'&&fromInspector&&!!auditionPick;
     if(isPreviewing)endPreview();
     activeSheet=id;
@@ -3283,7 +4118,7 @@ nav button svg { width:22px; height:22px }
     $('showMore').hidden=visible.length===all.length;
     for(const b of $('filters').children)pressed(b,!state.search&&b.dataset.filter===state.filter);
     $('library').innerHTML=visible.map((c,i)=>`<div class="choice" data-chord="${ckey(c)}">
-      <button class="listen" data-hear="${i}" aria-label="${name(c)} を試聴">${compactName(c)}<small>${QUAL[c.q].kind}</small></button>
+      <button class="listen" data-hear="${i}" aria-label="${name(c)} を試聴">${name(c)}<small>${QUAL[c.q].kind}</small></button>
       <button class="take" data-pick="${i}" aria-label="${name(c)} を${labelForAction()}">${labelForAction()}</button>
     </div>`).join('')||'<p class="empty">一致するコードがありません</p>';
     renderVoicing();
@@ -3292,7 +4127,7 @@ nav button svg { width:22px; height:22px }
       if(!b)return;
       if(b.hasAttribute('data-pick')){
         const c=visible[Number(b.dataset.pick)], chosen=state.selectedLibrary;
-        adopt(compactName(c)===compactName(chosen)?chosen:c);
+        adopt(!c.inv&&compactName(c)===compactName(chosen)?chosen:c);
         return;
       }
       state.selectedLibrary=clone(visible[Number(b.dataset.hear)]);
@@ -3573,16 +4408,25 @@ nav button svg { width:22px; height:22px }
       return;
     }
     const extend=ideaTab==='develop';
-    const paths=extend?makeDevelopments(state.style):makePhrases(seq[0]||state.seed);
+    const paths=extend?makeDevelopments(state.style):makePhrases(seq[0]||auditionPick?.c||state.seed);
     el.innerHTML=paths.map((p,j)=>`<article class="phrase">
       <h3>${p.title}</h3>
       <div class="buttons"><button data-hear="${j}" aria-label="${p.title}を試聴">${icon('play')}試聴</button>
       <button data-adopt="${j}" class="primary">${extend?'4小節追加':seq.length?'全体を置換':'採用'}</button></div>
-      <div class="notes">${p.notes.map(c=>`<span>${name(c)}</span>`).join('')}</div>
+      <div class="notes">${p.notes.map((c,i)=>`<button data-color="${functionOf(c)}" data-route="${j}" data-listen="${i}" aria-label="${name(c)} を試聴" class="${name(c).length>7?'long':''}">${choiceLabel(c)}</button>`).join('')}</div>
     </article>`).join('');
     el.onclick=e=>{
       const b=e.target.closest('button');
       if(!b)return;
+      if(b.hasAttribute('data-listen')){
+        const notes=paths[Number(b.dataset.route)].notes, i=Number(b.dataset.listen);
+        const c=notes[i];
+        const prev=extend&&seq.length?voicedBar(seq.length-1).notes:null;
+        const voiced=notes.slice(0,i+1).reduce((last,next)=>upperNotes(next,last),prev);
+        if(isPreviewing)endPreview();
+        playChords([{...c,notes:voiced}],false,b,{block:true});
+        return;
+      }
       if(b.hasAttribute('data-hear')){
         const notes=paths[Number(b.dataset.hear)].notes;
         const preview=extend && paired && seq.length?[voicedBar(seq.length-1),...notes]:notes.slice();
@@ -3630,6 +4474,7 @@ nav button svg { width:22px; height:22px }
   function syncKey(){
     const label=keyName(state.key)+(state.mode==='major'?' Major':' Minor');
     $('keyLabel').textContent=label;
+    refreshPads();
     $('keyButton').setAttribute('aria-label',`キーとスケール ${label}`);
     for(const b of $('key').children){
       const n=Number(b.dataset.key);
@@ -3672,6 +4517,7 @@ nav button svg { width:22px; height:22px }
     if(e.altKey||e.isComposing || /INPUT|SELECT/.test(e.target.tagName))return;
     if(e.code==='Space' && (!sheet.open || activeSheet==='drumSheet'||activeSheet==='soundSheet')){
       e.preventDefault();
+      if(e.target.matches('button'))e.target.blur();
       if(!e.repeat)togglePlay();
       return;
     }
@@ -3692,6 +4538,7 @@ nav button svg { width:22px; height:22px }
     restoreLocal();
     initEditor();
     setupInspector();
+    setupPads();
     setupMix();
     initSound();
     for(const [id,label] of Object.entries(DEVELOPMENT_STYLES))$('developmentStyle').add(new Option(label,id));
@@ -3702,7 +4549,7 @@ nav button svg { width:22px; height:22px }
       saveLocal();
     };
     $('key').innerHTML=NAMES.map((n,i)=>`<button data-key="${i}">${n}</button>`).join('');
-    for(const q of QUALITY_ORDER)$('quality').add(new Option(QUAL[q].label,q));
+    for(const q of QUALITY_ORDER)$('quality').add(new Option((q||'maj')+'　'+QUAL[q].label,q));
     renderAll();
 
     document.querySelectorAll('[data-sheet]').forEach(b=>b.onclick=()=>openSheet(b.dataset.sheet));
@@ -3873,7 +4720,8 @@ nav button svg { width:22px; height:22px }
         else {
           page=0;
           renderNext();
-          if(ideaTab==='develop'){
+          if(!state.sequence.length)renderTimeline();
+          if(ideaTab!=='variation'){
             if(isPreviewing)endPreview();
             renderIdeas();
           }
